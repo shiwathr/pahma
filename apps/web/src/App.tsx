@@ -11,7 +11,9 @@ import {
   Mountain,
   Navigation,
   Ruler,
+  Satellite,
   Search,
+  Sparkles,
   Sun,
   User as UserIcon,
   X,
@@ -31,6 +33,7 @@ import type {
   Waypoint,
 } from './types/pahma';
 import { pahmaApi, getStoredToken, isStandaloneMode } from './lib/api';
+import type { SatelliteLayerDef } from './lib/satellite';
 import { offlineDb } from './lib/offlineDb';
 import { categoryColor, categoryLabel, lineDistanceM, polygonAreaM2 } from './lib/geo';
 import { PahmaLogo } from './components/PahmaLogo';
@@ -41,9 +44,13 @@ import { GisPanel } from './components/GisPanel';
 import { TerrainPanel } from './components/TerrainPanel';
 import { StudioPanel } from './components/StudioPanel';
 import { ProfileOfflinePanel } from './components/ProfileOfflinePanel';
+import { SatellitePanel } from './components/SatellitePanel';
+import { SplitCompareOverlay } from './components/SplitCompareOverlay';
+import { CommercialModal } from './components/CommercialModal';
 
 const NAV_ITEMS: { id: ModuleTab; label: string; ne: string; icon: React.FC<any> }[] = [
   { id: 'explore', label: 'Explore', ne: 'खोज', icon: Compass },
+  { id: 'satellite', label: 'Satellite', ne: 'उपग्रह', icon: Satellite },
   { id: 'navigate', label: 'Navigate', ne: 'मार्ग', icon: Navigation },
   { id: 'gis', label: 'GIS', ne: 'जीआईएस', icon: Ruler },
   { id: 'terrain', label: 'Terrain', ne: 'भूगोल', icon: Mountain },
@@ -131,6 +138,33 @@ export default function App() {
   const [loadingContours, setLoadingContours] = useState(false);
   const [loadingWatershed, setLoadingWatershed] = useState(false);
   const [terrainError, setTerrainError] = useState<string | null>(null);
+
+  // Satellite Intelligence state
+  const [activeSatLayer, setActiveSatLayer] = useState<SatelliteLayerDef | null>(null);
+  const [satOpacity, setSatOpacity] = useState(0.85);
+  const [compareEnabled, setCompareEnabled] = useState(false);
+  const [compareLayer, setCompareLayer] = useState<SatelliteLayerDef | null>(null);
+
+  // Commercial / Partner & Embed modal state
+  const [commercialOpen, setCommercialOpen] = useState(false);
+  const [isEmbed] = useState(() => new URLSearchParams(window.location.search).get('embed') === '1');
+  const [embedLabel] = useState(() => new URLSearchParams(window.location.search).get('label') || 'PAHMA Map');
+
+  const handleExportPng = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    try {
+      const dataUrl = map.getCanvas().toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `pahma_satellite_${new Date().toISOString().slice(0, 10)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch {
+      alert('PNG snapshot export blocked by cross-origin tile canvas policy for this provider. Try Metadata GeoJSON export instead.');
+    }
+  };
 
   // Theme class sync
   useEffect(() => {
@@ -430,6 +464,8 @@ export default function App() {
           basemap={basemap}
           overlays={overlays}
           terrainExaggeration={terrainExaggeration}
+          satLayer={activeSatLayer}
+          satOpacity={satOpacity}
           placesGeojson={placesGeojson}
           pilotData={pilotData}
           boundariesGeojson={boundariesGeojson}
@@ -453,10 +489,36 @@ export default function App() {
           onBoundsChange={setViewBbox}
           mapRefOut={mapRef}
         />
+        {compareEnabled && compareLayer && (
+          <SplitCompareOverlay
+            primaryMapRef={mapRef}
+            leftLabel={activeSatLayer ? `${activeSatLayer.shortName} · ${activeSatLayer.acquisitionDate?.slice(0, 10) || 'Base'}` : 'Base Map'}
+            compareLayer={compareLayer}
+            opacity={satOpacity}
+          />
+        )}
       </div>
 
+      {/* EMBED MODE MINIMAL BADGE */}
+      {isEmbed && (
+        <div className="fixed top-3 left-3 right-3 z-40 flex items-center justify-between pointer-events-none">
+          <div className="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-forest-950/95 shadow-lg border border-forest-700/20 text-xs font-bold text-forest-900 dark:text-stonehill-50">
+            <PahmaLogo compact />
+            <span>{embedLabel}</span>
+          </div>
+          <a
+            href={`${window.location.origin}/?lat=${coords.lat.toFixed(5)}&lng=${coords.lng.toFixed(5)}&z=${Math.round(coords.zoom)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="pointer-events-auto px-3 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-lg"
+          >
+            Open in PAHMA →
+          </a>
+        </div>
+      )}
+
       {/* DESKTOP LEFT NAVIGATION RAIL */}
-      <aside className="hidden md:flex flex-col items-center justify-between py-3 w-[68px] bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border-r border-forest-700/15 dark:border-forest-700/35 shadow-lg absolute top-0 bottom-0 left-0 z-30">
+      <aside className={`${isEmbed ? 'hidden' : 'hidden md:flex'} flex-col items-center justify-between py-3 w-[68px] bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border-r border-forest-700/15 dark:border-forest-700/35 shadow-lg absolute top-0 bottom-0 left-0 z-30`}>
         <div className="flex flex-col items-center gap-4">
           <button
             onClick={() => {
@@ -494,7 +556,14 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="flex flex-col items-center gap-2">
+        <div className="flex flex-col items-center gap-1.5">
+          <button
+            onClick={() => setCommercialOpen(true)}
+            className="p-2.5 rounded-xl text-terracotta-600 dark:text-terracotta-400 hover:bg-terracotta-100/70 dark:hover:bg-forest-900 transition"
+            title="Plans, List a Place & Embed Widget"
+          >
+            <Sparkles className="w-4 h-4" />
+          </button>
           <button
             onClick={() => setDark((d) => !d)}
             className="p-2.5 rounded-xl text-stonehill-600 dark:text-forest-300 hover:bg-forest-50 dark:hover:bg-forest-900 transition"
@@ -506,7 +575,7 @@ export default function App() {
       </aside>
 
       {/* COLLAPSIBLE SIDE PANEL (Desktop) */}
-      {panelOpen && (
+      {panelOpen && !isEmbed && (
         <section className="hidden md:flex flex-col w-[332px] bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border-r border-forest-700/15 dark:border-forest-700/35 shadow-xl absolute top-0 bottom-0 left-[68px] z-20 topo-pattern">
           <div className="px-4 py-3 border-b border-stonehill-200 dark:border-forest-800 flex items-center justify-between">
             <PahmaLogo />
@@ -622,6 +691,23 @@ export default function App() {
                   </div>
                 </div>
               </div>
+            )}
+
+            {activeTab === 'satellite' && (
+              <SatellitePanel
+                bbox={viewBbox}
+                basemap={basemap}
+                activeSatLayer={activeSatLayer}
+                compareEnabled={compareEnabled}
+                compareLayer={compareLayer}
+                satOpacity={satOpacity}
+                onChangeBasemap={setBasemap}
+                onSelectPrimaryLayer={setActiveSatLayer}
+                onSelectCompareLayer={setCompareLayer}
+                onToggleCompare={setCompareEnabled}
+                onChangeOpacity={setSatOpacity}
+                onExportPng={handleExportPng}
+              />
             )}
 
             {activeTab === 'navigate' && (
@@ -907,11 +993,27 @@ export default function App() {
       </div>
 
       {/* MOBILE BOTTOM SHEET FOR ACTIVE TOOL */}
-      {activeTab !== 'explore' && panelOpen && (
+      {!isEmbed && activeTab !== 'explore' && panelOpen && (
         <div className="md:hidden fixed left-2 right-2 bottom-[66px] max-h-[52vh] overflow-y-auto rounded-2xl bg-white/97 dark:bg-forest-900/97 backdrop-blur-md border border-forest-700/20 shadow-2xl p-4 z-30 topo-pattern">
           <div className="flex justify-end -mt-1 mb-1">
             <button onClick={() => setPanelOpen(false)} className="p-1 text-stonehill-500"><X className="w-4 h-4" /></button>
           </div>
+          {activeTab === 'satellite' && (
+            <SatellitePanel
+              bbox={viewBbox}
+              basemap={basemap}
+              activeSatLayer={activeSatLayer}
+              compareEnabled={compareEnabled}
+              compareLayer={compareLayer}
+              satOpacity={satOpacity}
+              onChangeBasemap={setBasemap}
+              onSelectPrimaryLayer={setActiveSatLayer}
+              onSelectCompareLayer={setCompareLayer}
+              onToggleCompare={setCompareEnabled}
+              onChangeOpacity={setSatOpacity}
+              onExportPng={handleExportPng}
+            />
+          )}
           {activeTab === 'navigate' && (
             <NavigatePanel
               waypoints={waypoints}
@@ -1015,29 +1117,42 @@ export default function App() {
       )}
 
       {/* MOBILE BOTTOM NAVIGATION */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-[60px] bg-white/97 dark:bg-forest-950/97 backdrop-blur-md border-t border-forest-700/15 dark:border-forest-800 flex items-center justify-around px-1 z-40">
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-          const active = activeTab === id;
-          return (
-            <button
-              key={id}
-              onClick={() => {
-                if (active && id !== 'explore') setPanelOpen((o) => !o);
-                else {
-                  setActiveTab(id);
-                  setPanelOpen(id !== 'explore');
-                }
-              }}
-              className={`flex flex-col items-center gap-0.5 py-1 px-2 rounded-xl text-[10px] font-medium transition ${
-                active ? 'text-forest-700 dark:text-forest-300' : 'text-stonehill-500 dark:text-stonehill-400'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              {label}
-            </button>
-          );
-        })}
-      </nav>
+      {!isEmbed && (
+        <nav className="md:hidden fixed bottom-0 left-0 right-0 h-[60px] bg-white/97 dark:bg-forest-950/97 backdrop-blur-md border-t border-forest-700/15 dark:border-forest-800 flex items-center justify-around px-1 z-40">
+          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                onClick={() => {
+                  if (active && id !== 'explore') setPanelOpen((o) => !o);
+                  else {
+                    setActiveTab(id);
+                    setPanelOpen(id !== 'explore');
+                  }
+                }}
+                className={`flex flex-col items-center gap-0.5 py-1 px-1.5 rounded-xl text-[9px] font-medium transition ${
+                  active ? 'text-forest-700 dark:text-forest-300' : 'text-stonehill-500 dark:text-stonehill-400'
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+                {label}
+              </button>
+            );
+          })}
+        </nav>
+      )}
+
+      {/* COMMERCIAL / PARTNER & EMBED WIDGET MODAL */}
+      {commercialOpen && (
+        <CommercialModal
+          centerLat={coords.lat}
+          centerLng={coords.lng}
+          centerZoom={coords.zoom}
+          prefillPlaceName={selectedPlace?.name_en || ''}
+          onClose={() => setCommercialOpen(false)}
+        />
+      )}
     </div>
   );
 }

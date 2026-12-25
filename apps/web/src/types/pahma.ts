@@ -1,4 +1,4 @@
-export type ModuleTab = 'explore' | 'navigate' | 'gis' | 'terrain' | 'studio' | 'profile';
+export type ModuleTab = 'explore' | 'satellite' | 'navigate' | 'gis' | 'terrain' | 'studio' | 'profile';
 
 export type BasemapId = 'liberty' | 'topo' | 'positron' | 'satellite';
 

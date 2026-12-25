@@ -52,10 +52,14 @@ function buildStyleForBasemap(basemap: BasemapId): string | maplibregl.StyleSpec
   };
 }
 
+import type { SatelliteLayerDef } from '../lib/satellite';
+
 interface Props {
   basemap: BasemapId;
   overlays: MapOverlayVisibility;
   terrainExaggeration: number;
+  satLayer?: SatelliteLayerDef | null;
+  satOpacity?: number;
   placesGeojson: GeoJSON.FeatureCollection | null;
   pilotData: TukvarPilotData | null;
   boundariesGeojson: GeoJSON.FeatureCollection | null;
@@ -83,6 +87,8 @@ export const MapCanvas: React.FC<Props> = ({
   basemap,
   overlays,
   terrainExaggeration,
+  satLayer,
+  satOpacity = 0.85,
   placesGeojson,
   pilotData,
   boundariesGeojson,
@@ -126,6 +132,7 @@ export const MapCanvas: React.FC<Props> = ({
       center: [isNaN(initLng) ? 88.2627 : initLng, isNaN(initLat) ? 27.058 : initLat],
       zoom: isNaN(initZoom) ? 11.5 : initZoom,
       maxPitch: 75,
+      preserveDrawingBuffer: true,
       attributionControl: { compact: true, customAttribution: '© OpenStreetMap contributors (ODbL) | PAHMA' },
     });
 
@@ -226,6 +233,65 @@ export const MapCanvas: React.FC<Props> = ({
       duration: 950,
     });
   }, [flyToTarget]);
+
+  // Dedicated Satellite Intelligence raster layer & footprint sync (graceful URL updates)
+  const mountedSatUrlRef = useRef<string | null>(null);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    const beforeId = map.getLayer('pahma-boundaries-fill') ? 'pahma-boundaries-fill' : undefined;
+    if (!satLayer) {
+      if (map.getLayer('pahma-sat-primary')) map.removeLayer('pahma-sat-primary');
+      if (map.getSource('pahma-sat-primary')) map.removeSource('pahma-sat-primary');
+      if (map.getLayer('pahma-sat-footprint-line')) map.removeLayer('pahma-sat-footprint-line');
+      if (map.getSource('pahma-sat-footprint')) map.removeSource('pahma-sat-footprint');
+      mountedSatUrlRef.current = null;
+      return;
+    }
+
+    if (mountedSatUrlRef.current !== satLayer.tileUrl || !map.getSource('pahma-sat-primary')) {
+      if (map.getLayer('pahma-sat-primary')) map.removeLayer('pahma-sat-primary');
+      if (map.getSource('pahma-sat-primary')) map.removeSource('pahma-sat-primary');
+      map.addSource('pahma-sat-primary', {
+        type: 'raster',
+        tiles: [satLayer.tileUrl],
+        tileSize: satLayer.tileSize || 256,
+        maxzoom: satLayer.maxZoom,
+        attribution: satLayer.attribution,
+      });
+      map.addLayer(
+        {
+          id: 'pahma-sat-primary',
+          type: 'raster',
+          source: 'pahma-sat-primary',
+          paint: { 'raster-opacity': satOpacity },
+        },
+        beforeId
+      );
+      mountedSatUrlRef.current = satLayer.tileUrl;
+    } else if (map.getLayer('pahma-sat-primary')) {
+      map.setPaintProperty('pahma-sat-primary', 'raster-opacity', satOpacity);
+    }
+
+    const fpData: GeoJSON.FeatureCollection = satLayer.footprint
+      ? { type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: satLayer.footprint }] }
+      : EMPTY_FC;
+    const fpSrc = map.getSource('pahma-sat-footprint') as maplibregl.GeoJSONSource | undefined;
+    if (fpSrc) fpSrc.setData(fpData);
+    else {
+      map.addSource('pahma-sat-footprint', { type: 'geojson', data: fpData });
+      map.addLayer(
+        {
+          id: 'pahma-sat-footprint-line',
+          type: 'line',
+          source: 'pahma-sat-footprint',
+          paint: { 'line-color': '#F59E0B', 'line-width': 2.2, 'line-dasharray': [4, 2] },
+        },
+        beforeId
+      );
+    }
+  }, [styleTick, satLayer, satOpacity]);
 
   // Ensure overlays, DEM terrain, hillshade, GIS, and routes are mounted on every style load or data change
   useEffect(() => {
