@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL 1.0 (Open Database License)",
+    "attribution": "© OpenStreetMap contributors",
+    "collection_date": "2026-12-25",
+    "verification_status": "osm_community",
+    "version": "1.0.0",
+    "title": "Tukvar Valley Pilot — Villages & Divisions",
+    "pilot_area": "tukvar-valley",
+    "feature_count": 0
+  },
+  "features": []
+}

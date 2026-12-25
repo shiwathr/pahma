@@ -1,0 +1,4 @@
+# Additional dependencies for PostgreSQL + PostGIS deployments
+psycopg[binary]>=3.2.0
+geoalchemy2>=0.15.0
+shapely>=2.0.4

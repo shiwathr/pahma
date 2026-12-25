@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: pahma-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pahma}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pahma_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-pahma}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pahma_pgdata:/var/lib/postgresql/data
+      - ./database/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pahma} -d ${POSTGRES_DB:-pahma}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: pahma-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PAHMA_ENV: ${PAHMA_ENV:-production}
+      PAHMA_SECRET_KEY: ${PAHMA_SECRET_KEY:-change-this-in-production-env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pahma}:${POSTGRES_PASSWORD:-pahma_dev_password}@postgres:5432/${POSTGRES_DB:-pahma}
+      PAHMA_ALLOWED_ORIGINS: ${PAHMA_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174,http://localhost:8080}
+      NOMINATIM_URL: ${NOMINATIM_URL:-https://nominatim.openstreetmap.org}
+      PHOTON_URL: ${PHOTON_URL:-https://photon.komoot.io}
+      VALHALLA_URL: ${VALHALLA_URL:-https://valhalla1.openstreetmap.de}
+      TERRARIUM_DEM_URL: ${TERRARIUM_DEM_URL:-https://s3.amazonaws.com/elevation-tiles-prod/terrarium}
+      PAHMA_OWNER_EMAIL: ${PAHMA_OWNER_EMAIL:-shiwathr@gmail.com}
+      PAHMA_OWNER_PASSWORD: ${PAHMA_OWNER_PASSWORD:-}
+      PAHMA_BOOTSTRAP_ADMIN_EMAIL: ${PAHMA_BOOTSTRAP_ADMIN_EMAIL:-admin@pahma.local}
+      PAHMA_BOOTSTRAP_ADMIN_PASSWORD: ${PAHMA_BOOTSTRAP_ADMIN_PASSWORD:-change-me-on-first-boot}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./geodata:/app/geodata:ro
+      - pahma_uploads:/app/uploads
+
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.web
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    container_name: pahma-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+  admin:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.admin
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+    container_name: pahma-admin
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8081:80"
+
+  # Optional self-hosted Valhalla routing engine for Eastern Himalayas
+  # Enable with: docker compose --profile routing up
+  valhalla:
+    image: ghcr.io/gis-ops/docker-valhalla/valhalla:latest
+    container_name: pahma-valhalla
+    profiles: ["routing"]
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./services/routing/custom_files:/custom_files
+    environment:
+      tile_urls: "https://download.geofabrik.de/asia/india/eastern-zone-latest.osm.pbf"
+      build_elevation: "True"
+      build_admins: "True"
+      build_time_zones: "True"
+      server_threads: "2"
+
+  # Optional self-hosted Nominatim geocoder (enable with: --profile geocoding)
+  nominatim:
+    image: mediagis/nominatim:4.4
+    container_name: pahma-nominatim
+    profiles: ["geocoding"]
+    ports:
+      - "8088:8080"
+    environment:
+      PBF_URL: "https://download.geofabrik.de/asia/india/eastern-zone-latest.osm.pbf"
+      REPLICATION_URL: "https://download.geofabrik.de/asia/india/eastern-zone-updates/"
+      NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:-nominatim_dev_password}
+    volumes:
+      - pahma_nominatim:/var/lib/postgresql/14/main
+
+volumes:
+  pahma_pgdata:
+  pahma_uploads:
+  pahma_nominatim:

@@ -1,0 +1,19 @@
+{
+  "name": "PAHMA — Pahadi Manchitra",
+  "short_name": "PAHMA",
+  "description": "A map of our mountains, built by us. Independent open-source mapping for Darjeeling, Kalimpong, Sikkim, Siliguri, and Dooars.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0C1F18",
+  "theme_color": "#153A2E",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/pahma-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

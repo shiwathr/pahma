@@ -1,0 +1,1098 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "OpenStreetMap (Nominatim API)",
+    "licence": "ODbL 1.0 (Open Database License)",
+    "attribution": "© OpenStreetMap contributors",
+    "collection_date": "2026-12-25",
+    "verification_status": "osm_community",
+    "version": "1.0.0",
+    "title": "Eastern Himalayas Regional Places & Landmarks (OSM)",
+    "feature_count": 36
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3411073296",
+        "name_en": "Darjeeling",
+        "name_ne": "दार्जिलिङ",
+        "category": "town",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Darjeeling, Darjeeling Pulbazar, Darjeeling, West Bengal, 734101, India",
+          "type": "city",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.263176,
+          27.0377554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348681519",
+        "name_en": "Gorkha Football Stadium",
+        "name_ne": null,
+        "category": "village",
+        "region": "Darjeeling",
+        "pilot_area": "tukvar-valley",
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Gorkha Football Stadium, Lebong, Lebong Cart Road, Darjeeling, Darjeeling Pulbazar, Darjeeling, West Bengal, 734104, India",
+          "type": "stadium",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2778388,
+          27.0515841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3969240909",
+        "name_en": "Kurseong",
+        "name_ne": "खरसाङ",
+        "category": "town",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Kurseong, Kurseong Subdivision, Darjeeling, West Bengal, 734203, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2783637,
+          26.8818268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/1138142345",
+        "name_en": "Mirik",
+        "name_ne": "मिरिक",
+        "category": "town",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Mirik, Mirik Subdivision, Darjeeling, West Bengal, 734214, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.1888396,
+          26.8881872
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084544446",
+        "name_en": "Ghoom",
+        "name_ne": null,
+        "category": "village",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Ghoom, Hill Cart Road, Wild Thrills Homestay & Multicuisine Restaurant, घूम, Jorebunglow Sukiapokhri, Darjeeling, West Bengal, 743103, India",
+          "type": "station",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2535736,
+          27.0083631
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4290979572",
+        "name_en": "Sonada",
+        "name_ne": "सोनादा",
+        "category": "village",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Sonada, Jorebunglow Sukiapokhri, Darjeeling, West Bengal, 734102, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2748994,
+          26.9614331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/7199769364",
+        "name_en": "Bijanbari Rural Hospital",
+        "name_ne": null,
+        "category": "village",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Bijanbari Rural Hospital, Zamune Bridge, Darjeeling, Darjiling, Darjeeling, West Bengal, 734201, India",
+          "type": "hospital",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.19806,
+          27.072371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2720675800",
+        "name_en": "Sandakphu",
+        "name_ne": null,
+        "category": "landmark",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": 3636.0,
+        "osm_tags": {
+          "display_name": "Sandakphu, Darjeeling Pulbazar, Darjeeling, West Bengal, India",
+          "type": "peak",
+          "class": "",
+          "ele": "3636.0"
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.000482,
+          27.1044365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/350317405",
+        "name_en": "Tiger Hill",
+        "name_ne": "टाइगर हिल",
+        "category": "tourism",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "टाइगर हिल, Peshok Road, Rangli Rangliot, Jorebunglow Sukiapokhri, Darjeeling, West Bengal, 734213, India",
+          "type": "viewpoint",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2853306,
+          26.9949014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/343394666",
+        "name_en": "Batasia Loop and War Memorial",
+        "name_ne": "बतासिया लूप",
+        "category": "tourism",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Batasia Loop and War Memorial, Hill Cart Road, Wild Thrills Homestay & Multicuisine Restaurant, घूम, Jorebunglow Sukiapokhri, Darjeeling, West Bengal, 734102, India",
+          "type": "viewpoint",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2470971,
+          27.0166796
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084522604",
+        "name_en": "Happy Valley Tea Estate",
+        "name_ne": null,
+        "category": "tea_estate",
+        "region": "Darjeeling",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Happy Valley Tea Estate, Lebong Cart Road, Darjeeling, Darjeeling Pulbazar, Darjeeling, West Bengal, 734104, India",
+          "type": "manufacture",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2585333,
+          27.0511046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/8599315953",
+        "name_en": "Kalimpong",
+        "name_ne": "कालेबुङ",
+        "category": "town",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Kalimpong, Kalimpong -I, Kalimpong, West Bengal, 734316, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4723676,
+          27.0702869
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/420210807",
+        "name_en": "Lava",
+        "name_ne": null,
+        "category": "village",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Lava, Kalimpong - II, Kalimpong, West Bengal, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.6604941,
+          27.0859992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10734504520",
+        "name_en": "Lolegaon",
+        "name_ne": null,
+        "category": "village",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Lolegaon, Kalimpong -I, Kalimpong, West Bengal, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.5650162,
+          27.0204132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4879813354",
+        "name_en": "Pedong",
+        "name_ne": null,
+        "category": "village",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Pedong, Kalimpong - II, Kalimpong, West Bengal, 734311, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.6117963,
+          27.1551305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/1183730828",
+        "name_en": "Rishyap",
+        "name_ne": null,
+        "category": "tourism",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Rishyap, Kalimpong - II, Kalimpong, West Bengal, India",
+          "type": "hamlet",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.6531996,
+          27.1112498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6534229643",
+        "name_en": "Deolo Hill",
+        "name_ne": null,
+        "category": "tourism",
+        "region": "Kalimpong",
+        "pilot_area": null,
+        "elevation_m": 1702.0,
+        "osm_tags": {
+          "display_name": "Deolo Hill, Kalimpong, Kalimpong -I, Kalimpong, West Bengal, 734316, India",
+          "type": "peak",
+          "class": "",
+          "ele": "1702.0"
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.5026407,
+          27.0887597
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/342097621",
+        "name_en": "Gangtok",
+        "name_ne": "गान्तोक",
+        "category": "town",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": 1600.0,
+        "osm_tags": {
+          "display_name": "Gangtok, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, 737101, India",
+          "type": "city",
+          "class": "",
+          "ele": "1600.0"
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.6122673,
+          27.329046
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:relation/1790816",
+        "name_en": "Namchi",
+        "name_ne": "नाम्ची जिल्ला",
+        "category": "town",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "नाम्ची जिल्ला, Sikkim, India",
+          "type": "administrative",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3785961,
+          27.3031019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/342098565",
+        "name_en": "Pelling",
+        "name_ne": "पेलिङ",
+        "category": "tourism",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "पेलिङ, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, 737113, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2356503,
+          27.3003722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/342098351",
+        "name_en": "Ravangla",
+        "name_ne": "राभाङला",
+        "category": "town",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Ravangla, राभाङला उपविभाग, नाम्ची जिल्ला, Sikkim, 737139, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3644723,
+          27.3051271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/1328010317",
+        "name_en": "Lachung",
+        "name_ne": "लाचुङ",
+        "category": "village",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Lachung, चुङथाङ उपविभाग, मङ्गन जिल्ला, Sikkim, 737120, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7425876,
+          27.6897097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/342098800",
+        "name_en": "Lachen",
+        "name_ne": "लाचेन",
+        "category": "village",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "लाचेन, चुङथाङ उपविभाग, मङ्गन जिल्ला, Sikkim, 737120, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.5495009,
+          27.7306136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/452322822",
+        "name_en": "Rumtek Monastery",
+        "name_ne": "रुमटेक मठ",
+        "category": "landmark",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Rumtek Monastery, Rannipool - Rumtek - Sirwani Road, रानीपुल, रुमटेक, Singtam, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, 737134, India",
+          "type": "place_of_worship",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.56142,
+          27.2887582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/473531836",
+        "name_en": "Tsomgo Lake",
+        "name_ne": "Tsomgo",
+        "category": "water",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Tsomgo Lake, Tsomgo, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, India",
+          "type": "lake",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7619799,
+          27.3745308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/496992033",
+        "name_en": "Yuksom",
+        "name_ne": "योकसम",
+        "category": "village",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "योकसम, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, 737113, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2184825,
+          27.3692431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/342098339",
+        "name_en": "Singtam",
+        "name_ne": "सिङ्ताम",
+        "category": "town",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Singtam, गान्तोक उपविभाग, गान्तोक जिल्ला, Sikkim, 737134, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4970841,
+          27.2319975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/245756235",
+        "name_en": "Rangpo",
+        "name_ne": "राङ्पो",
+        "category": "town",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "राङ्पो, पाक्किम उपविभाग, पाक्किम जिल्ला, Sikkim, 737132, India",
+          "type": "town",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.5303403,
+          27.1744361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/22826546",
+        "name_en": "Siliguri",
+        "name_ne": "सिलगढी",
+        "category": "town",
+        "region": "Siliguri",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Siliguri, मातिगडा, Darjeeling, West Bengal, India",
+          "type": "city",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4309916,
+          26.7164127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/566718085",
+        "name_en": "New Jalpaiguri Junction",
+        "name_ne": null,
+        "category": "landmark",
+        "region": "Siliguri",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "New Jalpaiguri Junction, Agrani Sangha Maidan Road, Siliguri, Rajganj, Jalpaiguri District, West Bengal, 734007, India",
+          "type": "station",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.4424796,
+          26.6828552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/11829312181",
+        "name_en": "Malbazar",
+        "name_ne": "मालबाजार",
+        "category": "town",
+        "region": "Dooars",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Malbazar, NH17, Mal Bazaar, Mal, Jalpaiguri District, West Bengal, 735200, India",
+          "type": "station",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7373863,
+          26.8658935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6127938839",
+        "name_en": "Lataguri",
+        "name_ne": null,
+        "category": "tourism",
+        "region": "Dooars",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Lataguri, Mal, Jalpaiguri District, West Bengal, 735219, India",
+          "type": "village",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.7689841,
+          26.706542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/683079843",
+        "name_en": "Gorumara National Park",
+        "name_ne": null,
+        "category": "tourism",
+        "region": "Dooars",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Gorumara National Park, Ramshai, Maynaguri Block, Jalpaiguri District, West Bengal, India",
+          "type": "national_park",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.8145859,
+          26.7474882
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/568606431",
+        "name_en": "Alipurduar",
+        "name_ne": "आलिपुरद्वार",
+        "category": "town",
+        "region": "Dooars",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Alipurduar, Alipurduar - I, Alipurduar, West Bengal, 736121, India",
+          "type": "city",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.5246926,
+          26.4851573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:relation/9462851",
+        "name_en": "Jaldapara National Park",
+        "name_ne": null,
+        "category": "tourism",
+        "region": "Dooars",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Jaldapara National Park, Kalchini, Alipurduar, West Bengal, India",
+          "type": "nature_reserve",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89.3047177,
+          26.6847739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:relation/13577352",
+        "name_en": "Teesta River",
+        "name_ne": null,
+        "category": "water",
+        "region": "Sikkim",
+        "pilot_area": null,
+        "elevation_m": null,
+        "osm_tags": {
+          "display_name": "Teesta River, West Bengal, India",
+          "type": "river",
+          "class": ""
+        },
+        "source": "OpenStreetMap (Nominatim API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "attribution": "© OpenStreetMap contributors",
+        "collection_date": "2026-12-25",
+        "verification_status": "osm_community",
+        "version": "1.0.0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.845992,
+          26.418738
+        ]
+      }
+    }
+  ]
+}

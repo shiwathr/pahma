@@ -1,0 +1,5238 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "OpenStreetMap (Overpass API)",
+    "licence": "ODbL 1.0 (Open Database License)",
+    "attribution": "© OpenStreetMap contributors",
+    "collection_date": "2026-12-25",
+    "verification_status": "osm_community",
+    "version": "1.0.0",
+    "title": "Tukvar Valley Pilot — Places & POIs",
+    "pilot_area": "tukvar-valley",
+    "feature_count": 144
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084522598",
+        "name_en": "Gombu Rock",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "viewpoint"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2562427,
+          27.0579554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084522600",
+        "name_en": "Himalayan Mountaineering Institute",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "museum"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2539385,
+          27.0583704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084522609",
+        "name_en": "Tenzing Rock",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "viewpoint"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2565645,
+          27.0579363
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2084522611",
+        "name_en": "Anand Palace",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2648074,
+          27.0389423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2110886855",
+        "name_en": "Hotel Tranquility",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2673202,
+          27.039723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/2210081822",
+        "name_en": "Post Office",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "post_office"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2651856,
+          27.0398495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3319008404",
+        "name_en": "Sunflower restaurant",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2670141,
+          27.0450031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3319008406",
+        "name_en": "Planter's Club",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.267119,
+          27.0423314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3319008408",
+        "name_en": "Post Office",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "post_office"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2652238,
+          27.0427195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3319008433",
+        "name_en": "Tourist Lodge",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2677433,
+          27.0489084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3319254758",
+        "name_en": "Bethany school",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.264949,
+          27.0380697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3433642857",
+        "name_en": "Dekeling Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2665611,
+          27.0416043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3549141710",
+        "name_en": "Observatory Hill",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "religion": "hindu;buddhist;kirat"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2680278,
+          27.0478736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/3585206518",
+        "name_en": "Hotel Sinclair",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2662483,
+          27.0396483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4048657704",
+        "name_en": "Bhutia Busty monastery",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "religion": "buddhist"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2699537,
+          27.0502642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4049655871",
+        "name_en": "Deshbandu Museum",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "museum"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2687387,
+          27.0466312
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4049685131",
+        "name_en": "Mahatma Gandhi High School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2695448,
+          27.0493571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4049697954",
+        "name_en": "Statue of Bhanu Bhakta Acharya",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "memorial"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2675535,
+          27.0449738
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4050426728",
+        "name_en": "Vidya Vikash Academy",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2651119,
+          27.0523334
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4056075533",
+        "name_en": "Tomb of General Lloyd",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "monument"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2586762,
+          27.0526757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172563298",
+        "name_en": "Diocesan Pastoral Center",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2650053,
+          27.0457365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172563299",
+        "name_en": "Hotel Siddharth",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2678065,
+          27.0417552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172563301",
+        "name_en": "Street Food Stalls",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "attraction"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2678841,
+          27.0440053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172563302",
+        "name_en": "Hotel North Star",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2660691,
+          27.0428079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593290",
+        "name_en": "Pine Tree Spa Resort",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2658092,
+          27.0488431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593291",
+        "name_en": "Happy Valley Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2614732,
+          27.05073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593293",
+        "name_en": "Darjeeling Pharmacy",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "pharmacy"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2667783,
+          27.0423571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593294",
+        "name_en": "Magnolia Residency",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2679538,
+          27.042361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593295",
+        "name_en": "Shangri-La Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2673016,
+          27.0435893
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593296",
+        "name_en": "Hotel Charlie",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2661312,
+          27.0412314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593298",
+        "name_en": "Janta Lodge",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2653667,
+          27.0417533
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172593299",
+        "name_en": "Hotel Neelkamal",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2655052,
+          27.0419972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172598193",
+        "name_en": "Hotel Center Point",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.263704,
+          27.0401998
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172598196",
+        "name_en": "Hotel Darjeeling Palace",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2667844,
+          27.0447547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602190",
+        "name_en": "Lahima Chemist",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "pharmacy"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2538274,
+          27.0565441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602192",
+        "name_en": "Krishna residency",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2593791,
+          27.0521217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602193",
+        "name_en": "Bus and taxi stand",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "bus_station"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2654669,
+          27.0446098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602194",
+        "name_en": "Hotel Dip Palace",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2657902,
+          27.0403428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602201",
+        "name_en": "Old Main Heritage Bellevue Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.267126,
+          27.0430647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172602203",
+        "name_en": "Hotel Marvel International",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2662217,
+          27.0429178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172608192",
+        "name_en": "Sunrise",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "pharmacy"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.265486,
+          27.0437464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172608193",
+        "name_en": "Timber Lodge",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2652887,
+          27.0396064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172608196",
+        "name_en": "Hotel Capital",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2664536,
+          27.0414121
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611093",
+        "name_en": "Shenaz",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "pharmacy"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2655202,
+          27.0442066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611096",
+        "name_en": "Bellevue Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2676828,
+          27.0441883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611097",
+        "name_en": "Hotel Sagarika",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2654775,
+          27.0405314
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611099",
+        "name_en": "Hotel Mount Pleasant",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2663648,
+          27.0437452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611100",
+        "name_en": "Hotel Choice",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2666794,
+          27.0444094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611291",
+        "name_en": "Jeewah Jhoti",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "pharmacy"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2651698,
+          27.0425089
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611292",
+        "name_en": "Hotel Purni",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2649901,
+          27.0408761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611293",
+        "name_en": "Rink Heritage",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.26449,
+          27.0393
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611295",
+        "name_en": "Pineridge Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674366,
+          27.044129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611296",
+        "name_en": "Hotel Sonali",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2680222,
+          27.0433101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611591",
+        "name_en": "Mountainrise Guesthouse",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2633819,
+          27.0487731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611890",
+        "name_en": "Hotel Imperial",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.264785,
+          27.0408546
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172611891",
+        "name_en": "Hotel Seven Seventeen",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2659521,
+          27.0427079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172612489",
+        "name_en": "Mayfair Resort",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2651788,
+          27.0490411
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172612892",
+        "name_en": "Hotel Salix",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2650445,
+          27.0409492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172612893",
+        "name_en": "Hotel Red Rose",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2640121,
+          27.039409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172613092",
+        "name_en": "Hotel Teesta",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2658474,
+          27.0445386
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172613098",
+        "name_en": "Buddhist Lodge",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2654741,
+          27.0407371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172614089",
+        "name_en": "Singamari Happy Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.251772,
+          27.057299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172614091",
+        "name_en": "Golden Orchid-The Lodge",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2677265,
+          27.0413789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172896092",
+        "name_en": "Hotel Pushpak",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2679977,
+          27.0431256
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4172925590",
+        "name_en": "Hotel Norling",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.267895,
+          27.0424059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175316090",
+        "name_en": "Hotel New Samrat",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2660275,
+          27.0395243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175316091",
+        "name_en": "Hotel Vaishali",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2656656,
+          27.0388811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175339790",
+        "name_en": "Hotel Princess",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2654463,
+          27.0384705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175339990",
+        "name_en": "White Yak",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2663786,
+          27.040276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175339991",
+        "name_en": "Hotel Sprinburn",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2659791,
+          27.039816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175339992",
+        "name_en": "Hotel Pink Mountain",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2655146,
+          27.0385415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175369390",
+        "name_en": "Hotel Mandala",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2671182,
+          27.0396165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175398389",
+        "name_en": "Himalayan gateway residency",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674593,
+          27.0406042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175398689",
+        "name_en": "Comfort Inn",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674524,
+          27.0400759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175398690",
+        "name_en": "Shangri-La Regency",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2659331,
+          27.0392326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175398889",
+        "name_en": "Travellers Inn",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.266938,
+          27.0394797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175399189",
+        "name_en": "Hotel Snow Lion",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2655434,
+          27.0386677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4175400389",
+        "name_en": "The Mall Market",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "attraction"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2673746,
+          27.045154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4585074396",
+        "name_en": "Guest House Andys",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674761,
+          27.0410953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4595891995",
+        "name_en": "hotel long island",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2675258,
+          27.0391627
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4734882949",
+        "name_en": "Pandim Guest House",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674024,
+          27.0388868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4787582025",
+        "name_en": "Alexander Csoma de Kőrös memorial carve",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "memorial"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2658728,
+          27.0485351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4787587221",
+        "name_en": "Tomb of Alexander Csoma de Koros",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "monument"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2590252,
+          27.0522793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4791898423",
+        "name_en": "Himalayan Tibet Museum",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "museum"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2658873,
+          27.0394434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4794982921",
+        "name_en": "Joshi's Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2668477,
+          27.0408135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4830776632",
+        "name_en": "Entrance to Observatory Hill",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.268096,
+          27.0460909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4830804921",
+        "name_en": "Hotel Mount Royale",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2674478,
+          27.0408808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/4833316824",
+        "name_en": "Hotel Tower View",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2675314,
+          27.0395934
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/5229526921",
+        "name_en": "Guest House (down tiny alley)",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2668506,
+          27.04111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/5402925464",
+        "name_en": "Monalisa",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2680652,
+          27.0429926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/5516369549",
+        "name_en": "Smriya Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2606015,
+          27.0515852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/5708011824",
+        "name_en": "Mahakal mandir",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "religion": "buddhist"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2679805,
+          27.0477571
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/5821045555",
+        "name_en": "Smriya Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2600675,
+          27.0515723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6274731285",
+        "name_en": "Parvi Homestay (correct location)",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2660721,
+          27.053937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6594068186",
+        "name_en": "Stunning views!",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "viewpoint"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2576875,
+          27.0536313
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6660865612",
+        "name_en": "Mi Lost Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2677648,
+          27.0423299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6660900803",
+        "name_en": "Sherpa Monastery",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "religion": "buddhist"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2679083,
+          27.040875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6660972311",
+        "name_en": "Galaxy Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2677226,
+          27.0411916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6743360085",
+        "name_en": "Benu's Homestay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2771354,
+          27.0536036
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/6907508187",
+        "name_en": "old hotel overlooking city and tea",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "viewpoint"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.262275,
+          27.05019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/7068848794",
+        "name_en": "Yuma Nursing Home and Diagnostic Centre Pvt Ltd",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "clinic"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2659312,
+          27.0440174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/7666886934",
+        "name_en": "Tukvar Hospital",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "hospital"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.258366,
+          27.085975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/8458738317",
+        "name_en": "Ramada",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2665722,
+          27.0410004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/9958430057",
+        "name_en": "Bhanugram Post Office",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "post_office"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2544135,
+          27.0562608
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10052838976",
+        "name_en": "St. Joseph College",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "college"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2509749,
+          27.0587517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10052839634",
+        "name_en": "734104 North Point",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "post_office"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2517682,
+          27.0598999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10247943759",
+        "name_en": "Central Heritage Resort & Spa",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2665413,
+          27.043549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10250759840",
+        "name_en": "Little Tibet Resort",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.265427,
+          27.0488029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10252383309",
+        "name_en": "Home at Darjeeling",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "guest_house"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2611132,
+          27.0514478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10766111605",
+        "name_en": "Sumitel Suites & Spa",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2654351,
+          27.040774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10766113905",
+        "name_en": "Sumitel Suites & Spa",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2653054,
+          27.0410236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/10829575006",
+        "name_en": "Tomb of Tenzing Norgay",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "attraction"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2539094,
+          27.0585708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/11175761143",
+        "name_en": "Natural history museum",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "museum"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2546742,
+          27.057635
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/11243350337",
+        "name_en": "Summit Oakden Resort & Spa, Darjeeling",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2667765,
+          27.0490458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/11361904769",
+        "name_en": "Hotel Alice Villa",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2669991,
+          27.0462719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/12431361717",
+        "name_en": "Sher Bengal",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2675983,
+          27.0413141
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/12431365016",
+        "name_en": "Hotel Hilltop and Restaurant",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2676184,
+          27.0414074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/13355358001",
+        "name_en": "Avianna Seven Seas",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2663051,
+          27.041825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/13842629459",
+        "name_en": "Hotel Polynia",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2666511,
+          27.0443021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:node/14183256213",
+        "name_en": "Observatory Hill",
+        "name_ne": null,
+        "osm_tags": {
+          "ele": "2188",
+          "natural": "peak"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": 2188.0,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.2678536,
+          27.0475111
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/198304820",
+        "name_en": "Darjeeling Himalayan Railway",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "yes"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.2635713,
+            27.0387192
+          ],
+          [
+            88.2635175,
+            27.038615
+          ],
+          [
+            88.2634481,
+            27.0385014
+          ],
+          [
+            88.2633635,
+            27.0383824
+          ],
+          [
+            88.2632214,
+            27.0382749
+          ],
+          [
+            88.263061,
+            27.0381147
+          ],
+          [
+            88.2628561,
+            27.0376368
+          ],
+          [
+            88.2628137,
+            27.0374507
+          ],
+          [
+            88.2627359,
+            27.0372918
+          ],
+          [
+            88.2626916,
+            27.037201
+          ],
+          [
+            88.2626092,
+            27.0371374
+          ],
+          [
+            88.2624932,
+            27.0370147
+          ],
+          [
+            88.2623498,
+            27.0369306
+          ],
+          [
+            88.2616004,
+            27.0367239
+          ],
+          [
+            88.2615184,
+            27.0366266
+          ],
+          [
+            88.2614653,
+            27.0364699
+          ],
+          [
+            88.2613517,
+            27.036215
+          ],
+          [
+            88.261345,
+            27.0361916
+          ],
+          [
+            88.2613142,
+            27.0361396
+          ],
+          [
+            88.2612179,
+            27.0360132
+          ],
+          [
+            88.261015,
+            27.0358774
+          ],
+          [
+            88.2606284,
+            27.0354583
+          ],
+          [
+            88.2605831,
+            27.0353523
+          ],
+          [
+            88.2605489,
+            27.0352239
+          ],
+          [
+            88.26053,
+            27.0350228
+          ],
+          [
+            88.2605318,
+            27.0348387
+          ],
+          [
+            88.2605831,
+            27.034761
+          ],
+          [
+            88.2606926,
+            27.0346778
+          ],
+          [
+            88.2607196,
+            27.0345836
+          ],
+          [
+            88.260743,
+            27.0344498
+          ],
+          [
+            88.2605273,
+            27.0342055
+          ],
+          [
+            88.2602931,
+            27.034104
+          ],
+          [
+            88.2599455,
+            27.0337978
+          ],
+          [
+            88.2598543,
+            27.0337195
+          ],
+          [
+            88.2597535,
+            27.0335785
+          ],
+          [
+            88.2596761,
+            27.0334233
+          ],
+          [
+            88.2596439,
+            27.0331224
+          ],
+          [
+            88.259597,
+            27.0329274
+          ],
+          [
+            88.2593966,
+            27.0328909
+          ],
+          [
+            88.2592471,
+            27.0329456
+          ],
+          [
+            88.2589695,
+            27.0332598
+          ],
+          [
+            88.2588226,
+            27.0333784
+          ],
+          [
+            88.2586724,
+            27.0334095
+          ],
+          [
+            88.2585035,
+            27.0334258
+          ],
+          [
+            88.2583585,
+            27.0333784
+          ],
+          [
+            88.258069,
+            27.0331654
+          ],
+          [
+            88.257857,
+            27.032977
+          ],
+          [
+            88.2577256,
+            27.0328046
+          ],
+          [
+            88.2576612,
+            27.0327257
+          ],
+          [
+            88.2576151,
+            27.0325176
+          ],
+          [
+            88.2573447,
+            27.03231
+          ],
+          [
+            88.2572589,
+            27.0318656
+          ],
+          [
+            88.2567976,
+            27.0312588
+          ],
+          [
+            88.2567332,
+            27.0311298
+          ],
+          [
+            88.2569371,
+            27.0310294
+          ],
+          [
+            88.2569424,
+            27.0308478
+          ],
+          [
+            88.2570497,
+            27.0308096
+          ],
+          [
+            88.2575003,
+            27.030542
+          ],
+          [
+            88.2575218,
+            27.0304417
+          ],
+          [
+            88.2573877,
+            27.030002
+          ],
+          [
+            88.2576022,
+            27.0297679
+          ],
+          [
+            88.257613,
+            27.0295959
+          ],
+          [
+            88.2573984,
+            27.0294334
+          ],
+          [
+            88.2572536,
+            27.029161
+          ],
+          [
+            88.2570926,
+            27.0290798
+          ],
+          [
+            88.2570819,
+            27.0288887
+          ],
+          [
+            88.2570539,
+            27.0285591
+          ],
+          [
+            88.2559743,
+            27.027472
+          ],
+          [
+            88.2557794,
+            27.0270427
+          ],
+          [
+            88.2555219,
+            27.026583
+          ],
+          [
+            88.2554131,
+            27.0265305
+          ],
+          [
+            88.254966,
+            27.0264676
+          ],
+          [
+            88.2547835,
+            27.0260565
+          ],
+          [
+            88.2546464,
+            27.0255628
+          ],
+          [
+            88.2538954,
+            27.024889
+          ],
+          [
+            88.2537238,
+            27.0248794
+          ],
+          [
+            88.2535038,
+            27.0248077
+          ],
+          [
+            88.253359,
+            27.0247408
+          ],
+          [
+            88.2532678,
+            27.0245545
+          ],
+          [
+            88.2532571,
+            27.024392
+          ],
+          [
+            88.2532564,
+            27.0242224
+          ],
+          [
+            88.2532809,
+            27.0241953
+          ],
+          [
+            88.2533535,
+            27.0241149
+          ],
+          [
+            88.2537354,
+            27.0238958
+          ],
+          [
+            88.2540159,
+            27.0234894
+          ],
+          [
+            88.2542172,
+            27.0233749
+          ],
+          [
+            88.2547159,
+            27.0233423
+          ],
+          [
+            88.2548664,
+            27.0232881
+          ],
+          [
+            88.2549164,
+            27.0231306
+          ],
+          [
+            88.2545338,
+            27.0226621
+          ],
+          [
+            88.254346,
+            27.0223706
+          ],
+          [
+            88.2539813,
+            27.0220456
+          ],
+          [
+            88.2536326,
+            27.0214053
+          ],
+          [
+            88.2536054,
+            27.0212014
+          ],
+          [
+            88.2536419,
+            27.0206865
+          ],
+          [
+            88.2537103,
+            27.020358
+          ],
+          [
+            88.2537264,
+            27.0201441
+          ],
+          [
+            88.2536755,
+            27.020072
+          ],
+          [
+            88.2533858,
+            27.0197805
+          ],
+          [
+            88.2532571,
+            27.0194316
+          ],
+          [
+            88.2531805,
+            27.0193723
+          ],
+          [
+            88.2530934,
+            27.0193468
+          ],
+          [
+            88.2529874,
+            27.019358
+          ],
+          [
+            88.2529177,
+            27.0194189
+          ],
+          [
+            88.2528333,
+            27.0195324
+          ],
+          [
+            88.2526576,
+            27.0198873
+          ],
+          [
+            88.252168,
+            27.0203603
+          ],
+          [
+            88.2520711,
+            27.0204339
+          ],
+          [
+            88.2519279,
+            27.020452
+          ],
+          [
+            88.2517867,
+            27.0204123
+          ],
+          [
+            88.2516611,
+            27.0203263
+          ],
+          [
+            88.2516047,
+            27.0203114
+          ],
+          [
+            88.2515175,
+            27.0203074
+          ],
+          [
+            88.251144,
+            27.0204139
+          ],
+          [
+            88.2508149,
+            27.0204476
+          ],
+          [
+            88.2506445,
+            27.0204464
+          ],
+          [
+            88.2504729,
+            27.0204472
+          ],
+          [
+            88.250383,
+            27.0204332
+          ],
+          [
+            88.2502945,
+            27.0203974
+          ],
+          [
+            88.2501859,
+            27.0203233
+          ],
+          [
+            88.250155,
+            27.0202552
+          ],
+          [
+            88.250147,
+            27.0201596
+          ],
+          [
+            88.250202,
+            27.0198837
+          ],
+          [
+            88.2502038,
+            27.0198332
+          ],
+          [
+            88.2502962,
+            27.0196744
+          ],
+          [
+            88.2502986,
+            27.0194584
+          ],
+          [
+            88.2502998,
+            27.0192767
+          ],
+          [
+            88.2502999,
+            27.0192572
+          ],
+          [
+            88.2502356,
+            27.0189593
+          ],
+          [
+            88.2501743,
+            27.0188419
+          ],
+          [
+            88.2499821,
+            27.0186746
+          ],
+          [
+            88.249569,
+            27.0184364
+          ],
+          [
+            88.2490499,
+            27.0181939
+          ],
+          [
+            88.2486858,
+            27.0176756
+          ],
+          [
+            88.24859,
+            27.0176013
+          ],
+          [
+            88.2484469,
+            27.0175744
+          ],
+          [
+            88.2482145,
+            27.0175152
+          ],
+          [
+            88.2481988,
+            27.01747
+          ],
+          [
+            88.2481366,
+            27.0173341
+          ],
+          [
+            88.248075,
+            27.0171138
+          ],
+          [
+            88.248032,
+            27.0170199
+          ],
+          [
+            88.2479508,
+            27.0169149
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348885962",
+        "name_en": "Eden Hospital",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "hospital"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2649487,
+              27.0450202
+            ],
+            [
+              88.2648461,
+              27.044915
+            ],
+            [
+              88.2649809,
+              27.0448106
+            ],
+            [
+              88.2650243,
+              27.044855
+            ],
+            [
+              88.2650939,
+              27.0448011
+            ],
+            [
+              88.2651835,
+              27.0447855
+            ],
+            [
+              88.2650976,
+              27.0445221
+            ],
+            [
+              88.2650641,
+              27.0442689
+            ],
+            [
+              88.2647046,
+              27.043938
+            ],
+            [
+              88.2645814,
+              27.0439362
+            ],
+            [
+              88.2644657,
+              27.0440358
+            ],
+            [
+              88.2645839,
+              27.0441446
+            ],
+            [
+              88.2644852,
+              27.0442297
+            ],
+            [
+              88.264556,
+              27.0442949
+            ],
+            [
+              88.264259,
+              27.0445509
+            ],
+            [
+              88.2648512,
+              27.0450961
+            ],
+            [
+              88.2649487,
+              27.0450202
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348887821",
+        "name_en": "St. Robert's School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2654351,
+              27.0463746
+            ],
+            [
+              88.265427,
+              27.0464925
+            ],
+            [
+              88.2655084,
+              27.0465366
+            ],
+            [
+              88.2656146,
+              27.0465524
+            ],
+            [
+              88.2657491,
+              27.0464957
+            ],
+            [
+              88.2658694,
+              27.0464105
+            ],
+            [
+              88.2659331,
+              27.0463601
+            ],
+            [
+              88.2659083,
+              27.0463191
+            ],
+            [
+              88.2659579,
+              27.0462687
+            ],
+            [
+              88.2660605,
+              27.0461836
+            ],
+            [
+              88.2661348,
+              27.0461269
+            ],
+            [
+              88.2661455,
+              27.0460953
+            ],
+            [
+              88.2660782,
+              27.0460449
+            ],
+            [
+              88.2660322,
+              27.0460228
+            ],
+            [
+              88.2659437,
+              27.0460165
+            ],
+            [
+              88.2659012,
+              27.0460323
+            ],
+            [
+              88.2659189,
+              27.0460764
+            ],
+            [
+              88.2655367,
+              27.0464358
+            ],
+            [
+              88.2654351,
+              27.0463746
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348909592",
+        "name_en": "St. Joseph's College - LD Ground",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2528041,
+              27.0629031
+            ],
+            [
+              88.2526873,
+              27.0628622
+            ],
+            [
+              88.2525139,
+              27.0628023
+            ],
+            [
+              88.2524042,
+              27.0627802
+            ],
+            [
+              88.252114,
+              27.0627676
+            ],
+            [
+              88.252114,
+              27.0626447
+            ],
+            [
+              88.2521317,
+              27.0625029
+            ],
+            [
+              88.2521175,
+              27.0624556
+            ],
+            [
+              88.2521565,
+              27.0622728
+            ],
+            [
+              88.2521635,
+              27.0622287
+            ],
+            [
+              88.2522048,
+              27.0622443
+            ],
+            [
+              88.2522697,
+              27.062276
+            ],
+            [
+              88.2524856,
+              27.0622961
+            ],
+            [
+              88.2526342,
+              27.0623201
+            ],
+            [
+              88.2527921,
+              27.0623486
+            ],
+            [
+              88.2528855,
+              27.0623674
+            ],
+            [
+              88.2528041,
+              27.0629031
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348912852",
+        "name_en": "St. Joseph's School (PD Field)",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2522202,
+              27.061592
+            ],
+            [
+              88.2524219,
+              27.0615857
+            ],
+            [
+              88.2524431,
+              27.0616519
+            ],
+            [
+              88.2525741,
+              27.0616645
+            ],
+            [
+              88.2526024,
+              27.0616015
+            ],
+            [
+              88.2527794,
+              27.0616299
+            ],
+            [
+              88.2527794,
+              27.0616897
+            ],
+            [
+              88.2529245,
+              27.0617118
+            ],
+            [
+              88.2529563,
+              27.0616614
+            ],
+            [
+              88.2530979,
+              27.0616897
+            ],
+            [
+              88.2530837,
+              27.0617307
+            ],
+            [
+              88.2532642,
+              27.0617685
+            ],
+            [
+              88.2534022,
+              27.0615416
+            ],
+            [
+              88.2533952,
+              27.0614502
+            ],
+            [
+              88.2532784,
+              27.0613998
+            ],
+            [
+              88.2531899,
+              27.061343
+            ],
+            [
+              88.2531085,
+              27.0612989
+            ],
+            [
+              88.2530094,
+              27.0612485
+            ],
+            [
+              88.2529245,
+              27.0612075
+            ],
+            [
+              88.2528147,
+              27.0611445
+            ],
+            [
+              88.2526741,
+              27.0611209
+            ],
+            [
+              88.2526051,
+              27.0611085
+            ],
+            [
+              88.2524938,
+              27.0610983
+            ],
+            [
+              88.2524254,
+              27.061176
+            ],
+            [
+              88.252344,
+              27.0612832
+            ],
+            [
+              88.2522556,
+              27.0614723
+            ],
+            [
+              88.2522202,
+              27.061592
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348916308",
+        "name_en": "MH Buthurey Ground",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2514824,
+              27.0646209
+            ],
+            [
+              88.2513049,
+              27.0644711
+            ],
+            [
+              88.2512115,
+              27.0642424
+            ],
+            [
+              88.2512255,
+              27.0639929
+            ],
+            [
+              88.2512976,
+              27.0638798
+            ],
+            [
+              88.251499,
+              27.0638862
+            ],
+            [
+              88.2516132,
+              27.0642175
+            ],
+            [
+              88.2517206,
+              27.0644254
+            ],
+            [
+              88.2516505,
+              27.0646084
+            ],
+            [
+              88.2514824,
+              27.0646209
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348918702",
+        "name_en": "Mount Hermon School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.251375,
+              27.0661138
+            ],
+            [
+              88.2513049,
+              27.066355
+            ],
+            [
+              88.2512162,
+              27.0667085
+            ],
+            [
+              88.2512536,
+              27.0668831
+            ],
+            [
+              88.2514264,
+              27.0670536
+            ],
+            [
+              88.2515291,
+              27.0669954
+            ],
+            [
+              88.2516505,
+              27.0670786
+            ],
+            [
+              88.2518093,
+              27.0670952
+            ],
+            [
+              88.2518326,
+              27.0668415
+            ],
+            [
+              88.2519167,
+              27.066592
+            ],
+            [
+              88.2520335,
+              27.0663092
+            ],
+            [
+              88.2520194,
+              27.0661013
+            ],
+            [
+              88.2519727,
+              27.0659807
+            ],
+            [
+              88.25187,
+              27.0659973
+            ],
+            [
+              88.2517486,
+              27.0660431
+            ],
+            [
+              88.2517112,
+              27.0661845
+            ],
+            [
+              88.251375,
+              27.0661138
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/348962073",
+        "name_en": "Government Boys High School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2608383,
+              27.0395403
+            ],
+            [
+              88.2610219,
+              27.0397263
+            ],
+            [
+              88.2611075,
+              27.0396593
+            ],
+            [
+              88.2609238,
+              27.0394733
+            ],
+            [
+              88.2608383,
+              27.0395403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/349450357",
+        "name_en": "St. Teresa School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2627665,
+              27.047625
+            ],
+            [
+              88.262809,
+              27.0476659
+            ],
+            [
+              88.2629399,
+              27.0477006
+            ],
+            [
+              88.2628267,
+              27.0479622
+            ],
+            [
+              88.2629541,
+              27.0479812
+            ],
+            [
+              88.2630532,
+              27.0477384
+            ],
+            [
+              88.2630921,
+              27.0476943
+            ],
+            [
+              88.2632372,
+              27.047521
+            ],
+            [
+              88.2631983,
+              27.0473917
+            ],
+            [
+              88.2630355,
+              27.0472972
+            ],
+            [
+              88.2629612,
+              27.0473318
+            ],
+            [
+              88.2627665,
+              27.047625
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/349466459",
+        "name_en": "St. Andrew's Church",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "denomination": "catholic",
+          "religion": "christian"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2669004,
+              27.0481087
+            ],
+            [
+              88.2670473,
+              27.0480914
+            ],
+            [
+              88.2670367,
+              27.0480362
+            ],
+            [
+              88.2671234,
+              27.0480173
+            ],
+            [
+              88.2670968,
+              27.0478392
+            ],
+            [
+              88.2670154,
+              27.0478487
+            ],
+            [
+              88.2670154,
+              27.0478219
+            ],
+            [
+              88.2668969,
+              27.0478392
+            ],
+            [
+              88.2669004,
+              27.0478645
+            ],
+            [
+              88.2668261,
+              27.0478723
+            ],
+            [
+              88.2668314,
+              27.0479307
+            ],
+            [
+              88.2667819,
+              27.0479385
+            ],
+            [
+              88.266796,
+              27.0480378
+            ],
+            [
+              88.2668969,
+              27.0480347
+            ],
+            [
+              88.2669004,
+              27.0481087
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/349479007",
+        "name_en": "Yuma Hospital Clinic",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "clinic"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "hospital"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2658225,
+              27.0438977
+            ],
+            [
+              88.2659352,
+              27.0438762
+            ],
+            [
+              88.265895,
+              27.04358
+            ],
+            [
+              88.2657823,
+              27.0436158
+            ],
+            [
+              88.2658225,
+              27.0438977
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/350285821",
+        "name_en": "Head Post Office",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "post_office",
+          "ele": "2"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": 2.0,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.265045,
+              27.0399408
+            ],
+            [
+              88.2652838,
+              27.0400252
+            ],
+            [
+              88.2653195,
+              27.039945
+            ],
+            [
+              88.2652729,
+              27.0399285
+            ],
+            [
+              88.2653553,
+              27.0397438
+            ],
+            [
+              88.2652156,
+              27.0396944
+            ],
+            [
+              88.2651327,
+              27.0398804
+            ],
+            [
+              88.2650802,
+              27.0398618
+            ],
+            [
+              88.265045,
+              27.0399408
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/350289106",
+        "name_en": "Turnbull High School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2640425,
+              27.0383798
+            ],
+            [
+              88.2643805,
+              27.0384706
+            ],
+            [
+              88.2644019,
+              27.0382341
+            ],
+            [
+              88.2643697,
+              27.0381959
+            ],
+            [
+              88.2642946,
+              27.0381911
+            ],
+            [
+              88.2642034,
+              27.0382102
+            ],
+            [
+              88.2641283,
+              27.0382436
+            ],
+            [
+              88.2640747,
+              27.0382771
+            ],
+            [
+              88.264064,
+              27.0383105
+            ],
+            [
+              88.2640425,
+              27.0383798
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/350289107",
+        "name_en": "Turnbull Church",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "place_of_worship",
+          "denomination": "protestant",
+          "religion": "christian"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2638301,
+              27.0384644
+            ],
+            [
+              88.2638815,
+              27.0383896
+            ],
+            [
+              88.2639375,
+              27.0384145
+            ],
+            [
+              88.2640053,
+              27.0383542
+            ],
+            [
+              88.2638768,
+              27.0382315
+            ],
+            [
+              88.2638185,
+              27.0383126
+            ],
+            [
+              88.2638511,
+              27.0383459
+            ],
+            [
+              88.2637881,
+              27.0384333
+            ],
+            [
+              88.2638301,
+              27.0384644
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/352746947",
+        "name_en": "Bimal Gurung Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2648893,
+              27.0402111
+            ],
+            [
+              88.2648628,
+              27.0402539
+            ],
+            [
+              88.2648431,
+              27.0403191
+            ],
+            [
+              88.2648669,
+              27.0403593
+            ],
+            [
+              88.2649058,
+              27.0403856
+            ],
+            [
+              88.2649512,
+              27.0404055
+            ],
+            [
+              88.2651925,
+              27.0405509
+            ],
+            [
+              88.2652868,
+              27.0404761
+            ],
+            [
+              88.2651853,
+              27.0402961
+            ],
+            [
+              88.2650667,
+              27.0402219
+            ],
+            [
+              88.2650378,
+              27.0402757
+            ],
+            [
+              88.2648893,
+              27.0402111
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/352754281",
+        "name_en": "Dargon Market",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "marketplace"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2646812,
+              27.0402176
+            ],
+            [
+              88.2647624,
+              27.0401047
+            ],
+            [
+              88.2648357,
+              27.0401465
+            ],
+            [
+              88.2647544,
+              27.0402595
+            ],
+            [
+              88.2646812,
+              27.0402176
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/352754282",
+        "name_en": "Pradhan Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.264177,
+              27.0394112
+            ],
+            [
+              88.2640169,
+              27.0394881
+            ],
+            [
+              88.2640887,
+              27.0395362
+            ],
+            [
+              88.2641171,
+              27.0395219
+            ],
+            [
+              88.2641474,
+              27.0395574
+            ],
+            [
+              88.264237,
+              27.039503
+            ],
+            [
+              88.264177,
+              27.0394112
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/451951469",
+        "name_en": "Himalayan Mountaineering Institute",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "college"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.252825,
+              27.0592769
+            ],
+            [
+              88.2522564,
+              27.0582498
+            ],
+            [
+              88.2524897,
+              27.0581686
+            ],
+            [
+              88.2542627,
+              27.0582689
+            ],
+            [
+              88.2538979,
+              27.059296
+            ],
+            [
+              88.252825,
+              27.0592769
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/572594480",
+        "name_en": "Municipal Girls High School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2644667,
+              27.039815
+            ],
+            [
+              88.264519,
+              27.0398038
+            ],
+            [
+              88.2645621,
+              27.0397947
+            ],
+            [
+              88.2644986,
+              27.0395576
+            ],
+            [
+              88.2644032,
+              27.0395779
+            ],
+            [
+              88.2644529,
+              27.0397634
+            ],
+            [
+              88.2644667,
+              27.039815
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/572594482",
+        "name_en": "Municipal Girls High School",
+        "name_ne": null,
+        "osm_tags": {
+          "amenity": "school"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "school"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2642854,
+              27.0398535
+            ],
+            [
+              88.2644667,
+              27.039815
+            ],
+            [
+              88.2644529,
+              27.0397634
+            ],
+            [
+              88.2642716,
+              27.039802
+            ],
+            [
+              88.2642854,
+              27.0398535
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/572594493",
+        "name_en": "Darjeeling Himalayan Railway",
+        "name_ne": null,
+        "osm_tags": {
+          "historic": "yes"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "landmark"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            88.2628137,
+            27.0374507
+          ],
+          [
+            88.2628164,
+            27.0376203
+          ],
+          [
+            88.2630336,
+            27.0381292
+          ],
+          [
+            88.2632214,
+            27.0382749
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/1363391783",
+        "name_en": "The Elgin",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2668547,
+              27.0462829
+            ],
+            [
+              88.2669857,
+              27.0461362
+            ],
+            [
+              88.2670768,
+              27.0460806
+            ],
+            [
+              88.266952,
+              27.045625
+            ],
+            [
+              88.2669443,
+              27.0455715
+            ],
+            [
+              88.2669396,
+              27.0455383
+            ],
+            [
+              88.2669333,
+              27.0454216
+            ],
+            [
+              88.2668535,
+              27.0453994
+            ],
+            [
+              88.2667561,
+              27.0455294
+            ],
+            [
+              88.2666401,
+              27.0458206
+            ],
+            [
+              88.2665927,
+              27.0460884
+            ],
+            [
+              88.2665677,
+              27.0463029
+            ],
+            [
+              88.2667786,
+              27.0463818
+            ],
+            [
+              88.2668547,
+              27.0462829
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/1363393827",
+        "name_en": "Windamere Hotel",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2671694,
+              27.0466331
+            ],
+            [
+              88.2676146,
+              27.0467533
+            ],
+            [
+              88.2676496,
+              27.046712
+            ],
+            [
+              88.2677012,
+              27.0465339
+            ],
+            [
+              88.2677352,
+              27.0464109
+            ],
+            [
+              88.2678063,
+              27.0463513
+            ],
+            [
+              88.2679093,
+              27.0463127
+            ],
+            [
+              88.2679938,
+              27.0463127
+            ],
+            [
+              88.2680165,
+              27.046265
+            ],
+            [
+              88.267998,
+              27.0461907
+            ],
+            [
+              88.2680189,
+              27.0461321
+            ],
+            [
+              88.2680278,
+              27.0461071
+            ],
+            [
+              88.2680588,
+              27.0460264
+            ],
+            [
+              88.2679887,
+              27.0458979
+            ],
+            [
+              88.2679547,
+              27.0457382
+            ],
+            [
+              88.2679001,
+              27.0455142
+            ],
+            [
+              88.2678568,
+              27.045394
+            ],
+            [
+              88.2676084,
+              27.0454261
+            ],
+            [
+              88.267562,
+              27.0454307
+            ],
+            [
+              88.2674342,
+              27.0458639
+            ],
+            [
+              88.2674122,
+              27.0459244
+            ],
+            [
+              88.2672972,
+              27.0462393
+            ],
+            [
+              88.2672384,
+              27.0464266
+            ],
+            [
+              88.2671694,
+              27.0466331
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "external_id": "osm:way/1573794038",
+        "name_en": "Hotel Sonar Bangla",
+        "name_ne": null,
+        "osm_tags": {
+          "tourism": "hotel"
+        },
+        "pilot_area": "tukvar-valley",
+        "region": "Darjeeling",
+        "source": "OpenStreetMap (Overpass API)",
+        "licence": "ODbL 1.0 (Open Database License)",
+        "verification_status": "osm_community",
+        "elevation_m": null,
+        "category": "tourism"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88.2664863,
+              27.0433348
+            ],
+            [
+              88.2666178,
+              27.0433366
+            ],
+            [
+              88.2666186,
+              27.0432903
+            ],
+            [
+              88.2666205,
+              27.0431843
+            ],
+            [
+              88.266489,
+              27.0431825
+            ],
+            [
+              88.2664863,
+              27.0433348
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
