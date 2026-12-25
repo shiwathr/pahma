@@ -61,6 +61,7 @@ interface Props {
   satLayer?: SatelliteLayerDef | null;
   satOpacity?: number;
   placesGeojson: GeoJSON.FeatureCollection | null;
+  permanentFeaturesGeojson?: GeoJSON.FeatureCollection | null;
   pilotData: TukvarPilotData | null;
   boundariesGeojson: GeoJSON.FeatureCollection | null;
   contoursGeojson: GeoJSON.FeatureCollection | null;
@@ -76,6 +77,7 @@ interface Props {
   flyToTarget: { lat: number; lng: number; zoom?: number; pitch?: number; ts: number } | null;
   onMapClick: (lat: number, lng: number) => void;
   onSelectPlace: (place: PlaceItem) => void;
+  onSelectPermanentFeature?: (id: string) => void;
   onCoordsMove: (lat: number, lng: number, zoom: number) => void;
   onBoundsChange: (bbox: [number, number, number, number]) => void;
   mapRefOut: React.MutableRefObject<maplibregl.Map | null>;
@@ -90,6 +92,7 @@ export const MapCanvas: React.FC<Props> = ({
   satLayer,
   satOpacity = 0.85,
   placesGeojson,
+  permanentFeaturesGeojson,
   pilotData,
   boundariesGeojson,
   contoursGeojson,
@@ -105,6 +108,7 @@ export const MapCanvas: React.FC<Props> = ({
   flyToTarget,
   onMapClick,
   onSelectPlace,
+  onSelectPermanentFeature,
   onCoordsMove,
   onBoundsChange,
   mapRefOut,
@@ -115,8 +119,24 @@ export const MapCanvas: React.FC<Props> = ({
   const waypointMarkersRef = useRef<maplibregl.Marker[]>([]);
 
   // Store latest callbacks in refs to avoid stale closures in MapLibre events
-  const cbRef = useRef({ onMapClick, onSelectPlace, onCoordsMove, onBoundsChange, drawMode, pickMode });
-  cbRef.current = { onMapClick, onSelectPlace, onCoordsMove, onBoundsChange, drawMode, pickMode };
+  const cbRef = useRef({
+    onMapClick,
+    onSelectPlace,
+    onSelectPermanentFeature,
+    onCoordsMove,
+    onBoundsChange,
+    drawMode,
+    pickMode,
+  });
+  cbRef.current = {
+    onMapClick,
+    onSelectPlace,
+    onSelectPermanentFeature,
+    onCoordsMove,
+    onBoundsChange,
+    drawMode,
+    pickMode,
+  };
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -159,24 +179,40 @@ export const MapCanvas: React.FC<Props> = ({
     });
 
     map.on('click', (e) => {
-      const features = map.queryRenderedFeatures(e.point, {
-        layers: map.getLayer('pahma-places-circle') ? ['pahma-places-circle'] : [],
-      });
-      if (features.length > 0 && cbRef.current.drawMode === 'none' && cbRef.current.pickMode === 'none') {
-        const props = features[0].properties || {};
-        cbRef.current.onSelectPlace({
-          id: props.id ? Number(props.id) : null,
-          name_en: String(props.name_en || 'Place'),
-          name_ne: props.name_ne ? String(props.name_ne) : null,
-          category: String(props.category || 'landmark'),
-          region: String(props.region || 'Darjeeling'),
-          pilot_area: props.pilot_area ? String(props.pilot_area) : null,
-          elevation_m: props.elevation_m ? Number(props.elevation_m) : null,
-          lat: Number(props.lat || e.lngLat.lat),
-          lng: Number(props.lng || e.lngLat.lng),
-          verification_status: String(props.verification_status || 'osm_community'),
+      if (cbRef.current.drawMode === 'none' && cbRef.current.pickMode === 'none') {
+        const permLayers = ['pahma-permanent-pt', 'pahma-permanent-line', 'pahma-permanent-fill'].filter((id) =>
+          map.getLayer(id)
+        );
+        if (permLayers.length > 0 && cbRef.current.onSelectPermanentFeature) {
+          const permHits = map.queryRenderedFeatures(e.point, { layers: permLayers });
+          if (permHits.length > 0) {
+            const pid = permHits[0].properties?.id;
+            if (pid) {
+              cbRef.current.onSelectPermanentFeature(String(pid));
+              return;
+            }
+          }
+        }
+
+        const features = map.queryRenderedFeatures(e.point, {
+          layers: map.getLayer('pahma-places-circle') ? ['pahma-places-circle'] : [],
         });
-        return;
+        if (features.length > 0) {
+          const props = features[0].properties || {};
+          cbRef.current.onSelectPlace({
+            id: props.id ? Number(props.id) : null,
+            name_en: String(props.name_en || 'Place'),
+            name_ne: props.name_ne ? String(props.name_ne) : null,
+            category: String(props.category || 'landmark'),
+            region: String(props.region || 'Darjeeling'),
+            pilot_area: props.pilot_area ? String(props.pilot_area) : null,
+            elevation_m: props.elevation_m ? Number(props.elevation_m) : null,
+            lat: Number(props.lat || e.lngLat.lat),
+            lng: Number(props.lng || e.lngLat.lng),
+            verification_status: String(props.verification_status || 'osm_community'),
+          });
+          return;
+        }
       }
       cbRef.current.onMapClick(e.lngLat.lat, e.lngLat.lng);
     });
@@ -673,11 +709,121 @@ export const MapCanvas: React.FC<Props> = ({
       map.setLayoutProperty('pahma-places-circle', 'visibility', overlays.places ? 'visible' : 'none');
       map.setLayoutProperty('pahma-places-label', 'visibility', overlays.places ? 'visible' : 'none');
     }
+
+    // 12. Permanent Owner-Published Map Features (Pins, Lines, Polygons from Firestore pahma-db)
+    const permFc = permanentFeaturesGeojson || EMPTY_FC;
+    upsertSource('pahma-permanent', permFc);
+
+    const permLabelFeats: GeoJSON.Feature[] = (permFc.features || []).map((f) => {
+      let coords: [number, number] = [88.2627, 27.058];
+      const g = f.geometry;
+      if (g.type === 'Point') {
+        coords = [g.coordinates[0], g.coordinates[1]];
+      } else if (g.type === 'LineString' && g.coordinates.length > 0) {
+        const mid = g.coordinates[Math.floor(g.coordinates.length / 2)];
+        coords = [mid[0], mid[1]];
+      } else if (g.type === 'Polygon' && g.coordinates[0]?.length > 0) {
+        const ring = g.coordinates[0];
+        const pts = ring.length > 1 ? ring.slice(0, -1) : ring;
+        coords = [
+          pts.reduce((s, c) => s + c[0], 0) / pts.length,
+          pts.reduce((s, c) => s + c[1], 0) / pts.length,
+        ];
+      }
+      const p = f.properties || {};
+      const label = p.name_ne ? `${p.name_en}\n${p.name_ne}` : String(p.name_en || p.name || '');
+      return {
+        type: 'Feature',
+        properties: { id: p.id, label, color: p.color || '#153A2E', feature_type: p.feature_type },
+        geometry: { type: 'Point', coordinates: coords },
+      };
+    });
+    upsertSource('pahma-permanent-labels', { type: 'FeatureCollection', features: permLabelFeats });
+
+    if (!map.getLayer('pahma-permanent-fill')) {
+      map.addLayer({
+        id: 'pahma-permanent-fill',
+        type: 'fill',
+        source: 'pahma-permanent',
+        filter: ['==', ['geometry-type'], 'Polygon'],
+        paint: {
+          'fill-color': ['coalesce', ['get', 'color'], '#2C6A50'],
+          'fill-opacity': 0.28,
+        },
+      });
+      map.addLayer({
+        id: 'pahma-permanent-line-casing',
+        type: 'line',
+        source: 'pahma-permanent',
+        filter: ['in', ['geometry-type'], ['literal', ['LineString', 'Polygon']]],
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#FFFFFF',
+          'line-width': 5.6,
+          'line-opacity': 0.85,
+        },
+      });
+      map.addLayer({
+        id: 'pahma-permanent-line',
+        type: 'line',
+        source: 'pahma-permanent',
+        filter: ['in', ['geometry-type'], ['literal', ['LineString', 'Polygon']]],
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': ['coalesce', ['get', 'color'], '#153A2E'],
+          'line-width': 3.2,
+          'line-opacity': 0.98,
+        },
+      });
+      map.addLayer({
+        id: 'pahma-permanent-pt-ring',
+        type: 'circle',
+        source: 'pahma-permanent',
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-radius': 12.5,
+          'circle-color': ['coalesce', ['get', 'color'], '#153A2E'],
+          'circle-opacity': 0.22,
+        },
+      });
+      map.addLayer({
+        id: 'pahma-permanent-pt',
+        type: 'circle',
+        source: 'pahma-permanent',
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-radius': 8,
+          'circle-color': ['coalesce', ['get', 'color'], '#153A2E'],
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#FFFFFF',
+        },
+      });
+      map.addLayer({
+        id: 'pahma-permanent-label',
+        type: 'symbol',
+        source: 'pahma-permanent-labels',
+        layout: {
+          'text-font': ['Noto Sans Regular'],
+          'text-field': ['coalesce', ['get', 'label'], ''],
+          'text-size': 11.5,
+          'text-offset': [0, 1.35],
+          'text-anchor': 'top',
+          'text-optional': true,
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': '#0F2A20',
+          'text-halo-color': '#FFFFFF',
+          'text-halo-width': 2,
+        },
+      });
+    }
   }, [
     styleTick,
     overlays,
     terrainExaggeration,
     placesGeojson,
+    permanentFeaturesGeojson,
     pilotData,
     boundariesGeojson,
     contoursGeojson,

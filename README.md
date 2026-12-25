@@ -21,6 +21,16 @@ PAHMA is an independent, open-source-powered mapping, navigation, GIS, and geosp
 | GIS Export | GeoJSON, KML, GPX, and genuine QGIS-compatible OGC GeoPackage (`.gpkg`) | None |
 | Offline | Installable Android/Desktop PWA, Service Worker tile cache, IndexedDB bundles & sync queue | None |
 | Vector Tiles | Planetiler / PMTiles regional build script (`scripts/export_pmtiles.sh`) | None |
+| Permanent Map Maker | Firebase Auth (Google Sign-In) + Firestore Enterprise DB `pahma-db` (owner-only write, public read, zero PII) | Free tier |
+
+---
+
+## Owner Google Login & Permanent Map Maker
+
+- Verified platform owner (`shiwathr@gmail.com`) can sign in via **Profile → Continue with Google** on the web app.
+- Signing in unlocks the floating **`+ Pin` / `+ Line` / `+ Polygon`** toolbar above the map.
+- Every permanent feature saves EN/NE names, category, custom color, division/locality, DEM-sampled elevation, description, access notes, tags, optional `https://` photo URL, and source note to Firestore (`pahma-db` → `map_features`).
+- All visitors see permanent markers, lines, and polygons live and can search/inspect/export them as GeoJSON, while `firestore.rules` restricts all writes strictly to the verified owner account.
 
 ---
 

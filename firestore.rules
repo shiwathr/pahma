@@ -1,0 +1,203 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection map_features/{featureId}:
+//     Public permanent pins, lines, and polygons published exclusively by the platform owner (zero PII).
+//     Fields: nameEn (string, 1..160), nameNe (string, 0..160, optional), featureType ('pin'|'line'|'polygon', immutable),
+//             category (enum string), color (hex #RRGGBB), description (string, 0..2000), notes (string, 0..1000),
+//             division (string, 0..120), elevationM (number|null, -500..9000), photoUrl (https URL or ''),
+//             tags (list of <=12 non-empty strings, each <=40 chars), geometryJson (string, 2..100000),
+//             centroidLat (-90..90), centroidLng (-180..180), distanceM (>=0), areaM2 (>=0),
+//             ownerId (immutable uid), sourceNote (string, 0..240), verificationStatus ('verified'),
+//             createdAt (timestamp == request.time, immutable), updatedAt (timestamp == request.time).
+//   Collection users/{userId}:
+//     PII-free user profile: uid (immutable), displayName (1..120), photoURL (optional https URL),
+//     role ('user' on client create; immutable), createdAt (timestamp == request.time, immutable),
+//     updatedAt (timestamp == request.time).
+//   Collection users_private/{userId}:
+//     Private user metadata: uid (immutable), email (verified token email, <=320, immutable),
+//     preferredLanguage ('en'|'ne'), updatedAt (timestamp == request.time).
+//
+// Access Matrix:
+//   map_features/{featureId} -> get/list: public (zero PII, intentionally published map data); create/update/delete: isAdmin() (shiwathr@gmail.com, verified)
+//   users/{userId}           -> get: isOwner(userId) || isAdmin(); list: isAdmin(); create: isOwner(userId) with role == 'user'; update: isOwner(userId) (role/uid/createdAt immutable) || isAdmin(); delete: isAdmin()
+//   users_private/{userId}   -> get: isOwner(userId) || isAdmin(); list: isAdmin(); create: isOwner(userId) with verified matching email; update: isOwner(userId) (uid/email immutable) || isAdmin(); delete: isAdmin()
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'shiwathr@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$');
+    }
+
+    function isValidOptionalUrl(url) {
+      return url == ''
+        || (url is string && url.size() <= 2048 && url.matches('^https://.*'));
+    }
+
+    function isValidHexColor(color) {
+      return color is string && color.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    function isValidTagAt(tags, idx) {
+      return tags.size() <= idx
+        || (tags[idx] is string && tags[idx].size() >= 1 && tags[idx].size() <= 40);
+    }
+
+    function isValidTags(tags) {
+      return tags is list
+        && tags.size() <= 12
+        && isValidTagAt(tags, 0)
+        && isValidTagAt(tags, 1)
+        && isValidTagAt(tags, 2)
+        && isValidTagAt(tags, 3)
+        && isValidTagAt(tags, 4)
+        && isValidTagAt(tags, 5)
+        && isValidTagAt(tags, 6)
+        && isValidTagAt(tags, 7)
+        && isValidTagAt(tags, 8)
+        && isValidTagAt(tags, 9)
+        && isValidTagAt(tags, 10)
+        && isValidTagAt(tags, 11);
+    }
+
+    function isValidMapFeature(data) {
+      return hasRequiredFields([
+        'nameEn', 'featureType', 'category', 'color', 'geometryJson',
+        'centroidLat', 'centroidLng', 'distanceM', 'areaM2',
+        'ownerId', 'verificationStatus', 'createdAt', 'updatedAt'
+      ])
+      && hasOnlyAllowedFields([
+        'nameEn', 'nameNe', 'featureType', 'category', 'color',
+        'description', 'notes', 'division', 'elevationM', 'photoUrl',
+        'tags', 'geometryJson', 'centroidLat', 'centroidLng',
+        'distanceM', 'areaM2', 'ownerId',
+        'sourceNote', 'verificationStatus', 'createdAt', 'updatedAt'
+      ])
+      && data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 160
+      && (!('nameNe' in data) || (data.nameNe is string && data.nameNe.size() <= 160))
+      && data.featureType in ['pin', 'line', 'polygon']
+      && data.category in [
+        'village', 'tea_estate', 'water', 'road', 'footpath',
+        'school', 'hospital', 'tourism', 'heritage', 'agriculture',
+        'hazard', 'landmark'
+      ]
+      && isValidHexColor(data.color)
+      && (!('description' in data) || (data.description is string && data.description.size() <= 2000))
+      && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+      && (!('division' in data) || (data.division is string && data.division.size() <= 120))
+      && (!('elevationM' in data) || data.elevationM == null || (data.elevationM is number && data.elevationM >= -500 && data.elevationM <= 9000))
+      && (!('photoUrl' in data) || isValidOptionalUrl(data.photoUrl))
+      && (!('tags' in data) || isValidTags(data.tags))
+      && data.geometryJson is string && data.geometryJson.size() >= 2 && data.geometryJson.size() <= 100000
+      && data.centroidLat is number && data.centroidLat >= -90 && data.centroidLat <= 90
+      && data.centroidLng is number && data.centroidLng >= -180 && data.centroidLng <= 180
+      && data.distanceM is number && data.distanceM >= 0 && data.distanceM <= 20000000
+      && data.areaM2 is number && data.areaM2 >= 0 && data.areaM2 <= 1000000000000
+      && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+      && (!('sourceNote' in data) || (data.sourceNote is string && data.sourceNote.size() <= 240))
+      && data.verificationStatus == 'verified'
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || isValidOptionalUrl(data.photoURL))
+        && data.role in ['user']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return hasRequiredFields(['uid', 'email', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'email', 'preferredLanguage', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && isValidEmail(data.email)
+        && (!('preferredLanguage' in data) || data.preferredLanguage in ['en', 'ne'])
+        && data.updatedAt is timestamp;
+    }
+
+    match /map_features/{featureId} {
+      allow get, list: if true;
+      allow create: if isAdmin()
+        && isValidMapFeature(request.resource.data)
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidMapFeature(request.resource.data)
+        && areImmutableFieldsUnchanged(['featureType', 'ownerId', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isValidUser(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.resource.data.role == 'user'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if (isOwner(userId) || isAdmin())
+        && isValidUser(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'role', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /users_private/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId)
+        && isValidUserPrivate(request.resource.data)
+        && request.resource.data.uid == userId
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.updatedAt == request.time;
+      allow update: if (isOwner(userId) || isAdmin())
+        && isValidUserPrivate(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'email'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

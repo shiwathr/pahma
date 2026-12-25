@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "MapFeature": {
+      "title": "Permanent Map Feature (Pin, Line, or Polygon)",
+      "description": "Public geographic marker, line, or polygon permanently published on PAHMA by the platform owner.",
+      "type": "object",
+      "properties": {
+        "nameEn": { "type": "string", "maxLength": 160 },
+        "nameNe": { "type": "string", "maxLength": 160 },
+        "featureType": { "type": "string", "enum": ["pin", "line", "polygon"] },
+        "category": {
+          "type": "string",
+          "enum": [
+            "village", "tea_estate", "water", "road", "footpath",
+            "school", "hospital", "tourism", "heritage", "agriculture",
+            "hazard", "landmark"
+          ]
+        },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "division": { "type": "string", "maxLength": 120 },
+        "elevationM": { "type": "number" },
+        "photoUrl": { "type": "string", "maxLength": 2048 },
+        "tags": { "type": "array", "maxItems": 12 },
+        "geometryJson": { "type": "string", "maxLength": 100000 },
+        "centroidLat": { "type": "number" },
+        "centroidLng": { "type": "number" },
+        "distanceM": { "type": "number" },
+        "areaM2": { "type": "number" },
+        "ownerId": { "type": "string" },
+        "sourceNote": { "type": "string", "maxLength": 240 },
+        "verificationStatus": { "type": "string", "enum": ["verified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "nameEn", "featureType", "category", "color", "geometryJson",
+        "centroidLat", "centroidLng", "distanceM", "areaM2",
+        "ownerId", "verificationStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "UserPublicProfile": {
+      "title": "Public User Profile",
+      "description": "PII-free user profile for signed-in PAHMA users.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "role": { "type": "string", "enum": ["user"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "Private User Profile",
+      "description": "Private user metadata storing email and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "maxLength": 320 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "ne"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/map_features/{featureId}": {
+      "schema": { "$ref": "#/entities/MapFeature" },
+      "description": "Permanent public map pins, lines, and polygons published exclusively by owner shiwathr@gmail.com."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Minimal PII-free user profiles."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private user email and settings readable only by the user or owner."
+    }
+  }
+}

@@ -1,20 +1,25 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   Compass,
   Database,
   Layers,
   Map as MapIcon,
+  MapPin,
+  Minus,
   Moon,
   Mountain,
   Navigation,
+  Pentagon,
   Ruler,
   Satellite,
   Search,
-  Sparkles,
+  ShieldCheck,
   Sun,
+  Undo2,
   User as UserIcon,
   X,
 } from 'lucide-react';
@@ -33,12 +38,26 @@ import type {
   Waypoint,
 } from './types/pahma';
 import { pahmaApi, getStoredToken, isStandaloneMode } from './lib/api';
+import { auth, isOwnerUser, onAuthStateChanged, type FirebaseUser } from './lib/firebase';
+import {
+  createPermanentFeature,
+  deletePermanentFeature,
+  permanentFeaturesToGeojson,
+  subscribePermanentFeatures,
+  syncSignedInUserProfile,
+  updatePermanentFeature,
+  type MapFeatureInput,
+  type PermanentFeatureType,
+  type PermanentMapFeature,
+} from './lib/mapFeaturesDb';
 import type { SatelliteLayerDef } from './lib/satellite';
 import { offlineDb } from './lib/offlineDb';
-import { categoryColor, categoryLabel, lineDistanceM, polygonAreaM2 } from './lib/geo';
+import { categoryColor, categoryLabel, formatArea, formatDistance, lineDistanceM, polygonAreaM2 } from './lib/geo';
 import { PahmaLogo } from './components/PahmaLogo';
 import { MapCanvas } from './components/MapCanvas';
 import { PlaceDetailCard } from './components/PlaceDetailCard';
+import { PermanentFeatureCard } from './components/PermanentFeatureCard';
+import { MapMakerModal } from './components/MapMakerModal';
 import { NavigatePanel } from './components/NavigatePanel';
 import { GisPanel } from './components/GisPanel';
 import { TerrainPanel } from './components/TerrainPanel';
@@ -46,7 +65,6 @@ import { StudioPanel } from './components/StudioPanel';
 import { ProfileOfflinePanel } from './components/ProfileOfflinePanel';
 import { SatellitePanel } from './components/SatellitePanel';
 import { SplitCompareOverlay } from './components/SplitCompareOverlay';
-import { CommercialModal } from './components/CommercialModal';
 
 const NAV_ITEMS: { id: ModuleTab; label: string; ne: string; icon: React.FC<any> }[] = [
   { id: 'explore', label: 'Explore', ne: 'खोज', icon: Compass },
@@ -145,10 +163,156 @@ export default function App() {
   const [compareEnabled, setCompareEnabled] = useState(false);
   const [compareLayer, setCompareLayer] = useState<SatelliteLayerDef | null>(null);
 
-  // Commercial / Partner & Embed modal state
-  const [commercialOpen, setCommercialOpen] = useState(false);
+  // Embed mode
   const [isEmbed] = useState(() => new URLSearchParams(window.location.search).get('embed') === '1');
   const [embedLabel] = useState(() => new URLSearchParams(window.location.search).get('label') || 'PAHMA Map');
+
+  // Firebase Auth & Permanent Owner Map Maker state (`pahma-db`)
+  const [fbUser, setFbUser] = useState<FirebaseUser | null>(null);
+  const isOwner = isOwnerUser(fbUser);
+  const [permanentFeatures, setPermanentFeatures] = useState<PermanentMapFeature[]>([]);
+  const [permDrawMode, setPermDrawMode] = useState<'none' | 'pin' | 'line' | 'polygon'>('none');
+  const [permDraftCoords, setPermDraftCoords] = useState<number[][]>([]);
+  const [pendingGeom, setPendingGeom] = useState<{ type: PermanentFeatureType; geometry: GeoJSON.Geometry } | null>(null);
+  const [editingFeature, setEditingFeature] = useState<PermanentMapFeature | null>(null);
+  const [selectedPermanentFeature, setSelectedPermanentFeature] = useState<PermanentMapFeature | null>(null);
+  const [savingPerm, setSavingPerm] = useState(false);
+  const [permError, setPermError] = useState<string | null>(null);
+  const [permToast, setPermToast] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setPermToast(msg);
+    setTimeout(() => setPermToast((prev) => (prev === msg ? null : prev)), 3200);
+  }, []);
+
+  const permanentFeaturesGeojson = useMemo(
+    () => permanentFeaturesToGeojson(permanentFeatures),
+    [permanentFeatures]
+  );
+
+  // Sync Firebase Auth state
+  useEffect(() => {
+    return onAuthStateChanged(auth, (u) => {
+      setFbUser(u);
+      if (u) {
+        syncSignedInUserProfile(u).catch(() => {});
+      }
+    });
+  }, []);
+
+  // Real-time public subscription to permanent owner-published map features
+  useEffect(() => {
+    return subscribePermanentFeatures(
+      (items) => setPermanentFeatures(items),
+      () => {}
+    );
+  }, []);
+
+  // Keep selected permanent feature fresh if edited live
+  useEffect(() => {
+    if (!selectedPermanentFeature) return;
+    const latest = permanentFeatures.find((f) => f.id === selectedPermanentFeature.id);
+    if (!latest) setSelectedPermanentFeature(null);
+    else if (latest !== selectedPermanentFeature) setSelectedPermanentFeature(latest);
+  }, [permanentFeatures, selectedPermanentFeature]);
+
+  // Client-side search match across permanent features
+  const matchingPermanentFeatures = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return permanentFeatures
+      .filter(
+        (pf) =>
+          pf.nameEn.toLowerCase().includes(q) ||
+          pf.nameNe.toLowerCase().includes(q) ||
+          pf.division.toLowerCase().includes(q) ||
+          pf.category.toLowerCase().includes(q) ||
+          pf.tags.some((t) => t.toLowerCase().includes(q))
+      )
+      .slice(0, 6);
+  }, [permanentFeatures, searchQuery]);
+
+  const handleStartPermanentDraw = useCallback(
+    (mode: 'pin' | 'line' | 'polygon') => {
+      if (!isOwner) return;
+      setDrawMode('none');
+      setDraftCoords([]);
+      setPickMode('none');
+      setPermDraftCoords([]);
+      setPermError(null);
+      setEditingFeature(null);
+      setPendingGeom(null);
+      setSelectedPermanentFeature(null);
+      setSelectedPlace(null);
+      setPermDrawMode(mode);
+    },
+    [isOwner]
+  );
+
+  const handleCancelPermanentDraw = useCallback(() => {
+    setPermDrawMode('none');
+    setPermDraftCoords([]);
+  }, []);
+
+  const handleFinishPermanentSketch = useCallback(() => {
+    if (permDrawMode === 'line' && permDraftCoords.length >= 2) {
+      setPendingGeom({
+        type: 'line',
+        geometry: { type: 'LineString', coordinates: permDraftCoords },
+      });
+      setPermDrawMode('none');
+      setPermDraftCoords([]);
+    } else if (permDrawMode === 'polygon' && permDraftCoords.length >= 3) {
+      const ring = [...permDraftCoords, permDraftCoords[0]];
+      setPendingGeom({
+        type: 'polygon',
+        geometry: { type: 'Polygon', coordinates: [ring] },
+      });
+      setPermDrawMode('none');
+      setPermDraftCoords([]);
+    }
+  }, [permDrawMode, permDraftCoords]);
+
+  const handleSavePermanentFeature = useCallback(
+    async (data: MapFeatureInput) => {
+      setSavingPerm(true);
+      setPermError(null);
+      try {
+        if (editingFeature) {
+          await updatePermanentFeature(editingFeature.id, data);
+          showToast(`Updated "${data.nameEn}" permanently`);
+        } else {
+          await createPermanentFeature(data);
+          showToast(`Saved "${data.nameEn}" permanently on PAHMA`);
+        }
+        setPendingGeom(null);
+        setEditingFeature(null);
+      } catch (err: any) {
+        let msg = err?.message || 'Failed to save permanent feature.';
+        try {
+          const parsed = JSON.parse(msg);
+          if (parsed?.error) msg = parsed.error;
+        } catch {}
+        setPermError(msg);
+      } finally {
+        setSavingPerm(false);
+      }
+    },
+    [editingFeature, showToast]
+  );
+
+  const handleDeletePermanentFeature = useCallback(
+    async (feature: PermanentMapFeature) => {
+      try {
+        await deletePermanentFeature(feature.id);
+        setSelectedPermanentFeature(null);
+        showToast(`Deleted "${feature.nameEn}"`);
+      } catch (err: any) {
+        showToast(err?.message || 'Delete failed');
+      }
+    },
+    [showToast]
+  );
 
   const handleExportPng = () => {
     const map = mapRef.current;
@@ -244,6 +408,16 @@ export default function App() {
 
   const handleMapClick = useCallback(
     async (lat: number, lng: number) => {
+      if (permDrawMode === 'pin' && isOwner) {
+        setPendingGeom({ type: 'pin', geometry: { type: 'Point', coordinates: [lng, lat] } });
+        setPermDrawMode('none');
+        setPermDraftCoords([]);
+        return;
+      }
+      if ((permDrawMode === 'line' || permDrawMode === 'polygon') && isOwner) {
+        setPermDraftCoords((prev) => [...prev, [lng, lat]]);
+        return;
+      }
       if (drawMode === 'point') {
         const feat: DrawnFeature = {
           id: `pt-${Date.now()}`,
@@ -287,7 +461,7 @@ export default function App() {
         return;
       }
     },
-    [drawMode, drawnFeatures.length, pickMode, searchLang]
+    [permDrawMode, isOwner, drawMode, drawnFeatures.length, pickMode, searchLang]
   );
 
   const handleFinishDraft = (name: string, category: string) => {
@@ -467,6 +641,7 @@ export default function App() {
           satLayer={activeSatLayer}
           satOpacity={satOpacity}
           placesGeojson={placesGeojson}
+          permanentFeaturesGeojson={permanentFeaturesGeojson}
           pilotData={pilotData}
           boundariesGeojson={boundariesGeojson}
           contoursGeojson={contoursGeojson}
@@ -476,14 +651,29 @@ export default function App() {
           activeRouteIndex={activeRouteIndex}
           waypoints={waypoints}
           drawnFeatures={drawnFeatures}
-          drawMode={drawMode}
-          draftCoords={draftCoords}
+          drawMode={
+            permDrawMode !== 'none'
+              ? permDrawMode === 'pin'
+                ? 'point'
+                : permDrawMode
+              : drawMode
+          }
+          draftCoords={permDrawMode !== 'none' ? permDraftCoords : draftCoords}
           pickMode={pickMode}
           flyToTarget={flyToTarget}
           onMapClick={handleMapClick}
           onSelectPlace={(p) => {
+            setSelectedPermanentFeature(null);
             setSelectedPlace(p);
             flyTo(p.lat, p.lng, Math.max(coords.zoom, 13));
+          }}
+          onSelectPermanentFeature={(id) => {
+            const found = permanentFeatures.find((f) => f.id === id);
+            if (found) {
+              setSelectedPlace(null);
+              setSelectedPermanentFeature(found);
+              flyTo(found.centroidLat, found.centroidLng, Math.max(coords.zoom, 14));
+            }
           }}
           onCoordsMove={(lat, lng, zoom) => setCoords({ lat, lng, zoom })}
           onBoundsChange={setViewBbox}
@@ -565,13 +755,6 @@ export default function App() {
         </div>
 
         <div className="flex flex-col items-center gap-1.5">
-          <button
-            onClick={() => setCommercialOpen(true)}
-            className="p-2.5 rounded-xl text-terracotta-600 dark:text-terracotta-400 hover:bg-terracotta-100/70 dark:hover:bg-forest-900 transition"
-            title="Plans, List a Place & Embed Widget"
-          >
-            <Sparkles className="w-4 h-4" />
-          </button>
           <button
             onClick={() => setDark((d) => !d)}
             className="p-2.5 rounded-xl text-stonehill-600 dark:text-forest-300 hover:bg-forest-50 dark:hover:bg-forest-900 transition"
@@ -668,6 +851,36 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* Permanent Owner Markers (live from pahma-db) */}
+                {permanentFeatures.length > 0 && (
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5" /> Permanent Map Markers ({permanentFeatures.length})
+                    </span>
+                    <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
+                      {permanentFeatures.slice(0, 20).map((pf) => (
+                        <button
+                          key={pf.id}
+                          onClick={() => {
+                            setSelectedPlace(null);
+                            setSelectedPermanentFeature(pf);
+                            flyTo(pf.centroidLat, pf.centroidLng, 15);
+                          }}
+                          className="w-full text-left p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 border border-emerald-200/70 dark:border-emerald-800/50 transition flex items-center gap-2.5"
+                        >
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">{pf.nameEn}</p>
+                            <p className="text-[10px] text-stonehill-500 dark:text-forest-300 truncate">
+                              {pf.featureType.toUpperCase()} · {pf.nameNe || pf.division || pf.category}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Places list */}
                 <div className="space-y-1.5">
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 dark:text-forest-400">
@@ -678,6 +891,7 @@ export default function App() {
                       <button
                         key={p.id || idx}
                         onClick={() => {
+                          setSelectedPermanentFeature(null);
                           setSelectedPlace(p);
                           flyTo(p.lat, p.lng, 14);
                         }}
@@ -808,10 +1022,17 @@ export default function App() {
             {activeTab === 'profile' && (
               <ProfileOfflinePanel
                 user={user}
+                fbUser={fbUser}
+                permanentFeatures={permanentFeatures}
                 isOnline={isOnline}
                 installPrompt={installPrompt}
                 onAuthChange={setUser}
                 onJumpToCoord={(lat, lng, z) => flyTo(lat, lng, z)}
+                onSelectPermanentFeature={(pf) => {
+                  setSelectedPlace(null);
+                  setSelectedPermanentFeature(pf);
+                }}
+                onStartPermanentDraw={(mode) => handleStartPermanentDraw(mode)}
               />
             )}
           </div>
@@ -831,7 +1052,7 @@ export default function App() {
 
       {/* FLOATING MULTILINGUAL SEARCH BAR */}
       <div
-        className={`fixed top-3 z-30 right-16 md:right-auto transition-all ${
+        className={`fixed top-3 z-40 right-16 md:right-auto transition-all ${
           panelOpen ? 'left-3 md:left-[416px]' : 'left-3 md:left-[92px]'
         } md:w-[340px]`}
       >
@@ -868,12 +1089,38 @@ export default function App() {
           </button>
         </div>
 
-        {searchOpen && searchResults.length > 0 && (
+        {searchOpen && (matchingPermanentFeatures.length > 0 || searchResults.length > 0) && (
           <div className="mt-1.5 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-700/40 shadow-2xl overflow-hidden max-h-72 overflow-y-auto">
+            {matchingPermanentFeatures.map((pf) => (
+              <button
+                key={`perm-${pf.id}`}
+                onClick={() => {
+                  setSelectedPlace(null);
+                  setSelectedPermanentFeature(pf);
+                  setSearchOpen(false);
+                  flyTo(pf.centroidLat, pf.centroidLng, 15);
+                }}
+                className="w-full text-left px-3 py-2.5 bg-emerald-50/50 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 border-b border-emerald-200/60 dark:border-emerald-800/50"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
+                    {pf.nameEn} {pf.nameNe && <span className="text-terracotta-600 font-normal">({pf.nameNe})</span>}
+                  </span>
+                  <span className="text-[9px] uppercase font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                    Permanent
+                  </span>
+                </div>
+                <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
+                  {pf.featureType.toUpperCase()} · {pf.division || pf.category}
+                </p>
+              </button>
+            ))}
             {searchResults.map((res, idx) => (
               <button
                 key={`${res.lat}-${res.lng}-${idx}`}
                 onClick={() => {
+                  setSelectedPermanentFeature(null);
                   setSelectedPlace(res);
                   setSearchOpen(false);
                   flyTo(res.lat, res.lng, 14);
@@ -894,6 +1141,86 @@ export default function App() {
           </div>
         )}
       </div>
+
+      {/* FLOATING OWNER MAP MAKER TOOLBAR (visible ONLY to verified owner shiwathr@gmail.com) */}
+      {isOwner && !isEmbed && (
+        <div
+          className={`fixed top-[62px] z-30 transition-all ${
+            panelOpen ? 'left-3 md:left-[416px]' : 'left-3 md:left-[92px]'
+          } ${searchOpen && (matchingPermanentFeatures.length > 0 || searchResults.length > 0) ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+        >
+          {permDrawMode === 'none' ? (
+            <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border border-emerald-600/30 shadow-lg text-[11px] font-semibold">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-emerald-700 text-white text-[10px] font-bold">
+                <ShieldCheck className="w-3 h-3" /> Owner
+              </span>
+              <button
+                onClick={() => handleStartPermanentDraw('pin')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
+                title="Click map to drop a permanent Pin / Marker"
+              >
+                <MapPin className="w-3.5 h-3.5 text-terracotta-600" /> + Pin
+              </button>
+              <button
+                onClick={() => handleStartPermanentDraw('line')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
+                title="Click points on map to draw a permanent Line / Path"
+              >
+                <Minus className="w-3.5 h-3.5 text-forest-700 dark:text-forest-300" /> + Line
+              </button>
+              <button
+                onClick={() => handleStartPermanentDraw('polygon')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
+                title="Click vertices on map to draw a permanent Polygon / Area"
+              >
+                <Pentagon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> + Polygon
+              </button>
+            </div>
+          ) : (
+            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-50/98 dark:bg-forest-950/98 backdrop-blur-md border border-amber-500/60 shadow-xl text-[11px]">
+              <span className="font-bold text-amber-900 dark:text-amber-200">
+                {permDrawMode === 'pin'
+                  ? 'Tap map to drop permanent Pin'
+                  : permDrawMode === 'line'
+                  ? `Line: ${permDraftCoords.length} pt${permDraftCoords.length === 1 ? '' : 's'}${
+                      permDraftCoords.length >= 2 ? ` · ${formatDistance(lineDistanceM(permDraftCoords))}` : ''
+                    }`
+                  : `Polygon: ${permDraftCoords.length} pt${permDraftCoords.length === 1 ? '' : 's'}${
+                      permDraftCoords.length >= 3
+                        ? ` · ${formatArea(polygonAreaM2([...permDraftCoords, permDraftCoords[0]]))}`
+                        : ''
+                    }`}
+              </span>
+              {permDrawMode !== 'pin' && permDraftCoords.length > 0 && (
+                <button
+                  onClick={() => setPermDraftCoords((p) => p.slice(0, -1))}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-forest-800 border border-stonehill-300 dark:border-forest-700 font-semibold"
+                >
+                  <Undo2 className="w-3 h-3" /> Undo
+                </button>
+              )}
+              {permDrawMode !== 'pin' && (
+                <button
+                  disabled={
+                    (permDrawMode === 'line' && permDraftCoords.length < 2) ||
+                    (permDrawMode === 'polygon' && permDraftCoords.length < 3)
+                  }
+                  onClick={handleFinishPermanentSketch}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest-700 hover:bg-forest-800 disabled:opacity-40 text-white font-semibold"
+                >
+                  <Check className="w-3 h-3" /> Finish & Save
+                </button>
+              )}
+              <button
+                onClick={handleCancelPermanentDraw}
+                className="px-2 py-1 rounded-lg text-stonehill-600 dark:text-forest-300 hover:bg-stonehill-200/70 dark:hover:bg-forest-800 font-semibold"
+              >
+                Cancel
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* TOP-RIGHT LAYER & BASEMAP CONTROL */}
       <div className="fixed top-3 right-3 z-30 flex flex-col items-end gap-2">
@@ -962,12 +1289,43 @@ export default function App() {
         )}
       </div>
 
+      {/* SELECTED PERMANENT FEATURE INSPECTOR */}
+      {selectedPermanentFeature && (
+        <div className="fixed z-30 bottom-[76px] md:bottom-10 left-3 right-3 sm:left-auto sm:right-14">
+          <PermanentFeatureCard
+            feature={selectedPermanentFeature}
+            isOwner={isOwner}
+            onClose={() => setSelectedPermanentFeature(null)}
+            onNavigateTo={(pf) => {
+              setWaypoints((prev) => {
+                const next =
+                  prev.length === 0
+                    ? [
+                        { lat: 27.041, lng: 88.2627, label: 'Darjeeling' },
+                        { lat: pf.centroidLat, lng: pf.centroidLng, label: pf.nameEn },
+                      ]
+                    : [...prev, { lat: pf.centroidLat, lng: pf.centroidLng, label: pf.nameEn }];
+                setTimeout(() => handleComputeRoute(next, profile), 60);
+                return next;
+              });
+              setActiveTab('navigate');
+              setPanelOpen(true);
+              setSelectedPermanentFeature(null);
+            }}
+            onEdit={(pf) => {
+              setPermError(null);
+              setPendingGeom(null);
+              setEditingFeature(pf);
+            }}
+            onDelete={handleDeletePermanentFeature}
+          />
+        </div>
+      )}
+
       {/* SELECTED PLACE INSPECTOR (floating on desktop, bottom sheet on mobile) */}
-      {selectedPlace && (
+      {selectedPlace && !selectedPermanentFeature && (
         <div
-          className={`fixed z-30 bottom-[76px] md:bottom-10 left-3 right-3 sm:left-auto sm:right-14 ${
-            panelOpen ? '' : ''
-          }`}
+          className="fixed z-30 bottom-[76px] md:bottom-10 left-3 right-3 sm:left-auto sm:right-14"
         >
           <PlaceDetailCard
             place={selectedPlace}
@@ -1112,11 +1470,22 @@ export default function App() {
           {activeTab === 'profile' && (
             <ProfileOfflinePanel
               user={user}
+              fbUser={fbUser}
+              permanentFeatures={permanentFeatures}
               isOnline={isOnline}
               installPrompt={installPrompt}
               onAuthChange={setUser}
               onJumpToCoord={(lat, lng, z) => {
                 flyTo(lat, lng, z);
+                setPanelOpen(false);
+              }}
+              onSelectPermanentFeature={(pf) => {
+                setSelectedPlace(null);
+                setSelectedPermanentFeature(pf);
+                setPanelOpen(false);
+              }}
+              onStartPermanentDraw={(mode) => {
+                handleStartPermanentDraw(mode);
                 setPanelOpen(false);
               }}
             />
@@ -1151,15 +1520,29 @@ export default function App() {
         </nav>
       )}
 
-      {/* COMMERCIAL / PARTNER & EMBED WIDGET MODAL */}
-      {commercialOpen && (
-        <CommercialModal
-          centerLat={coords.lat}
-          centerLng={coords.lng}
-          centerZoom={coords.zoom}
-          prefillPlaceName={selectedPlace?.name_en || ''}
-          onClose={() => setCommercialOpen(false)}
+      {/* PERMANENT MAP MAKER EDITOR MODAL (Owner only) */}
+      {(pendingGeom || editingFeature) && (
+        <MapMakerModal
+          featureType={editingFeature ? editingFeature.featureType : pendingGeom!.type}
+          geometry={editingFeature ? editingFeature.geometry : pendingGeom!.geometry}
+          editingFeature={editingFeature}
+          saving={savingPerm}
+          error={permError}
+          onSave={handleSavePermanentFeature}
+          onCancel={() => {
+            setPendingGeom(null);
+            setEditingFeature(null);
+            setPermError(null);
+          }}
         />
+      )}
+
+      {/* BRIEF TOAST NOTIFICATION */}
+      {permToast && (
+        <div className="fixed bottom-[72px] md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-forest-900 text-stonehill-50 border border-emerald-500/40 shadow-2xl text-xs font-semibold flex items-center gap-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          {permToast}
+        </div>
       )}
     </div>
   );
