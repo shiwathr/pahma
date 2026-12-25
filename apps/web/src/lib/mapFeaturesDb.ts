@@ -173,6 +173,7 @@ function validateGeometryJson(featureType: PermanentFeatureType, geometry: GeoJS
 }
 
 export async function syncSignedInUserProfile(user: FirebaseUser): Promise<void> {
+  if (!db) return;
   const safeDisplayName = (user.displayName || 'PAHMA User').trim().slice(0, 120) || 'PAHMA User';
   const safePhotoUrl = cleanHttpsUrl(user.photoURL);
 
@@ -225,6 +226,10 @@ export function subscribePermanentFeatures(
   onData: (features: PermanentMapFeature[]) => void,
   onError?: (err: string) => void
 ): Unsubscribe {
+  if (!db) {
+    onData([]);
+    return () => {};
+  }
   const q = query(collection(db, 'map_features'), orderBy('updatedAt', 'desc'));
   return onSnapshot(
     q,
@@ -272,6 +277,7 @@ export function subscribePermanentFeatures(
 }
 
 export async function createPermanentFeature(input: MapFeatureInput): Promise<string> {
+  if (!auth || !db) throw new Error('Firebase is not configured.');
   const user = auth.currentUser;
   if (!isOwnerUser(user)) {
     throw new Error(`Only verified owner (${OWNER_EMAIL}) can add permanent map features.`);
@@ -311,6 +317,7 @@ export async function createPermanentFeature(input: MapFeatureInput): Promise<st
 }
 
 export async function updatePermanentFeature(id: string, input: MapFeatureInput): Promise<void> {
+  if (!auth || !db) throw new Error('Firebase is not configured.');
   const user = auth.currentUser;
   if (!isOwnerUser(user)) {
     throw new Error(`Only verified owner (${OWNER_EMAIL}) can edit permanent map features.`);
@@ -346,6 +353,7 @@ export async function updatePermanentFeature(id: string, input: MapFeatureInput)
 }
 
 export async function deletePermanentFeature(id: string): Promise<void> {
+  if (!auth || !db) throw new Error('Firebase is not configured.');
   const user = auth.currentUser;
   if (!isOwnerUser(user)) {
     throw new Error(`Only verified owner (${OWNER_EMAIL}) can delete permanent map features.`);

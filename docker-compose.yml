@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-pahma}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pahma_dev_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-pahma}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
@@ -29,8 +29,8 @@ services:
         condition: service_healthy
     environment:
       PAHMA_ENV: ${PAHMA_ENV:-production}
-      PAHMA_SECRET_KEY: ${PAHMA_SECRET_KEY:-change-this-in-production-env}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-pahma}:${POSTGRES_PASSWORD:-pahma_dev_password}@postgres:5432/${POSTGRES_DB:-pahma}
+      PAHMA_SECRET_KEY: ${PAHMA_SECRET_KEY:?Set PAHMA_SECRET_KEY in .env}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pahma}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-pahma}
       PAHMA_ALLOWED_ORIGINS: ${PAHMA_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:5174,http://localhost:8080}
       NOMINATIM_URL: ${NOMINATIM_URL:-https://nominatim.openstreetmap.org}
       PHOTON_URL: ${PHOTON_URL:-https://photon.komoot.io}
@@ -39,7 +39,7 @@ services:
       PAHMA_OWNER_EMAIL: ${PAHMA_OWNER_EMAIL:-shiwathr@gmail.com}
       PAHMA_OWNER_PASSWORD: ${PAHMA_OWNER_PASSWORD:-}
       PAHMA_BOOTSTRAP_ADMIN_EMAIL: ${PAHMA_BOOTSTRAP_ADMIN_EMAIL:-admin@pahma.local}
-      PAHMA_BOOTSTRAP_ADMIN_PASSWORD: ${PAHMA_BOOTSTRAP_ADMIN_PASSWORD:-change-me-on-first-boot}
+      PAHMA_BOOTSTRAP_ADMIN_PASSWORD: ${PAHMA_BOOTSTRAP_ADMIN_PASSWORD:-}
     ports:
       - "8000:8000"
     volumes:
@@ -99,7 +99,7 @@ services:
     environment:
       PBF_URL: "https://download.geofabrik.de/asia/india/eastern-zone-latest.osm.pbf"
       REPLICATION_URL: "https://download.geofabrik.de/asia/india/eastern-zone-updates/"
-      NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:-nominatim_dev_password}
+      NOMINATIM_PASSWORD: ${NOMINATIM_PASSWORD:?Set NOMINATIM_PASSWORD in .env}
     volumes:
       - pahma_nominatim:/var/lib/postgresql/14/main
 

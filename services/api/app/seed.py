@@ -75,10 +75,12 @@ def seed_database(db: Session):
     """Idempotently bootstrap admin account and load genuine OSM geodata from geodata/processed/."""
     # 1. Bootstrap default admin account if no users exist yet
     if db.query(User).count() == 0:
+        import secrets as _secrets
+        bootstrap_pw = settings.BOOTSTRAP_ADMIN_PASSWORD or _secrets.token_urlsafe(32)
         admin = User(
             email=settings.BOOTSTRAP_ADMIN_EMAIL.lower(),
             display_name="PAHMA Administrator",
-            password_hash=hash_password(settings.BOOTSTRAP_ADMIN_PASSWORD),
+            password_hash=hash_password(bootstrap_pw),
             role="admin",
             preferred_language="en",
         )
@@ -91,10 +93,16 @@ def seed_database(db: Session):
             action="system.bootstrap_admin",
             entity_type="user",
             entity_id=str(admin.id),
-            details_json={"note": "Initial admin created on startup; change password in production."},
+            details_json={"note": "Initial admin created on startup; set PAHMA_BOOTSTRAP_ADMIN_PASSWORD via env before production."},
         ))
         db.commit()
-        logger.info("Bootstrapped admin account: %s", admin.email)
+        if not settings.BOOTSTRAP_ADMIN_PASSWORD:
+            logger.warning(
+                "Bootstrapped admin %s with a locked random password because PAHMA_BOOTSTRAP_ADMIN_PASSWORD is unset.",
+                admin.email,
+            )
+        else:
+            logger.info("Bootstrapped admin account: %s", admin.email)
 
     # 1b. Idempotently ensure platform owner account (shiwathr@gmail.com by default)
     if settings.OWNER_EMAIL:

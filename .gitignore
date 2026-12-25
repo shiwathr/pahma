@@ -9,9 +9,15 @@ build/
 
 # Secrets & local env
 .env
-.env.local
+.env.*
+!.env.example
+firebase-applet-config.json
+*service-account*.json
+*credentials*.json
 *.pem
 *.key
+*.p12
+*.jks
 
 # Local database & caches
 *.db

@@ -1,34 +1,63 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
 import {
   GoogleAuthProvider,
   getAuth,
-  onAuthStateChanged,
+  onAuthStateChanged as fbOnAuthStateChanged,
   signInWithPopup,
   signOut,
+  type Auth,
+  type NextOrObserver,
+  type Unsubscribe,
   type User as FirebaseUser,
 } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 
-// Public Firebase Web SDK config for Starter Tier project triple-element-86t0w.
-// Security is strictly enforced via Firestore Security Rules (pahma-db) and authorized domains.
+// Firebase Web SDK configuration MUST be supplied via Vite environment variables
+// (e.g. Vercel project env vars or untracked local apps/web/.env.local).
+// Security is strictly enforced server-side via Firestore Security Rules (pahma-db)
+// and Firebase Auth authorized domains. Never commit private keys or credentials.
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyCGgG-gFi7Bwypx9EEjnyzpr76xu7u-MNk',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'triple-element-86t0w.firebaseapp.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'triple-element-86t0w',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'triple-element-86t0w.firebasestorage.app',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '931005182467',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:931005182467:web:92cc0c09c0c3b0fa231436',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
 };
 
 export const FIRESTORE_DATABASE_ID = import.meta.env.VITE_FIREBASE_DATABASE_ID || 'pahma-db';
-export const OWNER_EMAIL = (import.meta.env.VITE_PAHMA_OWNER_EMAIL || 'shiwathr@gmail.com').trim().toLowerCase();
+export const OWNER_EMAIL = (import.meta.env.VITE_PAHMA_OWNER_EMAIL || '').trim().toLowerCase();
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+export const firebaseConfigured = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId
+);
+
+let app: FirebaseApp | null = null;
+export let auth: Auth | null = null;
+export let db: Firestore | null = null;
+
+if (firebaseConfigured) {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app, FIRESTORE_DATABASE_ID);
+}
+
+export function onAuthStateChanged(
+  authInstance: Auth | null,
+  nextOrObserver: NextOrObserver<FirebaseUser>
+): Unsubscribe {
+  if (!authInstance) {
+    if (typeof nextOrObserver === 'function') nextOrObserver(null);
+    return () => {};
+  }
+  return fbOnAuthStateChanged(authInstance, nextOrObserver);
+}
 
 export function isOwnerUser(user: FirebaseUser | null | undefined): boolean {
-  if (!user || !user.email) return false;
+  if (!OWNER_EMAIL || !user || !user.email) return false;
   return user.email.trim().toLowerCase() === OWNER_EMAIL && user.emailVerified;
 }
 
@@ -59,7 +88,7 @@ export function handleFirestoreError(
   operationType: OperationType,
   path: string | null
 ): never {
-  const u = auth.currentUser;
+  const u = auth?.currentUser ?? null;
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     operationType,
@@ -84,6 +113,11 @@ export interface GoogleSignInResult {
 }
 
 export async function signInWithGooglePopup(): Promise<GoogleSignInResult> {
+  if (!auth) {
+    return {
+      error: 'Firebase Auth is not configured. Set VITE_FIREBASE_* environment variables.',
+    };
+  }
   const standaloneUrl = new URL(window.location.href);
   if (standaloneUrl.hostname === '127.0.0.1') {
     standaloneUrl.hostname = 'localhost';
@@ -121,7 +155,8 @@ export async function signInWithGooglePopup(): Promise<GoogleSignInResult> {
 }
 
 export async function signOutFirebase(): Promise<void> {
+  if (!auth) return;
   await signOut(auth);
 }
 
-export { onAuthStateChanged, type FirebaseUser };
+export { type FirebaseUser };

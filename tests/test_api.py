@@ -169,13 +169,16 @@ def test_auth_rbac_saved_and_contribution_moderation(client):
     assert contrib.status_code == 201
     cid = contrib.json()["id"]
 
-    # Login as bootstrap admin and reject test contribution (keeps DB clean of synthetic verified places)
-    admin_login = client.post("/api/v1/auth/login", json={
-        "email": "admin@pahma.local",
-        "password": "pahma-admin-2026",
-    })
-    assert admin_login.status_code == 200
-    a_hdr = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+    # Mint an ephemeral admin token for testing moderation (no hardcoded passwords in repo)
+    from app.core.security import create_access_token
+    from app.core.database import SessionLocal
+    from app.models.models import User
+
+    with SessionLocal() as db:
+        admin_user = db.query(User).filter(User.email == "admin@pahma.local").first()
+        assert admin_user is not None
+        a_hdr = {"Authorization": f"Bearer {create_access_token(admin_user.id, admin_user.email, admin_user.role)}"}
+
     ov = client.get("/api/v1/admin/overview", headers=a_hdr)
     assert ov.status_code == 200
     rev = client.post(f"/api/v1/admin/contributions/{cid}/review", headers=a_hdr, json={
@@ -197,12 +200,15 @@ def test_owner_role_and_reserved_email(client):
     assert hijack.status_code == 403
 
     # Regular admin cannot assign or modify the owner role
-    admin_login = client.post("/api/v1/auth/login", json={
-        "email": "admin@pahma.local",
-        "password": "pahma-admin-2026",
-    })
-    assert admin_login.status_code == 200
-    a_hdr = {"Authorization": f"Bearer {admin_login.json()['access_token']}"}
+    from app.core.security import create_access_token
+    from app.core.database import SessionLocal
+    from app.models.models import User
+
+    with SessionLocal() as db:
+        admin_user = db.query(User).filter(User.email == "admin@pahma.local").first()
+        assert admin_user is not None
+        a_hdr = {"Authorization": f"Bearer {create_access_token(admin_user.id, admin_user.email, admin_user.role)}"}
+
     users = client.get("/api/v1/admin/users", headers=a_hdr).json()["items"]
     owner = next((u for u in users if u["email"] == "shiwathr@gmail.com"), None)
     assert owner is not None
