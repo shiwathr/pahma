@@ -492,7 +492,15 @@ export default function App() {
         {compareEnabled && compareLayer && (
           <SplitCompareOverlay
             primaryMapRef={mapRef}
-            leftLabel={activeSatLayer ? `${activeSatLayer.shortName} · ${activeSatLayer.acquisitionDate?.slice(0, 10) || 'Base'}` : 'Base Map'}
+            leftLabel={
+              activeSatLayer
+                ? `${activeSatLayer.shortName}${
+                    activeSatLayer.acquisitionDate?.match(/^\d{4}-\d{2}-\d{2}/)
+                      ? ` · ${activeSatLayer.acquisitionDate.slice(0, 10)}`
+                      : ''
+                  }`
+                : 'Base Map'
+            }
             compareLayer={compareLayer}
             opacity={satOpacity}
           />

@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pahma-shell-v1';
+const SHELL_CACHE = 'pahma-shell-v2';
 const TILE_CACHE = 'pahma-tiles-v1';
 const DATA_CACHE = 'pahma-data-v1';
 
@@ -79,7 +79,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for app shell
+  // Network-first for HTML navigations so fresh deploys never serve stale asset hashes
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((resp) => {
+          if (resp && resp.status === 200) {
+            const copy = resp.clone();
+            caches.open(SHELL_CACHE).then((c) => c.put(request, copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

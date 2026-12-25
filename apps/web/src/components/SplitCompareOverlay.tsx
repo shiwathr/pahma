@@ -123,7 +123,15 @@ export const SplitCompareOverlay: React.FC<Props> = ({ primaryMapRef, leftLabel,
           {leftLabel}
         </div>
         <div className="absolute top-16 left-3 whitespace-nowrap px-2.5 py-1 rounded-full bg-terracotta-600/90 text-white text-[10px] font-semibold backdrop-blur-sm shadow">
-          {compareLayer.shortName} · {compareLayer.acquisitionDate?.slice(0, 10) || 'Live'}
+          {compareLayer.shortName}
+          {(() => {
+            const d = compareLayer.acquisitionDate || '';
+            const iso = d.match(/^\d{4}-\d{2}-\d{2}/);
+            if (iso) return ` · ${iso[0]}`;
+            if (/^\d{4}\s+annual/i.test(d)) return '';
+            if (d.toLowerCase().includes('latest')) return ' · NRT';
+            return '';
+          })()}
         </div>
       </div>
     </>
