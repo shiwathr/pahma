@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'pahma-shell-v3';
+const SHELL_CACHE = 'pahma-shell-v4';
 const TILE_CACHE = 'pahma-tiles-v1';
-const DATA_CACHE = 'pahma-data-v1';
+const DATA_CACHE = 'pahma-data-v2';
 
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icons/pahma-icon.svg'];
 
@@ -57,8 +57,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for API data with cache fallback
-  if (url.includes('/api/v1/')) {
+  // Network-first for API data and GeoJSON geodata files so updates appear immediately
+  if (url.includes('/api/v1/') || url.includes('/geodata/')) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async (cache) => {
         try {

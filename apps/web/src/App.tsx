@@ -162,7 +162,7 @@ export default function App() {
       .then((res) => setPlacesGeojson(res.geojson))
       .catch(() => {});
     pahmaApi.getTukvarPilot().then(setPilotData).catch(() => {});
-    fetch('/geodata/homestays.geojson')
+    fetch('/geodata/homestays.geojson?v=2')
       .then((r) => (r.ok ? r.json() : null))
       .then((fc: GeoJSON.FeatureCollection | null) => {
         if (!fc?.features) return;
