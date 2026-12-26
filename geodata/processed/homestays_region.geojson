@@ -25,7 +25,21 @@
       "homestay": 61,
       "guest_house": 70,
       "chalet": 1
-    }
+    },
+    "enriched_fields": {
+      "wifi": 18,
+      "phone": 26,
+      "rooms": 3,
+      "email": 11,
+      "opening_hours": 9,
+      "operator": 13,
+      "description": 1,
+      "wheelchair": 3,
+      "website": 9,
+      "alt_name": 1,
+      "cuisine": 3
+    },
+    "elevation_source": "AWS Open Data Terrarium DEM (z11)"
   },
   "features": [
     {
@@ -36,7 +50,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12777782201"
+        "osm_url": "https://www.openstreetmap.org/node/12777782201",
+        "elevation_m": 1719
       },
       "geometry": {
         "type": "Point",
@@ -55,7 +70,8 @@
         "region": "Darjeeling",
         "address": "Peshok Road, Rangli Rangliot, West Bengal, 734213",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4427265790"
+        "osm_url": "https://www.openstreetmap.org/node/4427265790",
+        "elevation_m": 1664
       },
       "geometry": {
         "type": "Point",
@@ -73,7 +89,9 @@
         "kind": "homestay",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/9373669517"
+        "osm_url": "https://www.openstreetmap.org/node/9373669517",
+        "wifi": "wlan",
+        "elevation_m": 1662
       },
       "geometry": {
         "type": "Point",
@@ -90,9 +108,10 @@
         "name_en": "Aroma Homestay",
         "kind": "homestay",
         "region": "Kalimpong",
-        "address": "Bara Bhalukhop, Kalimpong, West Bengal, 734301",
+        "address": "Mahakal Dara, Bara Bhalukhop, Kalimpong, 734301",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1180055085"
+        "osm_url": "https://www.openstreetmap.org/way/1180055085",
+        "elevation_m": 1228
       },
       "geometry": {
         "type": "Point",
@@ -111,7 +130,8 @@
         "region": "Darjeeling",
         "address": "Karphok Aathghare Foot Path667, Suryodaya-12, सूर्योदय, कोशी प्रदेश, 57304",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4591768389"
+        "osm_url": "https://www.openstreetmap.org/node/4591768389",
+        "elevation_m": 1666
       },
       "geometry": {
         "type": "Point",
@@ -130,7 +150,8 @@
         "region": "Darjeeling",
         "address": "Gandhi Road, Darjeeling, West Bengal, 743103",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/570022120"
+        "osm_url": "https://www.openstreetmap.org/way/570022120",
+        "elevation_m": 2206
       },
       "geometry": {
         "type": "Point",
@@ -149,7 +170,8 @@
         "region": "Darjeeling",
         "address": "Lebong Cart Road, Darjeeling, West Bengal, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6743360085"
+        "osm_url": "https://www.openstreetmap.org/node/6743360085",
+        "elevation_m": 1845
       },
       "geometry": {
         "type": "Point",
@@ -170,7 +192,10 @@
         "phone": "+91 87592 33872;+91 62972 74041",
         "rooms": "3",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/14419274235"
+        "osm_url": "https://www.openstreetmap.org/node/14419274235",
+        "wifi": "wlan",
+        "wifi_fee": "no",
+        "elevation_m": 1441
       },
       "geometry": {
         "type": "Point",
@@ -191,7 +216,10 @@
         "phone": "8145702994",
         "operator": "mplatup bhutia",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4624970389"
+        "osm_url": "https://www.openstreetmap.org/node/4624970389",
+        "email": "cyampmaryla97@gmail.com",
+        "opening_hours": "24/7",
+        "elevation_m": 1801
       },
       "geometry": {
         "type": "Point",
@@ -208,9 +236,12 @@
         "name_en": "Dojin Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Manbir Busty, Pankhabari Road, Below St. Andrews Church, Kurseong, West Bengal, 734203",
+        "address": "Manbir Busty, Pankhabari Road, Below St. Andrews Church, 734203",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10058956517"
+        "osm_url": "https://www.openstreetmap.org/node/10058956517",
+        "phone": "+918420392125",
+        "email": "kaushhaltamang@gmail.com",
+        "elevation_m": 1432
       },
       "geometry": {
         "type": "Point",
@@ -227,9 +258,11 @@
         "name_en": "Eviana Homestay",
         "kind": "homestay",
         "region": "Sikkim",
-        "address": "38R9+G2, Badamtam Tea Garden, West Bengal, Sikkim, 734105",
+        "address": "38R9+G2, Badamtam Tea Garden, West Bengal, 734105",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10709045605"
+        "osm_url": "https://www.openstreetmap.org/node/10709045605",
+        "opening_hours": "24/7",
+        "elevation_m": 548
       },
       "geometry": {
         "type": "Point",
@@ -248,7 +281,8 @@
         "region": "Kalimpong",
         "address": "R. C. M. Road, Kalimpong, West Bengal, 734316",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11365953069"
+        "osm_url": "https://www.openstreetmap.org/node/11365953069",
+        "elevation_m": 1142
       },
       "geometry": {
         "type": "Point",
@@ -267,7 +301,8 @@
         "region": "Kalimpong",
         "address": "Kalimpong, West Bengal, 734317",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11365945069"
+        "osm_url": "https://www.openstreetmap.org/node/11365945069",
+        "elevation_m": 1221
       },
       "geometry": {
         "type": "Point",
@@ -286,7 +321,8 @@
         "region": "Darjeeling",
         "address": "Lebong Cart Road, Darjeeling, West Bengal, 734104",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4172593291"
+        "osm_url": "https://www.openstreetmap.org/node/4172593291",
+        "elevation_m": 2094
       },
       "geometry": {
         "type": "Point",
@@ -305,7 +341,8 @@
         "region": "Darjeeling",
         "address": "Pankhabari Road, Pankhabari, West Bengal, 734217",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4681497790"
+        "osm_url": "https://www.openstreetmap.org/node/4681497790",
+        "elevation_m": 1077
       },
       "geometry": {
         "type": "Point",
@@ -322,13 +359,17 @@
         "name_en": "IDEAL HOMESTAY",
         "kind": "homestay",
         "region": "Sikkim",
-        "address": "Sirikhola Road, Sepi Gaon, 734201",
+        "address": "Beside River Sirikhola, Sirikhola Road, Sepi Gaon, 734201",
         "phone": "+917585888197",
         "rooms": "2",
         "description": "Monthly basis accommodation is available.",
         "operator": "Shubhashish Sengupta and Family",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/822233276"
+        "osm_url": "https://www.openstreetmap.org/way/822233276",
+        "email": "shubha_91@yahoo.com",
+        "wifi": "wlan",
+        "wifi_fee": "customers",
+        "elevation_m": 1866
       },
       "geometry": {
         "type": "Point",
@@ -345,9 +386,14 @@
         "name_en": "Joshi's Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Rockville Road, Darjeeling, West Bengal, 734101",
+        "address": "12/A, Rockville Road, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4794982921"
+        "osm_url": "https://www.openstreetmap.org/node/4794982921",
+        "phone": "08670212776",
+        "email": "joshihomestay@gmail.com",
+        "wifi": "wlan",
+        "wheelchair": "no",
+        "elevation_m": 2135
       },
       "geometry": {
         "type": "Point",
@@ -366,7 +412,8 @@
         "region": "Darjeeling",
         "address": "लुम्चोक, सन्दकपुर गाउँपालिका, कोशी प्रदेश",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12748319801"
+        "osm_url": "https://www.openstreetmap.org/node/12748319801",
+        "elevation_m": 3013
       },
       "geometry": {
         "type": "Point",
@@ -385,7 +432,8 @@
         "region": "Sikkim",
         "website": "http://sikkimtourism.gov.in/Webforms/General/VillageTourism/KewzingHome.aspx",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5275183332"
+        "osm_url": "https://www.openstreetmap.org/node/5275183332",
+        "elevation_m": 1549
       },
       "geometry": {
         "type": "Point",
@@ -403,7 +451,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12459912624"
+        "osm_url": "https://www.openstreetmap.org/node/12459912624",
+        "elevation_m": 844
       },
       "geometry": {
         "type": "Point",
@@ -420,9 +469,11 @@
         "name_en": "Kumar Kothi homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "G.R. Das Road, upper Bhutia Busty, Darjeeling, West Bengal, 734101",
+        "address": "20, G.R. Das Road, upper Bhutia Busty, Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4047527168"
+        "osm_url": "https://www.openstreetmap.org/node/4047527168",
+        "website": "https://de.airbnb.com/rooms/5298761",
+        "elevation_m": 2027
       },
       "geometry": {
         "type": "Point",
@@ -441,7 +492,8 @@
         "region": "Sikkim",
         "phone": "75013117787",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13726906501"
+        "osm_url": "https://www.openstreetmap.org/node/13726906501",
+        "elevation_m": 1261
       },
       "geometry": {
         "type": "Point",
@@ -460,7 +512,11 @@
         "region": "Sikkim",
         "address": "Yuksom, Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4544266889"
+        "osm_url": "https://www.openstreetmap.org/node/4544266889",
+        "phone": "9733084983",
+        "website": "http://limboohomestay.com",
+        "email": "dslimboo26@gmail.com",
+        "elevation_m": 1730
       },
       "geometry": {
         "type": "Point",
@@ -481,7 +537,10 @@
         "phone": "+919593781926",
         "operator": "Sangdup Lepcha",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4792716321"
+        "osm_url": "https://www.openstreetmap.org/node/4792716321",
+        "email": "lingthemlyang@gmail.com",
+        "opening_hours": "24/7",
+        "elevation_m": 1312
       },
       "geometry": {
         "type": "Point",
@@ -503,7 +562,9 @@
         "website": "https://m.facebook.com/luckyhomestaykk/",
         "operator": "lucky Sonam",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/7056393885"
+        "osm_url": "https://www.openstreetmap.org/node/7056393885",
+        "opening_hours": "24/7",
+        "elevation_m": 1257
       },
       "geometry": {
         "type": "Point",
@@ -521,7 +582,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5189832622"
+        "osm_url": "https://www.openstreetmap.org/node/5189832622",
+        "elevation_m": 1712
       },
       "geometry": {
         "type": "Point",
@@ -539,7 +601,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5546764322"
+        "osm_url": "https://www.openstreetmap.org/node/5546764322",
+        "elevation_m": 1712
       },
       "geometry": {
         "type": "Point",
@@ -557,7 +620,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/696937270"
+        "osm_url": "https://www.openstreetmap.org/way/696937270",
+        "elevation_m": 870
       },
       "geometry": {
         "type": "Point",
@@ -575,9 +639,10 @@
         "kind": "homestay",
         "region": "Kalimpong",
         "address": "Rishyap",
-        "phone": "+919051274414",
+        "phone": "+919831417919",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/relation/15999945"
+        "osm_url": "https://www.openstreetmap.org/relation/15999945",
+        "elevation_m": 2058
       },
       "geometry": {
         "type": "Point",
@@ -596,7 +661,8 @@
         "region": "Darjeeling",
         "address": "Mirik, West Bengal, 734214",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/586592436"
+        "osm_url": "https://www.openstreetmap.org/way/586592436",
+        "elevation_m": 1606
       },
       "geometry": {
         "type": "Point",
@@ -613,9 +679,12 @@
         "name_en": "Mount Olive Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "DB Giri Road, Wild Thrills Homestay & Multicuisine Restaurant, Ghoom, West Bengal, 743103",
+        "address": "DB Giri Road",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10240084209"
+        "osm_url": "https://www.openstreetmap.org/node/10240084209",
+        "wifi": "wlan",
+        "opening_hours": "24/7",
+        "elevation_m": 2079
       },
       "geometry": {
         "type": "Point",
@@ -634,7 +703,8 @@
         "region": "Darjeeling",
         "address": "Tenzing Norgay Road, Darjeeling, West Bengal, 734103",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6923806785"
+        "osm_url": "https://www.openstreetmap.org/node/6923806785",
+        "elevation_m": 2152
       },
       "geometry": {
         "type": "Point",
@@ -651,9 +721,13 @@
         "name_en": "Nambang Homestay Tinchuley",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Tinchuley Lopchu Road, Tinchuley, West Bengal, 734222",
+        "address": "Tinchuley Lopchu Road, Tinchuley, Darjeeling, 734222",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/14218993037"
+        "osm_url": "https://www.openstreetmap.org/node/14218993037",
+        "phone": "+91 8902302183",
+        "website": "https://tinchuleyhomestay.in/nambang-tinchuley-homestay/",
+        "email": "homestaynambang@gmail.com",
+        "elevation_m": 1482
       },
       "geometry": {
         "type": "Point",
@@ -672,7 +746,8 @@
         "region": "Kalimpong",
         "address": "Yelbong, West Bengal, 734501",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11496719369"
+        "osm_url": "https://www.openstreetmap.org/node/11496719369",
+        "elevation_m": 565
       },
       "geometry": {
         "type": "Point",
@@ -690,7 +765,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13165105899"
+        "osm_url": "https://www.openstreetmap.org/node/13165105899",
+        "elevation_m": 3577
       },
       "geometry": {
         "type": "Point",
@@ -708,7 +784,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13165107659"
+        "osm_url": "https://www.openstreetmap.org/node/13165107659",
+        "elevation_m": 2294
       },
       "geometry": {
         "type": "Point",
@@ -727,7 +804,8 @@
         "region": "Darjeeling",
         "address": "Peshok Road, Rangli Rangliot, West Bengal, 734213",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12376065554"
+        "osm_url": "https://www.openstreetmap.org/node/12376065554",
+        "elevation_m": 1675
       },
       "geometry": {
         "type": "Point",
@@ -746,7 +824,9 @@
         "region": "Sikkim",
         "address": "Yuksom, Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6089210385"
+        "osm_url": "https://www.openstreetmap.org/node/6089210385",
+        "phone": "9647880699",
+        "elevation_m": 1725
       },
       "geometry": {
         "type": "Point",
@@ -763,9 +843,11 @@
         "name_en": "Numa Ghar Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "154/A, Lasha Villa, Hill Cart Road, near to Ava Art Gallary, Darjeeling, West Bengal 734101, Wild Thrills Homestay & Multicuisine Restaurant, Ghoom, West Bengal, 734101",
+        "address": "154/A, Lasha Villa, Hill Cart Road, near to Ava Art Gallary, Darjeeling, West Bengal 734101, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12745208406"
+        "osm_url": "https://www.openstreetmap.org/node/12745208406",
+        "phone": "06295 683 431",
+        "elevation_m": 2095
       },
       "geometry": {
         "type": "Point",
@@ -784,7 +866,8 @@
         "region": "Sikkim",
         "address": "North Sikkim Highway, Bringbong, Sikkim, 737119",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1215364967"
+        "osm_url": "https://www.openstreetmap.org/way/1215364967",
+        "elevation_m": 1504
       },
       "geometry": {
         "type": "Point",
@@ -803,7 +886,9 @@
         "region": "Sikkim",
         "operator": "ruby",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6796341985"
+        "osm_url": "https://www.openstreetmap.org/node/6796341985",
+        "wifi": "wlan",
+        "elevation_m": 1935
       },
       "geometry": {
         "type": "Point",
@@ -820,9 +905,13 @@
         "name_en": "Paksam homestay",
         "kind": "homestay",
         "region": "Sikkim",
-        "address": "Upper pelling, Pelling, Sikkim, 737111",
+        "address": "Upper pelling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6907462185"
+        "osm_url": "https://www.openstreetmap.org/node/6907462185",
+        "phone": "+919735963819",
+        "wifi": "wlan",
+        "operator": "Ruby",
+        "elevation_m": 1967
       },
       "geometry": {
         "type": "Point",
@@ -839,9 +928,11 @@
         "name_en": "Parvi Homestay (correct location)",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Lebong Hill Cart Road , Below VVA School, Darjeeling, West Bengal, 734101",
+        "address": "Lebong Hill Cart Road , Below VVA School",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6274731285"
+        "osm_url": "https://www.openstreetmap.org/node/6274731285",
+        "phone": "9382191169",
+        "elevation_m": 1900
       },
       "geometry": {
         "type": "Point",
@@ -860,7 +951,8 @@
         "region": "Sikkim",
         "address": "Legship, Sikkim, 737111",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6085620185"
+        "osm_url": "https://www.openstreetmap.org/node/6085620185",
+        "elevation_m": 1229
       },
       "geometry": {
         "type": "Point",
@@ -879,7 +971,8 @@
         "region": "Kalimpong",
         "address": "Kalimpong, West Bengal, 734317",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11368318569"
+        "osm_url": "https://www.openstreetmap.org/node/11368318569",
+        "elevation_m": 1187
       },
       "geometry": {
         "type": "Point",
@@ -898,7 +991,8 @@
         "region": "Sikkim",
         "address": "Yuksom, Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12458266701"
+        "osm_url": "https://www.openstreetmap.org/node/12458266701",
+        "elevation_m": 1721
       },
       "geometry": {
         "type": "Point",
@@ -917,7 +1011,10 @@
         "region": "Darjeeling",
         "address": "Hill Cart Road, Kurseong, West Bengal, 734203",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10845674305"
+        "osm_url": "https://www.openstreetmap.org/node/10845674305",
+        "phone": "+919002259917",
+        "operator": "Mr. Angad Thapa",
+        "elevation_m": 1457
       },
       "geometry": {
         "type": "Point",
@@ -935,7 +1032,8 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11377526017"
+        "osm_url": "https://www.openstreetmap.org/node/11377526017",
+        "elevation_m": 2004
       },
       "geometry": {
         "type": "Point",
@@ -954,7 +1052,10 @@
         "region": "Sikkim",
         "phone": "+918145702994",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6315268285"
+        "osm_url": "https://www.openstreetmap.org/node/6315268285",
+        "email": "latupbhutia@gmail.com",
+        "opening_hours": "24/7",
+        "elevation_m": 1801
       },
       "geometry": {
         "type": "Point",
@@ -974,7 +1075,8 @@
         "address": "Tashiding Dodham Busty P/O Sinek Bazar, Sosing, 737111, Indien",
         "website": "https://booking.com/",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6045808885"
+        "osm_url": "https://www.openstreetmap.org/node/6045808885",
+        "elevation_m": 1271
       },
       "geometry": {
         "type": "Point",
@@ -993,7 +1095,8 @@
         "region": "Darjeeling",
         "address": "Srikhola Bridge, BICHGAON, West Bengal",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13307652807"
+        "osm_url": "https://www.openstreetmap.org/node/13307652807",
+        "elevation_m": 2326
       },
       "geometry": {
         "type": "Point",
@@ -1012,7 +1115,8 @@
         "region": "Darjeeling",
         "address": "Lebong Cart Road, Darjeeling, West Bengal, 734104",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4172614089"
+        "osm_url": "https://www.openstreetmap.org/node/4172614089",
+        "elevation_m": 2018
       },
       "geometry": {
         "type": "Point",
@@ -1029,9 +1133,13 @@
         "name_en": "Smriya Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Hooker Road, Darjeeling, West Bengal, 734101",
+        "address": "14, Hooker Road, Darjeeling, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5516369549"
+        "osm_url": "https://www.openstreetmap.org/node/5516369549",
+        "email": "sakilrai@ymail.com/sakilrai56@gmail.com",
+        "rooms": "3",
+        "wifi": "wlan",
+        "elevation_m": 2074
       },
       "geometry": {
         "type": "Point",
@@ -1050,7 +1158,8 @@
         "region": "Darjeeling",
         "address": "Lebong Cart Road, Darjeeling, West Bengal, 734104",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5821045555"
+        "osm_url": "https://www.openstreetmap.org/node/5821045555",
+        "elevation_m": 2074
       },
       "geometry": {
         "type": "Point",
@@ -1068,7 +1177,9 @@
         "kind": "homestay",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2249285474"
+        "osm_url": "https://www.openstreetmap.org/node/2249285474",
+        "wifi": "no",
+        "elevation_m": 1969
       },
       "geometry": {
         "type": "Point",
@@ -1087,7 +1198,8 @@
         "region": "Dooars",
         "address": "TB Hospital Para, Jalpaiguri, West Bengal, 735101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13375296060"
+        "osm_url": "https://www.openstreetmap.org/node/13375296060",
+        "elevation_m": 86
       },
       "geometry": {
         "type": "Point",
@@ -1106,7 +1218,8 @@
         "region": "Sikkim",
         "address": "Namchi, Sikkim, 737126",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1260676151"
+        "osm_url": "https://www.openstreetmap.org/way/1260676151",
+        "elevation_m": 1494
       },
       "geometry": {
         "type": "Point",
@@ -1123,9 +1236,11 @@
         "name_en": "Veronica Alpina Homestay",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Gandhi Road, Darjeeling, West Bengal, 743103",
+        "address": "Gandhi Road",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10921392405"
+        "osm_url": "https://www.openstreetmap.org/node/10921392405",
+        "website": "https://www.booking.com/hotel/in/veronica-alpina.html",
+        "elevation_m": 2152
       },
       "geometry": {
         "type": "Point",
@@ -1144,7 +1259,8 @@
         "region": "Darjeeling",
         "address": "Ghoom, West Bengal",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/336869826"
+        "osm_url": "https://www.openstreetmap.org/way/336869826",
+        "elevation_m": 2230
       },
       "geometry": {
         "type": "Point",
@@ -1161,9 +1277,10 @@
         "name_en": "Wild Thrills Homestay & Multicuisine Restaurant",
         "kind": "homestay",
         "region": "Darjeeling",
-        "address": "Hill Cart Road, Batasia Loop, Wild Thrills Homestay & Multicuisine Restaurant, Darjeeling, West Bengal, 734102",
+        "address": "C-Golai, Hill Cart Road, Batasia Loop, Darjeeling, 734102",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/566729358"
+        "osm_url": "https://www.openstreetmap.org/way/566729358",
+        "elevation_m": 2163
       },
       "geometry": {
         "type": "Point",
@@ -1182,7 +1299,8 @@
         "region": "Darjeeling",
         "address": "लुम्चोक, सन्दकपुर गाउँपालिका, कोशी प्रदेश",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12748322801"
+        "osm_url": "https://www.openstreetmap.org/node/12748322801",
+        "elevation_m": 3021
       },
       "geometry": {
         "type": "Point",
@@ -1201,7 +1319,8 @@
         "region": "Darjeeling",
         "address": "Hill Cart Road, Wild Thrills Homestay & Multicuisine Restaurant, Ghoom, West Bengal, 743103",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4764091722"
+        "osm_url": "https://www.openstreetmap.org/node/4764091722",
+        "elevation_m": 2161
       },
       "geometry": {
         "type": "Point",
@@ -1219,7 +1338,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11949532398"
+        "osm_url": "https://www.openstreetmap.org/node/11949532398",
+        "elevation_m": 2179
       },
       "geometry": {
         "type": "Point",
@@ -1236,9 +1356,10 @@
         "name_en": "Atithi Guest House",
         "kind": "guest_house",
         "region": "Siliguri",
-        "address": "Hill Cart Road, Coolie Patty, Siliguri, WB, 734001",
+        "address": "Siliguri, WB",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2110853125"
+        "osm_url": "https://www.openstreetmap.org/node/2110853125",
+        "elevation_m": 126
       },
       "geometry": {
         "type": "Point",
@@ -1257,7 +1378,10 @@
         "region": "Siliguri",
         "address": "Rasik Lal Ghosh Sarani, Coolie Patty, Siliguri, West Bengal, 734001",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13410386904"
+        "osm_url": "https://www.openstreetmap.org/node/13410386904",
+        "wifi": "no",
+        "wheelchair": "no",
+        "elevation_m": 131
       },
       "geometry": {
         "type": "Point",
@@ -1276,7 +1400,8 @@
         "region": "Sikkim",
         "phone": "9932285795",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13726957002"
+        "osm_url": "https://www.openstreetmap.org/node/13726957002",
+        "elevation_m": 1229
       },
       "geometry": {
         "type": "Point",
@@ -1294,7 +1419,8 @@
         "kind": "guest_house",
         "region": "Dooars",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/782758633"
+        "osm_url": "https://www.openstreetmap.org/way/782758633",
+        "elevation_m": 242
       },
       "geometry": {
         "type": "Point",
@@ -1312,7 +1438,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1120318803"
+        "osm_url": "https://www.openstreetmap.org/way/1120318803",
+        "elevation_m": 1598
       },
       "geometry": {
         "type": "Point",
@@ -1330,7 +1457,9 @@
         "kind": "guest_house",
         "region": "Kalimpong",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13167791096"
+        "osm_url": "https://www.openstreetmap.org/node/13167791096",
+        "operator": "Buddha Pāda Institute",
+        "elevation_m": 1248
       },
       "geometry": {
         "type": "Point",
@@ -1348,7 +1477,8 @@
         "kind": "guest_house",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/7021133685"
+        "osm_url": "https://www.openstreetmap.org/node/7021133685",
+        "elevation_m": 110
       },
       "geometry": {
         "type": "Point",
@@ -1366,7 +1496,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12745304102"
+        "osm_url": "https://www.openstreetmap.org/node/12745304102",
+        "elevation_m": 2477
       },
       "geometry": {
         "type": "Point",
@@ -1385,7 +1516,8 @@
         "region": "Sikkim",
         "operator": "Central Public Works Department",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1065790699"
+        "osm_url": "https://www.openstreetmap.org/way/1065790699",
+        "elevation_m": 1739
       },
       "geometry": {
         "type": "Point",
@@ -1405,7 +1537,9 @@
         "address": "Indeeni Troll, 00975",
         "phone": "17757915",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/7144699885"
+        "osm_url": "https://www.openstreetmap.org/node/7144699885",
+        "opening_hours": "24/7",
+        "elevation_m": 245
       },
       "geometry": {
         "type": "Point",
@@ -1423,7 +1557,8 @@
         "kind": "guest_house",
         "region": "Dooars",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11510883528"
+        "osm_url": "https://www.openstreetmap.org/node/11510883528",
+        "elevation_m": 89
       },
       "geometry": {
         "type": "Point",
@@ -1441,7 +1576,8 @@
         "kind": "guest_house",
         "region": "Dooars",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6244097585"
+        "osm_url": "https://www.openstreetmap.org/node/6244097585",
+        "elevation_m": 251
       },
       "geometry": {
         "type": "Point",
@@ -1459,7 +1595,10 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2208739480"
+        "osm_url": "https://www.openstreetmap.org/node/2208739480",
+        "wifi": "yes",
+        "wifi_fee": "yes",
+        "elevation_m": 1935
       },
       "geometry": {
         "type": "Point",
@@ -1477,7 +1616,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4784462421"
+        "osm_url": "https://www.openstreetmap.org/node/4784462421",
+        "elevation_m": 1807
       },
       "geometry": {
         "type": "Point",
@@ -1495,7 +1635,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6142093887"
+        "osm_url": "https://www.openstreetmap.org/node/6142093887",
+        "elevation_m": 2101
       },
       "geometry": {
         "type": "Point",
@@ -1515,7 +1656,10 @@
         "address": "Gandhi Road, 734101",
         "phone": "9434467784",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6094545285"
+        "osm_url": "https://www.openstreetmap.org/node/6094545285",
+        "opening_hours": "Mo-Su 09:00-18:00",
+        "operator": "Church of North India",
+        "elevation_m": 2147
       },
       "geometry": {
         "type": "Point",
@@ -1534,7 +1678,8 @@
         "region": "Siliguri",
         "address": "Banglabandha, Panchagarh",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/539400405"
+        "osm_url": "https://www.openstreetmap.org/way/539400405",
+        "elevation_m": 101
       },
       "geometry": {
         "type": "Point",
@@ -1553,7 +1698,8 @@
         "region": "Sikkim",
         "address": "Footpath Yuksom Village - Khechiperi Lake, Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4742485522"
+        "osm_url": "https://www.openstreetmap.org/node/4742485522",
+        "elevation_m": 1837
       },
       "geometry": {
         "type": "Point",
@@ -1572,7 +1718,8 @@
         "region": "Sikkim",
         "address": "Lhayul Lam, Mombichhokha, ཧཱ་རྫོང་ཁག་",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/9734138871"
+        "osm_url": "https://www.openstreetmap.org/node/9734138871",
+        "elevation_m": 2707
       },
       "geometry": {
         "type": "Point",
@@ -1590,7 +1737,8 @@
         "kind": "guest_house",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13200065969"
+        "osm_url": "https://www.openstreetmap.org/node/13200065969",
+        "elevation_m": 113
       },
       "geometry": {
         "type": "Point",
@@ -1607,9 +1755,10 @@
         "name_en": "GCBS Guest House",
         "kind": "guest_house",
         "region": "Dooars",
-        "address": "Bongo, Gedu, Chukha, ཆུ་ཁ་རྫོང་ཁག་",
+        "address": "Bongo, Chukha",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/394729601"
+        "osm_url": "https://www.openstreetmap.org/way/394729601",
+        "elevation_m": 2020
       },
       "geometry": {
         "type": "Point",
@@ -1627,7 +1776,8 @@
         "kind": "guest_house",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/9889667264"
+        "osm_url": "https://www.openstreetmap.org/node/9889667264",
+        "elevation_m": 107
       },
       "geometry": {
         "type": "Point",
@@ -1645,7 +1795,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266592597"
+        "osm_url": "https://www.openstreetmap.org/way/266592597",
+        "elevation_m": 1943
       },
       "geometry": {
         "type": "Point",
@@ -1664,7 +1815,8 @@
         "region": "Darjeeling",
         "address": "Dr. Zakir Hussein Road, Darjeeling, West Bengal, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5229526921"
+        "osm_url": "https://www.openstreetmap.org/node/5229526921",
+        "elevation_m": 2135
       },
       "geometry": {
         "type": "Point",
@@ -1682,7 +1834,9 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4585074396"
+        "osm_url": "https://www.openstreetmap.org/node/4585074396",
+        "wifi": "wlan",
+        "elevation_m": 2139
       },
       "geometry": {
         "type": "Point",
@@ -1700,7 +1854,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/14418987202"
+        "osm_url": "https://www.openstreetmap.org/node/14418987202",
+        "elevation_m": 4579
       },
       "geometry": {
         "type": "Point",
@@ -1718,7 +1873,8 @@
         "kind": "chalet",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1363543922"
+        "osm_url": "https://www.openstreetmap.org/way/1363543922",
+        "elevation_m": 106
       },
       "geometry": {
         "type": "Point",
@@ -1736,7 +1892,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266548999"
+        "osm_url": "https://www.openstreetmap.org/way/266548999",
+        "elevation_m": 2294
       },
       "geometry": {
         "type": "Point",
@@ -1753,9 +1910,10 @@
         "name_en": "Gurung Guest House",
         "kind": "guest_house",
         "region": "Darjeeling",
-        "address": "Peshok Road, Rangli Rangliot, West Bengal, 734213",
+        "address": "Gurung Guest House",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/12376043544"
+        "osm_url": "https://www.openstreetmap.org/node/12376043544",
+        "elevation_m": 1664
       },
       "geometry": {
         "type": "Point",
@@ -1774,7 +1932,8 @@
         "region": "Siliguri",
         "address": "kakarvitta-Bahundangi, Kakarbitta, मेचीनगर, कोशी प्रदेश, 54507",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/9801576649"
+        "osm_url": "https://www.openstreetmap.org/node/9801576649",
+        "elevation_m": 146
       },
       "geometry": {
         "type": "Point",
@@ -1793,7 +1952,8 @@
         "region": "Darjeeling",
         "address": "Hooker Road, 734101",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10252383309"
+        "osm_url": "https://www.openstreetmap.org/node/10252383309",
+        "elevation_m": 2095
       },
       "geometry": {
         "type": "Point",
@@ -1813,7 +1973,8 @@
         "address": "NJP Station Road",
         "phone": "+91 353 269 0012",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4442014090"
+        "osm_url": "https://www.openstreetmap.org/node/4442014090",
+        "elevation_m": 113
       },
       "geometry": {
         "type": "Point",
@@ -1831,7 +1992,8 @@
         "kind": "guest_house",
         "region": "Kalimpong",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/3701950527"
+        "osm_url": "https://www.openstreetmap.org/node/3701950527",
+        "elevation_m": 2029
       },
       "geometry": {
         "type": "Point",
@@ -1849,7 +2011,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266601787"
+        "osm_url": "https://www.openstreetmap.org/way/266601787",
+        "elevation_m": 2050
       },
       "geometry": {
         "type": "Point",
@@ -1867,7 +2030,9 @@
         "kind": "guest_house",
         "region": "Dooars",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1197973999"
+        "osm_url": "https://www.openstreetmap.org/way/1197973999",
+        "alt_name": "Guest House, Income Tax Department",
+        "elevation_m": 84
       },
       "geometry": {
         "type": "Point",
@@ -1886,7 +2051,8 @@
         "region": "Kalimpong",
         "address": "12th Mile, Near Bhutan House, Kalimpong, Kalimpong, 734301",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1387785862"
+        "osm_url": "https://www.openstreetmap.org/way/1387785862",
+        "elevation_m": 1255
       },
       "geometry": {
         "type": "Point",
@@ -1904,7 +2070,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6017307398"
+        "osm_url": "https://www.openstreetmap.org/node/6017307398",
+        "elevation_m": 5140
       },
       "geometry": {
         "type": "Point",
@@ -1924,7 +2091,8 @@
         "address": "Hill Cart Road, Kurseong",
         "phone": "0354-2345608",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4290989292"
+        "osm_url": "https://www.openstreetmap.org/node/4290989292",
+        "elevation_m": 1508
       },
       "geometry": {
         "type": "Point",
@@ -1942,7 +2110,9 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2208739481"
+        "osm_url": "https://www.openstreetmap.org/node/2208739481",
+        "wifi": "no",
+        "elevation_m": 1934
       },
       "geometry": {
         "type": "Point",
@@ -1960,7 +2130,9 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266602782"
+        "osm_url": "https://www.openstreetmap.org/way/266602782",
+        "cuisine": "indian",
+        "elevation_m": 1896
       },
       "geometry": {
         "type": "Point",
@@ -1978,7 +2150,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/3702034138"
+        "osm_url": "https://www.openstreetmap.org/node/3702034138",
+        "elevation_m": 1386
       },
       "geometry": {
         "type": "Point",
@@ -1996,7 +2169,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4718004092"
+        "osm_url": "https://www.openstreetmap.org/node/4718004092",
+        "elevation_m": 1430
       },
       "geometry": {
         "type": "Point",
@@ -2014,7 +2188,8 @@
         "kind": "guest_house",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1358142352"
+        "osm_url": "https://www.openstreetmap.org/way/1358142352",
+        "elevation_m": 119
       },
       "geometry": {
         "type": "Point",
@@ -2031,9 +2206,15 @@
         "name_en": "Mahabir Guest House",
         "kind": "guest_house",
         "region": "Siliguri",
-        "address": "K. C. Dey Road, Coolie Patty, Siliguri, West Bengal, 734001",
+        "address": "34/A, K. C. Dey Road, 734001",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4280654767"
+        "osm_url": "https://www.openstreetmap.org/node/4280654767",
+        "phone": "03532778440",
+        "website": "http://www.mahabirs.com",
+        "email": "info@mahabirs.com",
+        "wifi": "wlan",
+        "opening_hours": "24/7",
+        "elevation_m": 128
       },
       "geometry": {
         "type": "Point",
@@ -2051,7 +2232,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5139506236"
+        "osm_url": "https://www.openstreetmap.org/node/5139506236",
+        "elevation_m": 1880
       },
       "geometry": {
         "type": "Point",
@@ -2069,7 +2251,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/14418987501"
+        "osm_url": "https://www.openstreetmap.org/node/14418987501",
+        "elevation_m": 4758
       },
       "geometry": {
         "type": "Point",
@@ -2087,7 +2270,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4172611591"
+        "osm_url": "https://www.openstreetmap.org/node/4172611591",
+        "elevation_m": 2079
       },
       "geometry": {
         "type": "Point",
@@ -2105,7 +2289,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6029286686"
+        "osm_url": "https://www.openstreetmap.org/node/6029286686",
+        "elevation_m": 2083
       },
       "geometry": {
         "type": "Point",
@@ -2124,7 +2309,9 @@
         "region": "Sikkim",
         "operator": "Rangit Power Station, NHPC Limited",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1266454955"
+        "osm_url": "https://www.openstreetmap.org/way/1266454955",
+        "wifi": "no",
+        "elevation_m": 1009
       },
       "geometry": {
         "type": "Point",
@@ -2143,7 +2330,9 @@
         "region": "Siliguri",
         "address": "Abhedananda Road, Coolie Patty, Siliguri, West Bengal, 734003",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6089169185"
+        "osm_url": "https://www.openstreetmap.org/node/6089169185",
+        "wifi": "wlan",
+        "elevation_m": 122
       },
       "geometry": {
         "type": "Point",
@@ -2160,10 +2349,12 @@
         "name_en": "Pali Ghar Farm Stay",
         "kind": "guest_house",
         "region": "Kalimpong",
-        "address": "Kalimpong, West Bengall",
+        "address": "12th mile, Kalimpong, West Bengall",
         "website": "https://www.palighar.com/",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/1228621522"
+        "osm_url": "https://www.openstreetmap.org/way/1228621522",
+        "email": "info@palighar.com",
+        "elevation_m": 955
       },
       "geometry": {
         "type": "Point",
@@ -2181,7 +2372,8 @@
         "kind": "guest_house",
         "region": "Darjeeling",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4734882949"
+        "osm_url": "https://www.openstreetmap.org/node/4734882949",
+        "elevation_m": 2152
       },
       "geometry": {
         "type": "Point",
@@ -2199,7 +2391,8 @@
         "kind": "guest_house",
         "region": "Dooars",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6244097586"
+        "osm_url": "https://www.openstreetmap.org/node/6244097586",
+        "elevation_m": 251
       },
       "geometry": {
         "type": "Point",
@@ -2217,7 +2410,9 @@
         "kind": "guest_house",
         "region": "Siliguri",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5260119122"
+        "osm_url": "https://www.openstreetmap.org/node/5260119122",
+        "wifi": "wlan",
+        "elevation_m": 118
       },
       "geometry": {
         "type": "Point",
@@ -2235,7 +2430,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/6992451986"
+        "osm_url": "https://www.openstreetmap.org/node/6992451986",
+        "elevation_m": 2106
       },
       "geometry": {
         "type": "Point",
@@ -2255,7 +2451,8 @@
         "address": "T.N. Road, Sonada",
         "phone": "9733037004",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4290979571"
+        "osm_url": "https://www.openstreetmap.org/node/4290979571",
+        "elevation_m": 2042
       },
       "geometry": {
         "type": "Point",
@@ -2273,7 +2470,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266592595"
+        "osm_url": "https://www.openstreetmap.org/way/266592595",
+        "elevation_m": 1943
       },
       "geometry": {
         "type": "Point",
@@ -2290,9 +2488,10 @@
         "name_en": "Samtse College of Education Guest House",
         "kind": "guest_house",
         "region": "Dooars",
-        "address": "Samtse",
+        "address": "Samtse, Samtse",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10759108797"
+        "osm_url": "https://www.openstreetmap.org/node/10759108797",
+        "elevation_m": 427
       },
       "geometry": {
         "type": "Point",
@@ -2310,7 +2509,9 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266535499"
+        "osm_url": "https://www.openstreetmap.org/way/266535499",
+        "cuisine": "indian",
+        "elevation_m": 3582
       },
       "geometry": {
         "type": "Point",
@@ -2328,7 +2529,8 @@
         "kind": "guest_house",
         "region": "Kalimpong",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4681495093"
+        "osm_url": "https://www.openstreetmap.org/node/4681495093",
+        "elevation_m": 1171
       },
       "geometry": {
         "type": "Point",
@@ -2348,7 +2550,8 @@
         "address": "Sevoke Road",
         "operator": "DGPC",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4935194221"
+        "osm_url": "https://www.openstreetmap.org/node/4935194221",
+        "elevation_m": 135
       },
       "geometry": {
         "type": "Point",
@@ -2367,7 +2570,9 @@
         "region": "Kalimpong",
         "address": "Bumbusty, 734301",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/5300743522"
+        "osm_url": "https://www.openstreetmap.org/node/5300743522",
+        "operator": "Rezina Simick",
+        "elevation_m": 1048
       },
       "geometry": {
         "type": "Point",
@@ -2385,7 +2590,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2210253147"
+        "osm_url": "https://www.openstreetmap.org/node/2210253147",
+        "elevation_m": 1624
       },
       "geometry": {
         "type": "Point",
@@ -2403,7 +2609,9 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/way/266535500"
+        "osm_url": "https://www.openstreetmap.org/way/266535500",
+        "cuisine": "indian",
+        "elevation_m": 3590
       },
       "geometry": {
         "type": "Point",
@@ -2422,7 +2630,10 @@
         "region": "Siliguri",
         "address": "Sevoke Road, Coolie Patty, Siliguri, West Bengal, 734001",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/13410386905"
+        "osm_url": "https://www.openstreetmap.org/node/13410386905",
+        "wifi": "no",
+        "wheelchair": "no",
+        "elevation_m": 131
       },
       "geometry": {
         "type": "Point",
@@ -2441,7 +2652,8 @@
         "region": "Sikkim",
         "phone": "+9779843707142",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/10238798023"
+        "osm_url": "https://www.openstreetmap.org/node/10238798023",
+        "elevation_m": 4197
       },
       "geometry": {
         "type": "Point",
@@ -2459,7 +2671,8 @@
         "kind": "guest_house",
         "region": "Sikkim",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/2249285478"
+        "osm_url": "https://www.openstreetmap.org/node/2249285478",
+        "elevation_m": 1790
       },
       "geometry": {
         "type": "Point",
@@ -2478,7 +2691,8 @@
         "region": "Darjeeling",
         "address": "Illam-07, इलाम, कोशी प्रदेश, 57300",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/4891953122"
+        "osm_url": "https://www.openstreetmap.org/node/4891953122",
+        "elevation_m": 1300
       },
       "geometry": {
         "type": "Point",
@@ -2497,7 +2711,8 @@
         "region": "Sikkim",
         "phone": "+919434179029",
         "verification_status": "osm_community",
-        "osm_url": "https://www.openstreetmap.org/node/11372438633"
+        "osm_url": "https://www.openstreetmap.org/node/11372438633",
+        "elevation_m": 1408
       },
       "geometry": {
         "type": "Point",

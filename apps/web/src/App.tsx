@@ -176,14 +176,28 @@ export default function App() {
               id: String(p.id || ''),
               name_en: String(p.name_en || 'Homestay'),
               name_ne: p.name_ne ? String(p.name_ne) : null,
+              alt_name: p.alt_name ? String(p.alt_name) : null,
               kind: (p.kind === 'homestay' || p.kind === 'chalet' ? p.kind : 'guest_house') as HomestayItem['kind'],
               region: String(p.region || 'Darjeeling'),
               address: p.address ? String(p.address) : null,
               phone: p.phone ? String(p.phone) : null,
+              whatsapp: p.whatsapp ? String(p.whatsapp) : null,
+              email: p.email ? String(p.email) : null,
               website: p.website ? String(p.website) : null,
+              social_url: p.social_url ? String(p.social_url) : null,
               rooms: p.rooms ? String(p.rooms) : null,
+              beds: p.beds ? String(p.beds) : null,
+              check_in: p.check_in ? String(p.check_in) : null,
+              check_out: p.check_out ? String(p.check_out) : null,
+              wifi: p.wifi ? String(p.wifi) : null,
+              wifi_fee: p.wifi_fee ? String(p.wifi_fee) : null,
+              opening_hours: p.opening_hours ? String(p.opening_hours) : null,
+              wheelchair: p.wheelchair ? String(p.wheelchair) : null,
+              cuisine: p.cuisine ? String(p.cuisine) : null,
               description: p.description ? String(p.description) : null,
+              note: p.note ? String(p.note) : null,
               operator: p.operator ? String(p.operator) : null,
+              elevation_m: typeof p.elevation_m === 'number' ? p.elevation_m : null,
               verification_status: String(p.verification_status || 'osm_community'),
               osm_url: p.osm_url ? String(p.osm_url) : null,
               lng: Number(c[0]),
@@ -242,6 +256,8 @@ export default function App() {
         (h) =>
           h.name_en.toLowerCase().includes(q) ||
           (h.name_ne || '').toLowerCase().includes(q) ||
+          (h.alt_name || '').toLowerCase().includes(q) ||
+          (h.operator || '').toLowerCase().includes(q) ||
           h.region.toLowerCase().includes(q) ||
           (h.address || '').toLowerCase().includes(q)
       )
@@ -559,6 +575,8 @@ export default function App() {
                   </p>
                   <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
                     {h.kind === 'homestay' ? 'Homestay' : 'Guest House'} · {h.region}
+                    {h.elevation_m != null ? ` · ${h.elevation_m.toLocaleString()} m` : ''}
+                    {h.phone ? ' · Contact ✓' : ''}
                     {h.address ? ` · ${h.address}` : ''}
                   </p>
                 </div>
