@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'pahma-shell-v2';
+const SHELL_CACHE = 'pahma-shell-v3';
 const TILE_CACHE = 'pahma-tiles-v1';
 const DATA_CACHE = 'pahma-data-v1';
 

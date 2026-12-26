@@ -36,6 +36,13 @@ html, body, #root {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(44, 106, 80, 0.45);
 }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /* MapLibre attribution compact styling */
 .maplibregl-ctrl-attrib {

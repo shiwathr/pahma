@@ -1,44 +1,39 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import {
+  ArrowUpDown,
+  Bike,
+  Car,
   Check,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  Database,
+  Footprints,
   Layers,
-  Map as MapIcon,
+  Loader2,
+  LogOut,
   MapPin,
   Minus,
   Moon,
-  Mountain,
   Navigation,
   Pentagon,
-  Ruler,
-  Satellite,
   Search,
   ShieldCheck,
   Sun,
+  Trash2,
   Undo2,
   User as UserIcon,
   X,
 } from 'lucide-react';
 
-import type {
-  BasemapId,
-  DrawnFeature,
-  MapOverlayVisibility,
-  ModuleTab,
-  PlaceItem,
-  RouteResponse,
-  StudioLayerItem,
-  TerrainPointResult,
-  TukvarPilotData,
-  UserProfile,
-  Waypoint,
-} from './types/pahma';
-import { pahmaApi, getStoredToken, isStandaloneMode } from './lib/api';
-import { auth, isOwnerUser, onAuthStateChanged, type FirebaseUser } from './lib/firebase';
+import type { PlaceItem, RouteResponse, TukvarPilotData, Waypoint } from './types/pahma';
+import { pahmaApi } from './lib/api';
+import {
+  OWNER_EMAIL,
+  auth,
+  isOwnerUser,
+  onAuthStateChanged,
+  signInWithGooglePopup,
+  signOutFirebase,
+  type FirebaseUser,
+} from './lib/firebase';
 import {
   createPermanentFeature,
   deletePermanentFeature,
@@ -50,139 +45,82 @@ import {
   type PermanentFeatureType,
   type PermanentMapFeature,
 } from './lib/mapFeaturesDb';
-import type { SatelliteLayerDef } from './lib/satellite';
-import { offlineDb } from './lib/offlineDb';
-import { categoryColor, categoryLabel, formatArea, formatDistance, lineDistanceM, polygonAreaM2 } from './lib/geo';
+import { formatArea, formatDistance, formatDuration, lineDistanceM, polygonAreaM2 } from './lib/geo';
 import { PahmaLogo } from './components/PahmaLogo';
-import { MapCanvas } from './components/MapCanvas';
+import { MapCanvas, type SimpleBasemap, type SimpleLayerVisibility } from './components/MapCanvas';
 import { PlaceDetailCard } from './components/PlaceDetailCard';
 import { PermanentFeatureCard } from './components/PermanentFeatureCard';
 import { MapMakerModal } from './components/MapMakerModal';
-import { NavigatePanel } from './components/NavigatePanel';
-import { GisPanel } from './components/GisPanel';
-import { TerrainPanel } from './components/TerrainPanel';
-import { StudioPanel } from './components/StudioPanel';
-import { ProfileOfflinePanel } from './components/ProfileOfflinePanel';
-import { SatellitePanel } from './components/SatellitePanel';
-import { SplitCompareOverlay } from './components/SplitCompareOverlay';
 
-const NAV_ITEMS: { id: ModuleTab; label: string; ne: string; icon: React.FC<any> }[] = [
-  { id: 'explore', label: 'Explore', ne: 'खोज', icon: Compass },
-  { id: 'satellite', label: 'Satellite', ne: 'उपग्रह', icon: Satellite },
-  { id: 'navigate', label: 'Navigate', ne: 'मार्ग', icon: Navigation },
-  { id: 'gis', label: 'GIS', ne: 'जीआईएस', icon: Ruler },
-  { id: 'terrain', label: 'Terrain', ne: 'भूगोल', icon: Mountain },
-  { id: 'studio', label: 'Studio', ne: 'स्टुडियो', icon: Database },
-  { id: 'profile', label: 'Profile', ne: 'प्रोफाइल', icon: UserIcon },
-];
-
-const CATEGORIES = ['all', 'town', 'village', 'tea_estate', 'school', 'hospital', 'tourism', 'landmark', 'water'];
-
-const REGION_JUMPS = [
-  { label: 'Tukvar Pilot', lat: 27.068, lng: 88.258, zoom: 13.5 },
-  { label: 'Darjeeling', lat: 27.041, lng: 88.2627, zoom: 12.8 },
-  { label: 'Kalimpong', lat: 27.0689, lng: 88.4695, zoom: 12.5 },
-  { label: 'Sikkim', lat: 27.3314, lng: 88.6138, zoom: 10.5 },
-  { label: 'Siliguri', lat: 26.7271, lng: 88.3953, zoom: 12 },
-  { label: 'Dooars', lat: 26.75, lng: 88.85, zoom: 10 },
+const QUICK_PLACES = [
+  { label: 'Tukvar', lat: 27.068, lng: 88.258, zoom: 13.6 },
+  { label: 'Darjeeling', lat: 27.041, lng: 88.2627, zoom: 13 },
+  { label: 'Kalimpong', lat: 27.0689, lng: 88.4695, zoom: 12.6 },
+  { label: 'Sikkim', lat: 27.3314, lng: 88.6138, zoom: 10.6 },
+  { label: 'Siliguri', lat: 26.7271, lng: 88.3953, zoom: 12.2 },
+  { label: 'Dooars', lat: 26.75, lng: 88.85, zoom: 10.2 },
 ];
 
 export default function App() {
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [dark, setDark] = useState(false);
-  const [activeTab, setActiveTab] = useState<ModuleTab>('explore');
-  const [panelOpen, setPanelOpen] = useState(true);
-  const [basemap, setBasemap] = useState<BasemapId>('liberty');
-  const [layerPopover, setLayerPopover] = useState(false);
 
-  const [overlays, setOverlays] = useState<MapOverlayVisibility>({
+  // Simple 2D basemap & layers
+  const [basemap, setBasemap] = useState<SimpleBasemap>('street');
+  const [layersOpen, setLayersOpen] = useState(false);
+  const [layers, setLayers] = useState<SimpleLayerVisibility>({
     places: true,
     teaEstates: true,
     roads: true,
     rivers: true,
-    boundaries: true,
-    contours: false,
-    watershed: false,
-    hillshade: true,
-    terrain3d: false,
+    permanent: true,
   });
-  const [terrainExaggeration, setTerrainExaggeration] = useState(1.4);
 
-  // Data states
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [installPrompt, setInstallPrompt] = useState<any>(null);
-  const [places, setPlaces] = useState<PlaceItem[]>([]);
+  // Core map data
   const [placesGeojson, setPlacesGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState('all');
   const [pilotData, setPilotData] = useState<TukvarPilotData | null>(null);
-  const [boundariesGeojson, setBoundariesGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [studioLayers, setStudioLayers] = useState<StudioLayerItem[]>([]);
-  const [activeStudioLayerIds, setActiveStudioLayerIds] = useState<number[]>([]);
-  const [activeStudioGeojsons, setActiveStudioGeojsons] = useState<{ id: number; color: string; geojson: GeoJSON.FeatureCollection }[]>([]);
 
   // Search state
-  const [searchLang, setSearchLang] = useState<'en' | 'ne'>('en');
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<PlaceItem[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedPlace, setSelectedPlace] = useState<PlaceItem | null>(null);
 
-  // Camera & live coords
-  const [coords, setCoords] = useState({ lat: 27.058, lng: 88.2627, zoom: 11.5 });
-  const [viewBbox, setViewBbox] = useState<[number, number, number, number]>([88.18, 27.01, 88.34, 27.11]);
-  const [flyToTarget, setFlyToTarget] = useState<{ lat: number; lng: number; zoom?: number; pitch?: number; ts: number } | null>(null);
+  // Live coordinates & camera
+  const [coords, setCoords] = useState({ lat: 27.058, lng: 88.2627, zoom: 12 });
+  const [flyToTarget, setFlyToTarget] = useState<{ lat: number; lng: number; zoom?: number; ts: number } | null>(null);
 
-  // Navigation state
+  // Simple Directions state
+  const [dirOpen, setDirOpen] = useState(false);
   const [waypoints, setWaypoints] = useState<Waypoint[]>([]);
   const [profile, setProfile] = useState<'auto' | 'pedestrian' | 'bicycle'>('auto');
+  const [pickingWaypoint, setPickingWaypoint] = useState(false);
   const [routeData, setRouteData] = useState<RouteResponse | null>(null);
-  const [activeRouteIndex, setActiveRouteIndex] = useState(0);
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeError, setRouteError] = useState<string | null>(null);
 
-  // GIS state
-  const [drawMode, setDrawMode] = useState<'none' | 'point' | 'line' | 'polygon'>('none');
-  const [draftCoords, setDraftCoords] = useState<number[][]>([]);
-  const [drawnFeatures, setDrawnFeatures] = useState<DrawnFeature[]>([]);
-
-  // Terrain state
-  const [pickMode, setPickMode] = useState<'none' | 'waypoint' | 'terrain'>('none');
-  const [terrainPoint, setTerrainPoint] = useState<TerrainPointResult | null>(null);
-  const [contoursGeojson, setContoursGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [contourStats, setContourStats] = useState<any>(null);
-  const [watershedGeojson, setWatershedGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
-  const [watershedStats, setWatershedStats] = useState<any>(null);
-  const [loadingContours, setLoadingContours] = useState(false);
-  const [loadingWatershed, setLoadingWatershed] = useState(false);
-  const [terrainError, setTerrainError] = useState<string | null>(null);
-
-  // Satellite Intelligence state
-  const [activeSatLayer, setActiveSatLayer] = useState<SatelliteLayerDef | null>(null);
-  const [satOpacity, setSatOpacity] = useState(0.85);
-  const [compareEnabled, setCompareEnabled] = useState(false);
-  const [compareLayer, setCompareLayer] = useState<SatelliteLayerDef | null>(null);
-
-  // Embed mode
-  const [isEmbed] = useState(() => new URLSearchParams(window.location.search).get('embed') === '1');
-  const [embedLabel] = useState(() => new URLSearchParams(window.location.search).get('label') || 'PAHMA Map');
-
-  // Firebase Auth & Permanent Owner Map Maker state (`pahma-db`)
+  // Account popover & Owner Google Sign-In
+  const [accountOpen, setAccountOpen] = useState(false);
   const [fbUser, setFbUser] = useState<FirebaseUser | null>(null);
+  const [googleBusy, setGoogleBusy] = useState(false);
+  const [authErr, setAuthErr] = useState<string | null>(null);
+  const [googleFallbackUrl, setGoogleFallbackUrl] = useState<string | null>(null);
   const isOwner = isOwnerUser(fbUser);
+
+  // Permanent Markers (Pin / Line / Polygon)
   const [permanentFeatures, setPermanentFeatures] = useState<PermanentMapFeature[]>([]);
-  const [permDrawMode, setPermDrawMode] = useState<'none' | 'pin' | 'line' | 'polygon'>('none');
-  const [permDraftCoords, setPermDraftCoords] = useState<number[][]>([]);
+  const [drawMode, setDrawMode] = useState<'none' | 'pin' | 'line' | 'polygon'>('none');
+  const [draftCoords, setDraftCoords] = useState<number[][]>([]);
   const [pendingGeom, setPendingGeom] = useState<{ type: PermanentFeatureType; geometry: GeoJSON.Geometry } | null>(null);
   const [editingFeature, setEditingFeature] = useState<PermanentMapFeature | null>(null);
   const [selectedPermanentFeature, setSelectedPermanentFeature] = useState<PermanentMapFeature | null>(null);
   const [savingPerm, setSavingPerm] = useState(false);
   const [permError, setPermError] = useState<string | null>(null);
-  const [permToast, setPermToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
-    setPermToast(msg);
-    setTimeout(() => setPermToast((prev) => (prev === msg ? null : prev)), 3200);
+    setToast(msg);
+    setTimeout(() => setToast((prev) => (prev === msg ? null : prev)), 3000);
   }, []);
 
   const permanentFeaturesGeojson = useMemo(
@@ -190,17 +128,20 @@ export default function App() {
     [permanentFeatures]
   );
 
-  // Sync Firebase Auth state
+  // Theme sync
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+
+  // Firebase Auth listener
   useEffect(() => {
     return onAuthStateChanged(auth, (u) => {
       setFbUser(u);
-      if (u) {
-        syncSignedInUserProfile(u).catch(() => {});
-      }
+      if (u) syncSignedInUserProfile(u).catch(() => {});
     });
   }, []);
 
-  // Real-time public subscription to permanent owner-published map features
+  // Real-time permanent markers subscription
   useEffect(() => {
     return subscribePermanentFeatures(
       (items) => setPermanentFeatures(items),
@@ -208,7 +149,16 @@ export default function App() {
     );
   }, []);
 
-  // Keep selected permanent feature fresh if edited live
+  // Load places & Tukvar pilot data once
+  useEffect(() => {
+    pahmaApi
+      .getPlaces({ limit: '500' })
+      .then((res) => setPlacesGeojson(res.geojson))
+      .catch(() => {});
+    pahmaApi.getTukvarPilot().then(setPilotData).catch(() => {});
+  }, []);
+
+  // Keep selected permanent marker in sync after live edit/delete
   useEffect(() => {
     if (!selectedPermanentFeature) return;
     const latest = permanentFeatures.find((f) => f.id === selectedPermanentFeature.id);
@@ -216,8 +166,23 @@ export default function App() {
     else if (latest !== selectedPermanentFeature) setSelectedPermanentFeature(latest);
   }, [permanentFeatures, selectedPermanentFeature]);
 
-  // Client-side search match across permanent features
-  const matchingPermanentFeatures = useMemo(() => {
+  // Debounced multilingual search
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (q.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+    const timer = setTimeout(() => {
+      pahmaApi
+        .search(q, 'en')
+        .then((res) => setSearchResults(res.results || []))
+        .catch(() => setSearchResults([]));
+    }, 240);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const matchingPermanent = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (q.length < 2) return [];
     return permanentFeatures
@@ -229,66 +194,143 @@ export default function App() {
           pf.category.toLowerCase().includes(q) ||
           pf.tags.some((t) => t.toLowerCase().includes(q))
       )
-      .slice(0, 6);
+      .slice(0, 5);
   }, [permanentFeatures, searchQuery]);
 
-  const handleStartPermanentDraw = useCallback(
+  const flyTo = useCallback((lat: number, lng: number, zoom = 14) => {
+    setFlyToTarget({ lat, lng, zoom, ts: Date.now() });
+  }, []);
+
+  // Compute simple route
+  const computeRoute = useCallback(
+    async (overrideWps?: Waypoint[], overrideProfile?: 'auto' | 'pedestrian' | 'bicycle') => {
+      const wps = overrideWps || waypoints;
+      const prof = overrideProfile || profile;
+      if (wps.length < 2) return;
+      setRouteLoading(true);
+      setRouteError(null);
+      try {
+        const res = await pahmaApi.computeRoute(wps, prof, 0);
+        setRouteData(res);
+        const line = res.routes?.[0]?.geojson?.geometry?.coordinates;
+        if (line && line.length > 1 && mapRef.current) {
+          const bounds = new maplibregl.LngLatBounds();
+          line.forEach((c: number[]) => bounds.extend([c[0], c[1]]));
+          mapRef.current.fitBounds(bounds, { padding: { top: 100, bottom: 90, left: 60, right: 60 }, duration: 750 });
+        }
+      } catch (err: any) {
+        setRouteError(err?.message || 'Route unavailable');
+      } finally {
+        setRouteLoading(false);
+      }
+    },
+    [waypoints, profile]
+  );
+
+  // Navigate to a place/marker
+  const navigateToCoords = useCallback(
+    (lat: number, lng: number, label: string) => {
+      const next: Waypoint[] =
+        waypoints.length === 0
+          ? [{ lat: 27.041, lng: 88.2627, label: 'Darjeeling' }, { lat, lng, label }]
+          : [waypoints[0], { lat, lng, label }];
+      setWaypoints(next);
+      setDirOpen(true);
+      setSelectedPlace(null);
+      setSelectedPermanentFeature(null);
+      setTimeout(() => computeRoute(next, profile), 40);
+    },
+    [waypoints, computeRoute, profile]
+  );
+
+  // Map click handler
+  const handleMapClick = useCallback(
+    (lat: number, lng: number) => {
+      setLayersOpen(false);
+      setAccountOpen(false);
+
+      if (drawMode === 'pin' && isOwner) {
+        setPendingGeom({ type: 'pin', geometry: { type: 'Point', coordinates: [lng, lat] } });
+        setDrawMode('none');
+        setDraftCoords([]);
+        return;
+      }
+      if ((drawMode === 'line' || drawMode === 'polygon') && isOwner) {
+        setDraftCoords((prev) => [...prev, [lng, lat]]);
+        return;
+      }
+      if (pickingWaypoint) {
+        const label = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+        const next = waypoints.length >= 2 ? [{ lat, lng, label }] : [...waypoints, { lat, lng, label }];
+        setWaypoints(next);
+        setPickingWaypoint(false);
+        if (next.length === 2) computeRoute(next, profile);
+        pahmaApi
+          .reverse(lat, lng, 'en')
+          .then((rev) => {
+            if (rev.name_en) {
+              setWaypoints((prev) =>
+                prev.map((w) => (w.lat === lat && w.lng === lng ? { ...w, label: rev.name_en } : w))
+              );
+            }
+          })
+          .catch(() => {});
+        return;
+      }
+      setSearchOpen(false);
+    },
+    [drawMode, isOwner, pickingWaypoint, waypoints, computeRoute, profile]
+  );
+
+  // Owner marker actions
+  const startDraw = useCallback(
     (mode: 'pin' | 'line' | 'polygon') => {
       if (!isOwner) return;
-      setDrawMode('none');
-      setDraftCoords([]);
-      setPickMode('none');
-      setPermDraftCoords([]);
-      setPermError(null);
+      setPickingWaypoint(false);
+      setAccountOpen(false);
+      setLayersOpen(false);
+      setSelectedPlace(null);
+      setSelectedPermanentFeature(null);
       setEditingFeature(null);
       setPendingGeom(null);
-      setSelectedPermanentFeature(null);
-      setSelectedPlace(null);
-      setPermDrawMode(mode);
+      setPermError(null);
+      setDraftCoords([]);
+      setDrawMode(mode);
     },
     [isOwner]
   );
 
-  const handleCancelPermanentDraw = useCallback(() => {
-    setPermDrawMode('none');
-    setPermDraftCoords([]);
-  }, []);
-
-  const handleFinishPermanentSketch = useCallback(() => {
-    if (permDrawMode === 'line' && permDraftCoords.length >= 2) {
-      setPendingGeom({
-        type: 'line',
-        geometry: { type: 'LineString', coordinates: permDraftCoords },
-      });
-      setPermDrawMode('none');
-      setPermDraftCoords([]);
-    } else if (permDrawMode === 'polygon' && permDraftCoords.length >= 3) {
-      const ring = [...permDraftCoords, permDraftCoords[0]];
+  const finishSketch = useCallback(() => {
+    if (drawMode === 'line' && draftCoords.length >= 2) {
+      setPendingGeom({ type: 'line', geometry: { type: 'LineString', coordinates: draftCoords } });
+      setDrawMode('none');
+      setDraftCoords([]);
+    } else if (drawMode === 'polygon' && draftCoords.length >= 3) {
       setPendingGeom({
         type: 'polygon',
-        geometry: { type: 'Polygon', coordinates: [ring] },
+        geometry: { type: 'Polygon', coordinates: [[...draftCoords, draftCoords[0]]] },
       });
-      setPermDrawMode('none');
-      setPermDraftCoords([]);
+      setDrawMode('none');
+      setDraftCoords([]);
     }
-  }, [permDrawMode, permDraftCoords]);
+  }, [drawMode, draftCoords]);
 
-  const handleSavePermanentFeature = useCallback(
+  const handleSavePermanent = useCallback(
     async (data: MapFeatureInput) => {
       setSavingPerm(true);
       setPermError(null);
       try {
         if (editingFeature) {
           await updatePermanentFeature(editingFeature.id, data);
-          showToast(`Updated "${data.nameEn}" permanently`);
+          showToast(`Updated "${data.nameEn}"`);
         } else {
           await createPermanentFeature(data);
-          showToast(`Saved "${data.nameEn}" permanently on PAHMA`);
+          showToast(`Saved "${data.nameEn}" permanently`);
         }
         setPendingGeom(null);
         setEditingFeature(null);
       } catch (err: any) {
-        let msg = err?.message || 'Failed to save permanent feature.';
+        let msg = err?.message || 'Save failed';
         try {
           const parsed = JSON.parse(msg);
           if (parsed?.error) msg = parsed.error;
@@ -301,7 +343,7 @@ export default function App() {
     [editingFeature, showToast]
   );
 
-  const handleDeletePermanentFeature = useCallback(
+  const handleDeletePermanent = useCallback(
     async (feature: PermanentMapFeature) => {
       try {
         await deletePermanentFeature(feature.id);
@@ -314,750 +356,55 @@ export default function App() {
     [showToast]
   );
 
-  const handleExportPng = () => {
-    const map = mapRef.current;
-    if (!map) return;
-    try {
-      const dataUrl = map.getCanvas().toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = `pahma_satellite_${new Date().toISOString().slice(0, 10)}.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch {
-      alert('PNG snapshot export blocked by cross-origin tile canvas policy for this provider. Try Metadata GeoJSON export instead.');
-    }
-  };
-
-  // Theme class sync
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-  }, [dark]);
-
-  // Online/offline + PWA install prompt
-  useEffect(() => {
-    const onOnline = () => setIsOnline(true);
-    const onOffline = () => setIsOnline(false);
-    const onBip = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e);
-    };
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-    window.addEventListener('beforeinstallprompt', onBip);
-    return () => {
-      window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
-      window.removeEventListener('beforeinstallprompt', onBip);
-    };
-  }, []);
-
-  // Load auth user if token stored (when backed by API)
-  useEffect(() => {
-    if (!isStandaloneMode() && getStoredToken()) {
-      pahmaApi.me().then(setUser).catch(() => setUser(null));
-    }
-  }, []);
-
-  // Load Tukvar pilot, places, boundaries, and Studio layers
-  const loadPlaces = useCallback((cat = selectedCategory) => {
-    const params: Record<string, string> = { limit: '500' };
-    if (cat !== 'all') params.category = cat;
-    pahmaApi
-      .getPlaces(params)
-      .then((res) => {
-        setPlaces(res.items || []);
-        setPlacesGeojson(res.geojson);
-      })
-      .catch(() => {});
-  }, [selectedCategory]);
-
-  const loadStudioLayers = useCallback(() => {
-    pahmaApi.getLayers().then((r) => setStudioLayers(r.items || [])).catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    loadPlaces(selectedCategory);
-  }, [selectedCategory, loadPlaces]);
-
-  useEffect(() => {
-    pahmaApi.getTukvarPilot().then(setPilotData).catch(() => {});
-    pahmaApi.getBoundaries().then(setBoundariesGeojson).catch(() => {});
-    loadStudioLayers();
-  }, [loadStudioLayers]);
-
-  // Debounced hybrid multilingual search
-  useEffect(() => {
-    if (searchQuery.trim().length < 2) {
-      setSearchResults([]);
-      return;
-    }
-    const timer = setTimeout(() => {
-      pahmaApi
-        .search(searchQuery.trim(), searchLang)
-        .then((res) => setSearchResults(res.results || []))
-        .catch(() => setSearchResults([]));
-    }, 260);
-    return () => clearTimeout(timer);
-  }, [searchQuery, searchLang]);
-
-  const flyTo = useCallback((lat: number, lng: number, zoom = 13.5, pitch?: number) => {
-    setFlyToTarget({ lat, lng, zoom, pitch, ts: Date.now() });
-  }, []);
-
-  const handleMapClick = useCallback(
-    async (lat: number, lng: number) => {
-      if (permDrawMode === 'pin' && isOwner) {
-        setPendingGeom({ type: 'pin', geometry: { type: 'Point', coordinates: [lng, lat] } });
-        setPermDrawMode('none');
-        setPermDraftCoords([]);
-        return;
-      }
-      if ((permDrawMode === 'line' || permDrawMode === 'polygon') && isOwner) {
-        setPermDraftCoords((prev) => [...prev, [lng, lat]]);
-        return;
-      }
-      if (drawMode === 'point') {
-        const feat: DrawnFeature = {
-          id: `pt-${Date.now()}`,
-          name: `Field Point #${drawnFeatures.length + 1}`,
-          category: 'survey',
-          notes: '',
-          geometry: { type: 'Point', coordinates: [lng, lat] },
-          metrics: { vertex_count: 1 },
-        };
-        setDrawnFeatures((prev) => [feat, ...prev]);
-        setDrawMode('none');
-        return;
-      }
-      if (drawMode === 'line' || drawMode === 'polygon') {
-        setDraftCoords((prev) => [...prev, [lng, lat]]);
-        return;
-      }
-      if (pickMode === 'waypoint') {
-        const label = `Point (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-        setWaypoints((prev) => [...prev, { lat, lng, label }]);
-        setPickMode('none');
-        // Resolve human name via open Nominatim asynchronously
-        pahmaApi.reverse(lat, lng, searchLang).then((rev) => {
-          if (rev.name_en) {
-            setWaypoints((prev) =>
-              prev.map((w) => (w.lat === lat && w.lng === lng ? { ...w, label: rev.name_en } : w))
-            );
-          }
-        }).catch(() => {});
-        return;
-      }
-      if (pickMode === 'terrain') {
-        setTerrainError(null);
-        try {
-          const data = await pahmaApi.getElevation(lat, lng, 12);
-          setTerrainPoint(data);
-        } catch (err: any) {
-          setTerrainError(err.message);
-        }
-        setPickMode('none');
-        return;
-      }
-    },
-    [permDrawMode, isOwner, drawMode, drawnFeatures.length, pickMode, searchLang]
-  );
-
-  const handleFinishDraft = (name: string, category: string) => {
-    if (drawMode === 'point' && draftCoords.length >= 1) {
-      setDrawnFeatures((prev) => [
-        { id: `pt-${Date.now()}`, name, category, notes: '', geometry: { type: 'Point', coordinates: draftCoords[0] } },
-        ...prev,
-      ]);
-    } else if (drawMode === 'line' && draftCoords.length >= 2) {
-      const dist = lineDistanceM(draftCoords);
-      setDrawnFeatures((prev) => [
-        {
-          id: `ln-${Date.now()}`,
-          name,
-          category,
-          notes: '',
-          geometry: { type: 'LineString', coordinates: draftCoords },
-          metrics: { distance_m: dist, distance_km: dist / 1000, vertex_count: draftCoords.length },
-        },
-        ...prev,
-      ]);
-    } else if (drawMode === 'polygon' && draftCoords.length >= 3) {
-      const ring = [...draftCoords, draftCoords[0]];
-      const area = polygonAreaM2(ring);
-      setDrawnFeatures((prev) => [
-        {
-          id: `pg-${Date.now()}`,
-          name,
-          category,
-          notes: '',
-          geometry: { type: 'Polygon', coordinates: [ring] },
-          metrics: { area_m2: area, area_hectares: area / 10000, area_acres: area / 4046.86, vertex_count: ring.length },
-        },
-        ...prev,
-      ]);
-    }
-    setDraftCoords([]);
-    setDrawMode('none');
-  };
-
-  const handleComputeRoute = async (overrideWps?: Waypoint[], overrideProfile?: 'auto' | 'pedestrian' | 'bicycle') => {
-    const wps = overrideWps || waypoints;
-    const prof = overrideProfile || profile;
-    if (wps.length < 2) return;
-    setRouteLoading(true);
-    setRouteError(null);
-    try {
-      const res: RouteResponse = await pahmaApi.computeRoute(wps, prof, 1);
-      setRouteData(res);
-      setActiveRouteIndex(0);
-      const firstCoords = res.routes?.[0]?.geojson?.geometry?.coordinates;
-      if (firstCoords && firstCoords.length > 1 && mapRef.current) {
-        const bounds = new maplibregl.LngLatBounds();
-        firstCoords.forEach((c) => bounds.extend([c[0], c[1]]));
-        mapRef.current.fitBounds(bounds, { padding: { top: 80, bottom: 80, left: panelOpen ? 390 : 80, right: 60 }, duration: 900 });
-      }
-    } catch (err: any) {
-      setRouteError(err.message);
-    } finally {
-      setRouteLoading(false);
-    }
-  };
-
-  const handleSaveLocation = async (place: PlaceItem) => {
-    await offlineDb.saveLocalLocation({
-      name: place.name_en,
-      name_ne: place.name_ne,
-      category: place.category,
-      lat: place.lat,
-      lng: place.lng,
-      elevation_m: place.elevation_m,
-    });
-    if (user && isOnline) {
-      try {
-        await pahmaApi.saveLocation({
-          name: place.name_en,
-          name_ne: place.name_ne,
-          category: place.category,
-          lat: place.lat,
-          lng: place.lng,
-          elevation_m: place.elevation_m,
-          place_id: place.id,
-        });
-      } catch {
-        await offlineDb.enqueueSync({ type: 'save_location', payload: place });
-      }
-    } else if (user) {
-      await offlineDb.enqueueSync({ type: 'save_location', payload: place });
-    }
-  };
-
-  const handleSaveRoute = async (name: string) => {
-    const active = routeData?.routes?.[activeRouteIndex];
-    if (!active) return;
-    const payload = {
-      name,
-      profile,
-      distance_m: active.distance_m,
-      duration_s: active.duration_s,
-      ascent_m: active.elevation_profile?.ascent_m,
-      descent_m: active.elevation_profile?.descent_m,
-      waypoints,
-      route_geojson: active.geojson,
-      engine: routeData?.engine || 'Valhalla',
-    };
-    await offlineDb.saveLocalRoute(payload);
-    if (user && isOnline) {
-      await pahmaApi.saveRoute(payload).catch(() => offlineDb.enqueueSync({ type: 'save_route', payload }));
-    } else if (user) {
-      await offlineDb.enqueueSync({ type: 'save_route', payload });
-    }
-  };
-
-  const handleGenerateContours = async (intervalM: number) => {
-    setLoadingContours(true);
-    setTerrainError(null);
-    try {
-      // Clamp bbox nicely around center if zoomed out too far
-      let bbox = viewBbox;
-      if (bbox[2] - bbox[0] > 0.45 || bbox[3] - bbox[1] > 0.45) {
-        bbox = [coords.lng - 0.08, coords.lat - 0.06, coords.lng + 0.08, coords.lat + 0.06];
-      }
-      const res = await pahmaApi.getContours(bbox, intervalM);
-      setContoursGeojson(res);
-      setContourStats(res.metadata);
-      setOverlays((prev) => ({ ...prev, contours: true }));
-    } catch (err: any) {
-      setTerrainError(err.message);
-    } finally {
-      setLoadingContours(false);
-    }
-  };
-
-  const handleAnalyzeWatershed = async () => {
-    setLoadingWatershed(true);
-    setTerrainError(null);
-    try {
-      let bbox = viewBbox;
-      if (bbox[2] - bbox[0] > 0.45 || bbox[3] - bbox[1] > 0.45) {
-        bbox = [coords.lng - 0.08, coords.lat - 0.06, coords.lng + 0.08, coords.lat + 0.06];
-      }
-      const res = await pahmaApi.getWatershed(bbox);
-      setWatershedGeojson(res);
-      setWatershedStats(res.metadata);
-      setOverlays((prev) => ({ ...prev, watershed: true }));
-    } catch (err: any) {
-      setTerrainError(err.message);
-    } finally {
-      setLoadingWatershed(false);
-    }
-  };
-
-  const handleToggleStudioLayer = async (layer: StudioLayerItem) => {
-    if (activeStudioLayerIds.includes(layer.id)) {
-      setActiveStudioLayerIds((p) => p.filter((id) => id !== layer.id));
-      setActiveStudioGeojsons((p) => p.filter((l) => l.id !== layer.id));
-    } else {
-      try {
-        const gj = await pahmaApi.getLayerGeojson(layer.id);
-        setActiveStudioLayerIds((p) => [...p, layer.id]);
-        setActiveStudioGeojsons((p) => [...p, { id: layer.id, color: layer.style_color, geojson: gj }]);
-      } catch {}
-    }
-  };
-
-  const toggleOverlay = (key: keyof MapOverlayVisibility) =>
-    setOverlays((prev) => ({ ...prev, [key]: !prev[key] }));
+  const activeRoute = routeData?.routes?.[0];
+  const hasDropdown = searchOpen && (matchingPermanent.length > 0 || searchResults.length > 0);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-stonehill-100 dark:bg-forest-950 text-stonehill-900 dark:text-stonehill-100">
-      {/* FULL-SCREEN MAPLIBRE CANVAS */}
+      {/* FULL-SCREEN FLAT 2D MAP */}
       <div className="absolute inset-0 z-0">
         <MapCanvas
           basemap={basemap}
-          overlays={overlays}
-          terrainExaggeration={terrainExaggeration}
-          satLayer={activeSatLayer}
-          satOpacity={satOpacity}
+          layers={layers}
           placesGeojson={placesGeojson}
           permanentFeaturesGeojson={permanentFeaturesGeojson}
           pilotData={pilotData}
-          boundariesGeojson={boundariesGeojson}
-          contoursGeojson={contoursGeojson}
-          watershedGeojson={watershedGeojson}
-          studioLayers={activeStudioGeojsons}
           routeData={routeData}
-          activeRouteIndex={activeRouteIndex}
           waypoints={waypoints}
-          drawnFeatures={drawnFeatures}
-          drawMode={
-            permDrawMode !== 'none'
-              ? permDrawMode === 'pin'
-                ? 'point'
-                : permDrawMode
-              : drawMode
-          }
-          draftCoords={permDrawMode !== 'none' ? permDraftCoords : draftCoords}
-          pickMode={pickMode}
+          drawMode={drawMode}
+          draftCoords={draftCoords}
+          pickMode={pickingWaypoint}
           flyToTarget={flyToTarget}
           onMapClick={handleMapClick}
           onSelectPlace={(p) => {
             setSelectedPermanentFeature(null);
             setSelectedPlace(p);
-            flyTo(p.lat, p.lng, Math.max(coords.zoom, 13));
+            flyTo(p.lat, p.lng, Math.max(coords.zoom, 14));
           }}
           onSelectPermanentFeature={(id) => {
             const found = permanentFeatures.find((f) => f.id === id);
             if (found) {
               setSelectedPlace(null);
               setSelectedPermanentFeature(found);
-              flyTo(found.centroidLat, found.centroidLng, Math.max(coords.zoom, 14));
+              flyTo(found.centroidLat, found.centroidLng, Math.max(coords.zoom, 14.5));
             }
           }}
           onCoordsMove={(lat, lng, zoom) => setCoords({ lat, lng, zoom })}
-          onBoundsChange={setViewBbox}
           mapRefOut={mapRef}
         />
-        {compareEnabled && compareLayer && (
-          <SplitCompareOverlay
-            primaryMapRef={mapRef}
-            leftLabel={
-              activeSatLayer
-                ? `${activeSatLayer.shortName}${
-                    activeSatLayer.acquisitionDate?.match(/^\d{4}-\d{2}-\d{2}/)
-                      ? ` · ${activeSatLayer.acquisitionDate.slice(0, 10)}`
-                      : ''
-                  }`
-                : 'Base Map'
-            }
-            compareLayer={compareLayer}
-            opacity={satOpacity}
-          />
-        )}
       </div>
 
-      {/* EMBED MODE MINIMAL BADGE */}
-      {isEmbed && (
-        <div className="fixed top-3 left-3 right-3 z-40 flex items-center justify-between pointer-events-none">
-          <div className="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-forest-950/95 shadow-lg border border-forest-700/20 text-xs font-bold text-forest-900 dark:text-stonehill-50">
-            <PahmaLogo compact />
-            <span>{embedLabel}</span>
-          </div>
-          <a
-            href={`${window.location.origin}/?lat=${coords.lat.toFixed(5)}&lng=${coords.lng.toFixed(5)}&z=${Math.round(coords.zoom)}`}
-            target="_blank"
-            rel="noreferrer"
-            className="pointer-events-auto px-3 py-1.5 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs font-semibold shadow-lg"
-          >
-            Open in PAHMA →
-          </a>
-        </div>
-      )}
-
-      {/* DESKTOP LEFT NAVIGATION RAIL */}
-      <aside className={`${isEmbed ? 'hidden' : 'hidden md:flex'} flex-col items-center justify-between py-3 w-[68px] bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border-r border-forest-700/15 dark:border-forest-700/35 shadow-lg absolute top-0 bottom-0 left-0 z-30`}>
-        <div className="flex flex-col items-center gap-4">
+      {/* TOP-LEFT: SEARCH BAR + DIRECTIONS + QUICK PLACES */}
+      <div className="fixed top-3 left-3 right-[124px] sm:right-auto sm:w-[390px] z-30 flex flex-col gap-2">
+        <div className="flex items-center gap-2 px-2.5 py-2 rounded-2xl bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-lg">
           <button
-            onClick={() => {
-              setActiveTab('explore');
-              setPanelOpen(true);
-            }}
+            onClick={() => flyTo(27.058, 88.2627, 12)}
             title="PAHMA — Pahadi Manchitra"
+            className="shrink-0"
           >
             <PahmaLogo compact />
           </button>
-          <nav className="flex flex-col gap-1.5">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-              const active = activeTab === id && panelOpen;
-              return (
-                <button
-                  key={id}
-                  onClick={() => {
-                    if (activeTab === id) setPanelOpen((o) => !o);
-                    else {
-                      setActiveTab(id);
-                      setPanelOpen(true);
-                    }
-                  }}
-                  className={`flex flex-col items-center gap-0.5 py-2 px-2 rounded-xl transition w-14 ${
-                    active
-                      ? 'bg-forest-700 text-white shadow-sm'
-                      : 'text-stonehill-600 dark:text-forest-300 hover:bg-forest-50 dark:hover:bg-forest-900'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="text-[10px] font-medium">{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        <div className="flex flex-col items-center gap-1.5">
-          <button
-            onClick={() => setDark((d) => !d)}
-            className="p-2.5 rounded-xl text-stonehill-600 dark:text-forest-300 hover:bg-forest-50 dark:hover:bg-forest-900 transition"
-            title={dark ? 'Switch to Light theme' : 'Switch to Dark theme'}
-          >
-            {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-        </div>
-      </aside>
-
-      {/* COLLAPSIBLE SIDE PANEL (Desktop) */}
-      {panelOpen && !isEmbed && (
-        <section className="hidden md:flex flex-col w-[332px] bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border-r border-forest-700/15 dark:border-forest-700/35 shadow-xl absolute top-0 bottom-0 left-[68px] z-20 topo-pattern">
-          <div className="px-4 py-3 border-b border-stonehill-200 dark:border-forest-800 flex items-center justify-between">
-            <PahmaLogo />
-            <button
-              onClick={() => setPanelOpen(false)}
-              className="p-1.5 rounded-lg text-stonehill-500 hover:bg-stonehill-200/70 dark:hover:bg-forest-800"
-              title="Collapse panel"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-4">
-            {activeTab === 'explore' && (
-              <div className="space-y-4">
-                {/* Pilot highlight card */}
-                <div className="p-3 rounded-xl bg-forest-800 text-stonehill-50 topo-pattern shadow-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-wider text-forest-200 font-semibold">Initial Mapping Pilot</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-terracotta-600 text-white font-semibold">OSM Live</span>
-                  </div>
-                  <h3 className="text-sm font-bold mt-1">Tukvar Valley, Darjeeling</h3>
-                  <p className="text-[11px] text-forest-200">तुक्वर उपत्यका · दार्जीलिङ</p>
-                  {pilotData && (
-                    <div className="grid grid-cols-3 gap-1.5 mt-2.5 text-center font-mono text-[10px]">
-                      <div className="bg-forest-950/40 rounded-lg py-1.5">
-                        <strong className="block text-xs">{pilotData.counts.tea_estates}</strong>Tea Plots
-                      </div>
-                      <div className="bg-forest-950/40 rounded-lg py-1.5">
-                        <strong className="block text-xs">{pilotData.counts.roads}</strong>Roads/Paths
-                      </div>
-                      <div className="bg-forest-950/40 rounded-lg py-1.5">
-                        <strong className="block text-xs">{pilotData.counts.rivers}</strong>Streams
-                      </div>
-                    </div>
-                  )}
-                  <button
-                    onClick={() => flyTo(27.068, 88.258, 13.6)}
-                    className="mt-2.5 w-full py-1.5 rounded-lg bg-stonehill-50 text-forest-900 hover:bg-forest-100 text-xs font-semibold transition"
-                  >
-                    Fly to Tukvar Valley Pilot
-                  </button>
-                </div>
-
-                {/* Regional Quick Jumps */}
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 dark:text-forest-400">
-                    Eastern Himalayan Coverage
-                  </span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {REGION_JUMPS.map((r) => (
-                      <button
-                        key={r.label}
-                        onClick={() => flyTo(r.lat, r.lng, r.zoom)}
-                        className="px-2.5 py-1 rounded-lg bg-stonehill-100 dark:bg-forest-950 border border-stonehill-200 dark:border-forest-800 hover:border-forest-500 text-[11px] font-medium transition"
-                      >
-                        {r.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Categories */}
-                <div>
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 dark:text-forest-400">
-                    Filter Categories
-                  </span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {CATEGORIES.map((c) => (
-                      <button
-                        key={c}
-                        onClick={() => setSelectedCategory(c)}
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition ${
-                          selectedCategory === c
-                            ? 'bg-forest-700 text-white'
-                            : 'bg-stonehill-100 dark:bg-forest-950 text-stonehill-700 dark:text-forest-200 hover:bg-stonehill-200'
-                        }`}
-                      >
-                        {categoryLabel(c)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Permanent Owner Markers (live from pahma-db) */}
-                {permanentFeatures.length > 0 && (
-                  <div className="space-y-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5" /> Permanent Map Markers ({permanentFeatures.length})
-                    </span>
-                    <div className="space-y-1 max-h-40 overflow-y-auto pr-1">
-                      {permanentFeatures.slice(0, 20).map((pf) => (
-                        <button
-                          key={pf.id}
-                          onClick={() => {
-                            setSelectedPlace(null);
-                            setSelectedPermanentFeature(pf);
-                            flyTo(pf.centroidLat, pf.centroidLng, 15);
-                          }}
-                          className="w-full text-left p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/40 border border-emerald-200/70 dark:border-emerald-800/50 transition flex items-center gap-2.5"
-                        >
-                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
-                          <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">{pf.nameEn}</p>
-                            <p className="text-[10px] text-stonehill-500 dark:text-forest-300 truncate">
-                              {pf.featureType.toUpperCase()} · {pf.nameNe || pf.division || pf.category}
-                            </p>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Places list */}
-                <div className="space-y-1.5">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 dark:text-forest-400">
-                    Mapped Places ({places.length})
-                  </span>
-                  <div className="space-y-1 max-h-[300px] overflow-y-auto pr-1">
-                    {places.slice(0, 60).map((p, idx) => (
-                      <button
-                        key={p.id || idx}
-                        onClick={() => {
-                          setSelectedPermanentFeature(null);
-                          setSelectedPlace(p);
-                          flyTo(p.lat, p.lng, 14);
-                        }}
-                        className="w-full text-left p-2 rounded-xl hover:bg-forest-50 dark:hover:bg-forest-800/70 transition flex items-center gap-2.5"
-                      >
-                        <span
-                          className="w-2.5 h-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: categoryColor(p.category) }}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">{p.name_en}</p>
-                          <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
-                            {p.name_ne ? `${p.name_ne} · ` : ''}
-                            {p.region}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'satellite' && (
-              <SatellitePanel
-                bbox={viewBbox}
-                basemap={basemap}
-                activeSatLayer={activeSatLayer}
-                compareEnabled={compareEnabled}
-                compareLayer={compareLayer}
-                satOpacity={satOpacity}
-                onChangeBasemap={setBasemap}
-                onSelectPrimaryLayer={setActiveSatLayer}
-                onSelectCompareLayer={setCompareLayer}
-                onToggleCompare={setCompareEnabled}
-                onChangeOpacity={setSatOpacity}
-                onExportPng={handleExportPng}
-              />
-            )}
-
-            {activeTab === 'navigate' && (
-              <NavigatePanel
-                waypoints={waypoints}
-                profile={profile}
-                pickMode={pickMode}
-                routeData={routeData}
-                activeRouteIndex={activeRouteIndex}
-                loading={routeLoading}
-                error={routeError}
-                onChangeProfile={(p) => {
-                  setProfile(p);
-                  if (waypoints.length >= 2) handleComputeRoute(waypoints, p);
-                }}
-                onTogglePickWaypoint={() => setPickMode((m) => (m === 'waypoint' ? 'none' : 'waypoint'))}
-                onRemoveWaypoint={(idx) => setWaypoints((prev) => prev.filter((_, i) => i !== idx))}
-                onSwapWaypoints={() => setWaypoints((prev) => [...prev].reverse())}
-                onClearWaypoints={() => {
-                  setWaypoints([]);
-                  setRouteData(null);
-                }}
-                onComputeRoute={() => handleComputeRoute()}
-                onSelectRouteIndex={setActiveRouteIndex}
-                onSaveRoute={handleSaveRoute}
-                onQuickPreset={(_, wps) => {
-                  setWaypoints(wps);
-                  handleComputeRoute(wps, profile);
-                }}
-              />
-            )}
-
-            {activeTab === 'gis' && (
-              <GisPanel
-                drawMode={drawMode}
-                draftCoords={draftCoords}
-                drawnFeatures={drawnFeatures}
-                showBoundaries={overlays.boundaries}
-                onSetDrawMode={(m) => {
-                  setDrawMode(m);
-                  setDraftCoords([]);
-                  setPickMode('none');
-                }}
-                onUndoDraft={() => setDraftCoords((p) => p.slice(0, -1))}
-                onFinishDraft={handleFinishDraft}
-                onCancelDraft={() => {
-                  setDraftCoords([]);
-                  setDrawMode('none');
-                }}
-                onDeleteFeature={(id) => setDrawnFeatures((p) => p.filter((f) => f.id !== id))}
-                onImportFeatures={(feats) => setDrawnFeatures((p) => [...feats, ...p])}
-                onToggleBoundaries={() => toggleOverlay('boundaries')}
-              />
-            )}
-
-            {activeTab === 'terrain' && (
-              <TerrainPanel
-                overlays={overlays}
-                terrainExaggeration={terrainExaggeration}
-                pickMode={pickMode}
-                terrainPoint={terrainPoint}
-                contourStats={contourStats}
-                watershedStats={watershedStats}
-                loadingContours={loadingContours}
-                loadingWatershed={loadingWatershed}
-                terrainError={terrainError}
-                onToggleOverlay={toggleOverlay}
-                onChangeExaggeration={setTerrainExaggeration}
-                onTogglePickTerrain={() => setPickMode((m) => (m === 'terrain' ? 'none' : 'terrain'))}
-                onGenerateContours={handleGenerateContours}
-                onAnalyzeWatershed={handleAnalyzeWatershed}
-                onFocusTukvar3D={() => {
-                  setOverlays((p) => ({ ...p, terrain3d: true, hillshade: true }));
-                  flyTo(27.068, 88.258, 13.6, 56);
-                }}
-              />
-            )}
-
-            {activeTab === 'studio' && (
-              <StudioPanel
-                user={user}
-                layers={studioLayers}
-                activeStudioLayerIds={activeStudioLayerIds}
-                onToggleStudioLayer={handleToggleStudioLayer}
-                onRefreshLayers={loadStudioLayers}
-                onGoToProfile={() => setActiveTab('profile')}
-              />
-            )}
-
-            {activeTab === 'profile' && (
-              <ProfileOfflinePanel
-                user={user}
-                fbUser={fbUser}
-                permanentFeatures={permanentFeatures}
-                isOnline={isOnline}
-                installPrompt={installPrompt}
-                onAuthChange={setUser}
-                onJumpToCoord={(lat, lng, z) => flyTo(lat, lng, z)}
-                onSelectPermanentFeature={(pf) => {
-                  setSelectedPlace(null);
-                  setSelectedPermanentFeature(pf);
-                }}
-                onStartPermanentDraw={(mode) => handleStartPermanentDraw(mode)}
-              />
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* Expand button when panel collapsed on desktop */}
-      {!panelOpen && (
-        <button
-          onClick={() => setPanelOpen(true)}
-          className="hidden md:flex items-center justify-center w-8 h-12 rounded-r-xl bg-white/95 dark:bg-forest-900/95 border border-l-0 border-forest-700/15 shadow-lg absolute top-4 left-[68px] z-20 text-forest-800 dark:text-stonehill-100"
-          title="Expand side panel"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      )}
-
-      {/* FLOATING MULTILINGUAL SEARCH BAR */}
-      <div
-        className={`fixed top-3 z-40 right-16 md:right-auto transition-all ${
-          panelOpen ? 'left-3 md:left-[416px]' : 'left-3 md:left-[92px]'
-        } md:w-[340px]`}
-      >
-        <div className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border border-forest-700/15 dark:border-forest-500/30 shadow-lg">
-          <Search className="w-4 h-4 text-forest-700 dark:text-forest-300 shrink-0" />
+          <Search className="w-4 h-4 text-stonehill-400 shrink-0" />
           <input
             type="text"
             value={searchQuery}
@@ -1066,8 +413,8 @@ export default function App() {
               setSearchQuery(e.target.value);
               setSearchOpen(true);
             }}
-            placeholder={searchLang === 'ne' ? 'स्थान खोज्नुहोस् (दार्जिलिङ, तुक्वर)...' : 'Search Darjeeling, तुक्वर, Sikkim...'}
-            className="flex-1 bg-transparent text-xs outline-none text-forest-950 dark:text-stonehill-50 placeholder:text-stonehill-400"
+            placeholder="Search places (Darjeeling, तुक्वर)..."
+            className="flex-1 min-w-0 bg-transparent text-sm sm:text-xs outline-none text-forest-950 dark:text-stonehill-50 placeholder:text-stonehill-400"
           />
           {searchQuery && (
             <button
@@ -1075,23 +422,33 @@ export default function App() {
                 setSearchQuery('');
                 setSearchResults([]);
               }}
-              className="p-0.5 text-stonehill-400 hover:text-stonehill-700"
+              className="p-1 text-stonehill-400 hover:text-stonehill-700 dark:hover:text-stonehill-200"
+              aria-label="Clear search"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           )}
           <button
-            onClick={() => setSearchLang((l) => (l === 'en' ? 'ne' : 'en'))}
-            className="px-2 py-0.5 rounded-lg bg-forest-100 dark:bg-forest-800 text-forest-900 dark:text-forest-100 text-[10px] font-bold shrink-0"
-            title="Toggle English / नेपाली search priority"
+            onClick={() => {
+              setDirOpen((o) => !o);
+              setSearchOpen(false);
+            }}
+            className={`p-2 rounded-xl transition shrink-0 ${
+              dirOpen
+                ? 'bg-forest-700 text-white'
+                : 'bg-forest-50 dark:bg-forest-800 text-forest-800 dark:text-forest-200 hover:bg-forest-100'
+            }`}
+            title="Directions"
+            aria-label="Directions"
           >
-            {searchLang === 'en' ? 'EN' : 'ने'}
+            <Navigation className="w-4 h-4" />
           </button>
         </div>
 
-        {searchOpen && (matchingPermanentFeatures.length > 0 || searchResults.length > 0) && (
-          <div className="mt-1.5 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-700/40 shadow-2xl overflow-hidden max-h-72 overflow-y-auto">
-            {matchingPermanentFeatures.map((pf) => (
+        {/* Search Results Dropdown */}
+        {hasDropdown && (
+          <div className="rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-700/40 shadow-2xl overflow-hidden max-h-72 overflow-y-auto">
+            {matchingPermanent.map((pf) => (
               <button
                 key={`perm-${pf.id}`}
                 onClick={() => {
@@ -1100,20 +457,17 @@ export default function App() {
                   setSearchOpen(false);
                   flyTo(pf.centroidLat, pf.centroidLng, 15);
                 }}
-                className="w-full text-left px-3 py-2.5 bg-emerald-50/50 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 border-b border-emerald-200/60 dark:border-emerald-800/50"
+                className="w-full text-left px-3.5 py-2.5 bg-emerald-50/50 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 border-b border-emerald-200/60 dark:border-emerald-800/50 flex items-center gap-2.5"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
+                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">
                     {pf.nameEn} {pf.nameNe && <span className="text-terracotta-600 font-normal">({pf.nameNe})</span>}
-                  </span>
-                  <span className="text-[9px] uppercase font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
-                    Permanent
-                  </span>
+                  </p>
+                  <p className="text-[10px] text-emerald-700 dark:text-emerald-300 truncate">
+                    Saved {pf.featureType} · {pf.division || pf.category}
+                  </p>
                 </div>
-                <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
-                  {pf.featureType.toUpperCase()} · {pf.division || pf.category}
-                </p>
               </button>
             ))}
             {searchResults.map((res, idx) => (
@@ -1125,94 +479,477 @@ export default function App() {
                   setSearchOpen(false);
                   flyTo(res.lat, res.lng, 14);
                 }}
-                className="w-full text-left px-3 py-2.5 hover:bg-forest-50 dark:hover:bg-forest-800 border-b border-stonehill-100 dark:border-forest-800/70 last:border-0"
+                className="w-full text-left px-3.5 py-2.5 hover:bg-forest-50 dark:hover:bg-forest-800 border-b border-stonehill-100 dark:border-forest-800/70 last:border-0"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">
-                    {res.name_en} {res.name_ne && <span className="text-terracotta-600 font-normal">({res.name_ne})</span>}
-                  </span>
-                  <span className="text-[9px] uppercase font-mono text-stonehill-400 shrink-0">
-                    {res.source === 'pahma_db' ? 'PAHMA' : 'OSM'}
-                  </span>
+                <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">
+                  {res.name_en} {res.name_ne && <span className="text-terracotta-600 font-normal">({res.name_ne})</span>}
+                </p>
+                <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
+                  {res.display_name || res.region}
+                </p>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Simple Directions Card */}
+        {dirOpen && !hasDropdown && (
+          <div className="rounded-2xl bg-white/97 dark:bg-forest-900/97 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3.5 space-y-3 text-xs">
+            <div className="flex items-center justify-between">
+              <div className="flex gap-1">
+                {(
+                  [
+                    { id: 'auto', label: 'Drive', icon: Car },
+                    { id: 'pedestrian', label: 'Walk', icon: Footprints },
+                    { id: 'bicycle', label: 'Bike', icon: Bike },
+                  ] as const
+                ).map(({ id, label, icon: Icon }) => (
+                  <button
+                    key={id}
+                    onClick={() => {
+                      setProfile(id);
+                      if (waypoints.length >= 2) computeRoute(waypoints, id);
+                    }}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${
+                      profile === id
+                        ? 'bg-forest-700 text-white'
+                        : 'bg-stonehill-100 dark:bg-forest-800 text-stonehill-700 dark:text-forest-200 hover:bg-stonehill-200'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" /> {label}
+                  </button>
+                ))}
+              </div>
+              <button
+                onClick={() => setDirOpen(false)}
+                className="p-1 rounded-lg text-stonehill-500 hover:bg-stonehill-200/70 dark:hover:bg-forest-800"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Waypoints */}
+            <div className="space-y-1.5">
+              {waypoints.length === 0 ? (
+                <p className="text-[11px] text-stonehill-500 dark:text-forest-300">
+                  Tap <strong>Pick on map</strong> to set Start (A) and Destination (B), or try the preset below.
+                </p>
+              ) : (
+                waypoints.map((wp, i) => (
+                  <div
+                    key={`${i}-${wp.lat}-${wp.lng}`}
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-stonehill-100 dark:bg-forest-950/70 border border-stonehill-200 dark:border-forest-800"
+                  >
+                    <span
+                      className="w-5 h-5 rounded-full text-[10px] font-bold text-white flex items-center justify-center shrink-0"
+                      style={{ backgroundColor: i === 0 ? '#155E43' : '#B85D3B' }}
+                    >
+                      {String.fromCharCode(65 + i)}
+                    </span>
+                    <span className="flex-1 truncate font-medium text-forest-950 dark:text-stonehill-100">
+                      {wp.label}
+                    </span>
+                    <button
+                      onClick={() => {
+                        const next = waypoints.filter((_, idx) => idx !== i);
+                        setWaypoints(next);
+                        if (next.length < 2) setRouteData(null);
+                      }}
+                      className="p-0.5 text-stonehill-400 hover:text-rose-500"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Actions */}
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => {
+                  setDrawMode('none');
+                  setPickingWaypoint((p) => !p);
+                }}
+                className={`flex-1 py-2 rounded-xl text-[11px] font-semibold border transition ${
+                  pickingWaypoint
+                    ? 'bg-amber-100 border-amber-500 text-amber-900'
+                    : 'bg-white dark:bg-forest-950 border-stonehill-300 dark:border-forest-700 hover:border-forest-600'
+                }`}
+              >
+                {pickingWaypoint
+                  ? `Tap map for point ${waypoints.length === 0 ? 'A' : 'B'}...`
+                  : waypoints.length === 0
+                  ? 'Pick start (A)'
+                  : waypoints.length === 1
+                  ? 'Pick destination (B)'
+                  : 'Re-pick on map'}
+              </button>
+              {waypoints.length === 2 && (
+                <button
+                  onClick={() => {
+                    const rev = [...waypoints].reverse();
+                    setWaypoints(rev);
+                    computeRoute(rev, profile);
+                  }}
+                  className="p-2 rounded-xl bg-stonehill-100 hover:bg-stonehill-200 dark:bg-forest-800"
+                  title="Swap start and destination"
+                >
+                  <ArrowUpDown className="w-3.5 h-3.5" />
+                </button>
+              )}
+              {(waypoints.length > 0 || routeData) && (
+                <button
+                  onClick={() => {
+                    setWaypoints([]);
+                    setRouteData(null);
+                    setRouteError(null);
+                    setPickingWaypoint(false);
+                  }}
+                  className="p-2 rounded-xl bg-stonehill-100 hover:bg-rose-100 text-stonehill-600 hover:text-rose-600 dark:bg-forest-800"
+                  title="Clear route"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {waypoints.length === 0 && (
+              <button
+                onClick={() => {
+                  const preset: Waypoint[] = [
+                    { lat: 27.041, lng: 88.2627, label: 'Darjeeling' },
+                    { lat: 27.086, lng: 88.2584, label: 'Tukvar Valley' },
+                  ];
+                  setWaypoints(preset);
+                  computeRoute(preset, profile);
+                }}
+                className="w-full py-1.5 rounded-xl bg-forest-50 dark:bg-forest-800 text-forest-800 dark:text-forest-200 hover:bg-forest-100 text-[11px] font-semibold"
+              >
+                Try: Darjeeling → Tukvar Valley
+              </button>
+            )}
+
+            {routeLoading && (
+              <div className="flex items-center gap-2 text-[11px] text-forest-700 dark:text-forest-300">
+                <Loader2 className="w-3.5 h-3.5 animate-spin" /> Finding route...
+              </div>
+            )}
+            {routeError && (
+              <p className="text-[11px] text-rose-600 dark:text-rose-300">{routeError}</p>
+            )}
+            {activeRoute && !routeLoading && (
+              <div className="p-3 rounded-xl bg-forest-800 text-white flex items-center justify-between">
+                <div>
+                  <p className="text-lg font-bold leading-none">{formatDuration(activeRoute.duration_s)}</p>
+                  <p className="text-[11px] text-forest-200 mt-1">{formatDistance(activeRoute.distance_m)}</p>
                 </div>
-                <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">{res.display_name || res.region}</p>
+                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-950/50 text-forest-200">
+                  {routeData?.engine || 'Valhalla'}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Subtle Quick-Jump Region Pills */}
+        {!hasDropdown && !dirOpen && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {QUICK_PLACES.map((p) => (
+              <button
+                key={p.label}
+                onClick={() => flyTo(p.lat, p.lng, p.zoom)}
+                className="px-2.5 py-1 rounded-full bg-white/92 dark:bg-forest-900/92 backdrop-blur-md border border-forest-700/15 dark:border-forest-700/40 shadow-sm text-[11px] font-semibold text-forest-900 dark:text-stonehill-100 hover:bg-forest-700 hover:text-white transition whitespace-nowrap shrink-0"
+              >
+                {p.label}
               </button>
             ))}
           </div>
         )}
       </div>
 
-      {/* FLOATING OWNER MAP MAKER TOOLBAR (visible ONLY to verified owner shiwathr@gmail.com) */}
-      {isOwner && !isEmbed && (
-        <div
-          className={`fixed top-[62px] z-30 transition-all ${
-            panelOpen ? 'left-3 md:left-[416px]' : 'left-3 md:left-[92px]'
-          } ${searchOpen && (matchingPermanentFeatures.length > 0 || searchResults.length > 0) ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      {/* TOP-RIGHT: LAYERS, THEME & ACCOUNT */}
+      <div className="fixed top-3 right-3 z-30 flex items-start gap-1.5">
+        <div className="relative">
+          <button
+            onClick={() => {
+              setLayersOpen((o) => !o);
+              setAccountOpen(false);
+            }}
+            className="p-2.5 rounded-2xl bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-lg text-forest-900 dark:text-stonehill-50 hover:bg-forest-50 dark:hover:bg-forest-800"
+            title="Map style & layers"
+            aria-label="Map style and layers"
+          >
+            <Layers className="w-4 h-4" />
+          </button>
+
+          {layersOpen && (
+            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3 space-y-3 text-xs">
+              <div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block mb-1.5">
+                  Map View
+                </span>
+                <div className="grid grid-cols-3 gap-1">
+                  {(
+                    [
+                      { id: 'street', label: 'Street' },
+                      { id: 'topo', label: 'Topo' },
+                      { id: 'satellite', label: 'Satellite' },
+                    ] as const
+                  ).map((b) => (
+                    <button
+                      key={b.id}
+                      onClick={() => setBasemap(b.id)}
+                      className={`py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                        basemap === b.id
+                          ? 'bg-forest-700 text-white border-forest-700'
+                          : 'bg-stonehill-50 dark:bg-forest-950 border-stonehill-200 dark:border-forest-800'
+                      }`}
+                    >
+                      {b.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-stonehill-200 dark:border-forest-800 space-y-1.5">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block">
+                  Show on Map
+                </span>
+                {(
+                  [
+                    { key: 'places', label: 'Places' },
+                    { key: 'permanent', label: 'Permanent Markers' },
+                    { key: 'roads', label: 'Roads & Paths' },
+                    { key: 'rivers', label: 'Rivers & Streams' },
+                    { key: 'teaEstates', label: 'Tea Plots' },
+                  ] as const
+                ).map((item) => (
+                  <label key={item.key} className="flex items-center justify-between cursor-pointer py-0.5">
+                    <span className="text-[11px]">{item.label}</span>
+                    <input
+                      type="checkbox"
+                      checked={layers[item.key]}
+                      onChange={() => setLayers((prev) => ({ ...prev, [item.key]: !prev[item.key] }))}
+                      className="accent-forest-700"
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <button
+          onClick={() => setDark((d) => !d)}
+          className="p-2.5 rounded-2xl bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-lg text-forest-900 dark:text-stonehill-50 hover:bg-forest-50 dark:hover:bg-forest-800"
+          title={dark ? 'Light mode' : 'Dark mode'}
+          aria-label="Toggle theme"
         >
-          {permDrawMode === 'none' ? (
-            <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white/95 dark:bg-forest-950/95 backdrop-blur-md border border-emerald-600/30 shadow-lg text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-emerald-700 text-white text-[10px] font-bold">
-                <ShieldCheck className="w-3 h-3" /> Owner
-              </span>
+          {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+
+        <div className="relative">
+          <button
+            onClick={() => {
+              setAccountOpen((o) => !o);
+              setLayersOpen(false);
+            }}
+            className={`p-2.5 rounded-2xl backdrop-blur-md border shadow-lg transition ${
+              isOwner
+                ? 'bg-emerald-700 border-emerald-600 text-white'
+                : 'bg-white/95 dark:bg-forest-900/95 border-forest-700/15 dark:border-forest-600/30 text-forest-900 dark:text-stonehill-50 hover:bg-forest-50 dark:hover:bg-forest-800'
+            }`}
+            title={fbUser ? fbUser.email || 'Account' : 'Owner Sign In'}
+            aria-label="Account"
+          >
+            {isOwner ? <ShieldCheck className="w-4 h-4" /> : <UserIcon className="w-4 h-4" />}
+          </button>
+
+          {accountOpen && (
+            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3.5 space-y-3 text-xs">
+              {fbUser ? (
+                <>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-bold text-forest-950 dark:text-stonehill-50 truncate">
+                        {fbUser.displayName || 'PAHMA Account'}
+                      </p>
+                      <p className="text-[10px] text-stonehill-500 dark:text-forest-300 truncate">{fbUser.email}</p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[9px] uppercase font-bold shrink-0 ${
+                        isOwner ? 'bg-emerald-700 text-white' : 'bg-stonehill-200 text-stonehill-700'
+                      }`}
+                    >
+                      {isOwner ? 'Owner' : 'Viewer'}
+                    </span>
+                  </div>
+
+                  {isOwner && (
+                    <div className="grid grid-cols-3 gap-1.5">
+                      <button
+                        onClick={() => startDraw('pin')}
+                        className="py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-[11px] font-semibold"
+                      >
+                        + Pin
+                      </button>
+                      <button
+                        onClick={() => startDraw('line')}
+                        className="py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-[11px] font-semibold"
+                      >
+                        + Line
+                      </button>
+                      <button
+                        onClick={() => startDraw('polygon')}
+                        className="py-1.5 rounded-lg bg-forest-700 hover:bg-forest-800 text-white text-[11px] font-semibold"
+                      >
+                        + Polygon
+                      </button>
+                    </div>
+                  )}
+
+                  {permanentFeatures.length > 0 && (
+                    <div className="pt-2 border-t border-stonehill-200 dark:border-forest-800 space-y-1 max-h-40 overflow-y-auto">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block">
+                        Saved Markers ({permanentFeatures.length})
+                      </span>
+                      {permanentFeatures.map((pf) => (
+                        <button
+                          key={pf.id}
+                          onClick={() => {
+                            setSelectedPlace(null);
+                            setSelectedPermanentFeature(pf);
+                            setAccountOpen(false);
+                            flyTo(pf.centroidLat, pf.centroidLng, 15);
+                          }}
+                          className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-forest-50 dark:hover:bg-forest-800 flex items-center gap-2"
+                        >
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: pf.color }} />
+                          <span className="truncate font-medium">{pf.nameEn}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <button
+                    onClick={() => signOutFirebase()}
+                    className="w-full py-1.5 rounded-xl bg-stonehill-100 hover:bg-stonehill-200 dark:bg-forest-800 text-[11px] font-semibold flex items-center justify-center gap-1.5"
+                  >
+                    <LogOut className="w-3.5 h-3.5" /> Sign Out
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <p className="font-bold text-forest-950 dark:text-stonehill-50">Owner Sign In</p>
+                    <p className="text-[11px] text-stonehill-500 dark:text-forest-300 mt-0.5 leading-snug">
+                      Sign in with Google{OWNER_EMAIL ? ` (${OWNER_EMAIL})` : ''} to add permanent Pins, Lines, and Polygons.
+                    </p>
+                  </div>
+                  <button
+                    disabled={googleBusy}
+                    onClick={async () => {
+                      setGoogleBusy(true);
+                      setAuthErr(null);
+                      setGoogleFallbackUrl(null);
+                      const res = await signInWithGooglePopup();
+                      if (res.error) setAuthErr(res.error);
+                      if (res.needsExternalBrowser && res.standaloneUrl) setGoogleFallbackUrl(res.standaloneUrl);
+                      setGoogleBusy(false);
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-white hover:bg-stonehill-50 dark:bg-forest-950 dark:hover:bg-forest-800 text-forest-950 dark:text-stonehill-50 border border-stonehill-300 dark:border-forest-600 font-semibold text-xs flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    {googleBusy ? 'Signing in...' : 'Continue with Google'}
+                  </button>
+                  {authErr && <p className="text-[11px] text-rose-600 dark:text-rose-300">{authErr}</p>}
+                  {googleFallbackUrl && (
+                    <a
+                      href={googleFallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center py-1.5 rounded-lg bg-forest-700 text-white text-[11px] font-semibold"
+                    >
+                      Open in Browser to Sign In
+                    </a>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* BOTTOM-CENTER: OWNER MAP MAKER BAR (visible ONLY when owner is signed in) */}
+      {isOwner && (
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
+          {drawMode === 'none' ? (
+            <div className="inline-flex items-center gap-1 p-1.5 rounded-2xl bg-white/97 dark:bg-forest-950/97 backdrop-blur-md border border-emerald-600/30 shadow-xl text-xs font-semibold">
               <button
-                onClick={() => handleStartPermanentDraw('pin')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
-                title="Click map to drop a permanent Pin / Marker"
+                onClick={() => startDraw('pin')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-950 dark:text-stonehill-50 transition"
               >
-                <MapPin className="w-3.5 h-3.5 text-terracotta-600" /> + Pin
+                <MapPin className="w-3.5 h-3.5 text-terracotta-600" /> Pin
               </button>
               <button
-                onClick={() => handleStartPermanentDraw('line')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
-                title="Click points on map to draw a permanent Line / Path"
+                onClick={() => startDraw('line')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-950 dark:text-stonehill-50 transition"
               >
-                <Minus className="w-3.5 h-3.5 text-forest-700 dark:text-forest-300" /> + Line
+                <Minus className="w-3.5 h-3.5 text-forest-700 dark:text-forest-300" /> Line
               </button>
               <button
-                onClick={() => handleStartPermanentDraw('polygon')}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-900 dark:text-stonehill-100 transition"
-                title="Click vertices on map to draw a permanent Polygon / Area"
+                onClick={() => startDraw('polygon')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-forest-100 dark:hover:bg-forest-800 text-forest-950 dark:text-stonehill-50 transition"
               >
-                <Pentagon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> + Polygon
+                <Pentagon className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" /> Polygon
               </button>
             </div>
           ) : (
-            <div className="inline-flex flex-wrap items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-50/98 dark:bg-forest-950/98 backdrop-blur-md border border-amber-500/60 shadow-xl text-[11px]">
-              <span className="font-bold text-amber-900 dark:text-amber-200">
-                {permDrawMode === 'pin'
-                  ? 'Tap map to drop permanent Pin'
-                  : permDrawMode === 'line'
-                  ? `Line: ${permDraftCoords.length} pt${permDraftCoords.length === 1 ? '' : 's'}${
-                      permDraftCoords.length >= 2 ? ` · ${formatDistance(lineDistanceM(permDraftCoords))}` : ''
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 px-3 py-2 rounded-2xl bg-amber-50/98 dark:bg-forest-950/98 backdrop-blur-md border border-amber-500/60 shadow-2xl text-xs">
+              <span className="font-bold text-amber-900 dark:text-amber-200 whitespace-nowrap">
+                {drawMode === 'pin'
+                  ? 'Tap map to place Pin'
+                  : drawMode === 'line'
+                  ? `${draftCoords.length} pt${draftCoords.length === 1 ? '' : 's'}${
+                      draftCoords.length >= 2 ? ` · ${formatDistance(lineDistanceM(draftCoords))}` : ''
                     }`
-                  : `Polygon: ${permDraftCoords.length} pt${permDraftCoords.length === 1 ? '' : 's'}${
-                      permDraftCoords.length >= 3
-                        ? ` · ${formatArea(polygonAreaM2([...permDraftCoords, permDraftCoords[0]]))}`
+                  : `${draftCoords.length} pt${draftCoords.length === 1 ? '' : 's'}${
+                      draftCoords.length >= 3
+                        ? ` · ${formatArea(polygonAreaM2([...draftCoords, draftCoords[0]]))}`
                         : ''
                     }`}
               </span>
-              {permDrawMode !== 'pin' && permDraftCoords.length > 0 && (
+              {drawMode !== 'pin' && draftCoords.length > 0 && (
                 <button
-                  onClick={() => setPermDraftCoords((p) => p.slice(0, -1))}
+                  onClick={() => setDraftCoords((p) => p.slice(0, -1))}
                   className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-forest-800 border border-stonehill-300 dark:border-forest-700 font-semibold"
                 >
                   <Undo2 className="w-3 h-3" /> Undo
                 </button>
               )}
-              {permDrawMode !== 'pin' && (
+              {drawMode !== 'pin' && (
                 <button
                   disabled={
-                    (permDrawMode === 'line' && permDraftCoords.length < 2) ||
-                    (permDrawMode === 'polygon' && permDraftCoords.length < 3)
+                    (drawMode === 'line' && draftCoords.length < 2) ||
+                    (drawMode === 'polygon' && draftCoords.length < 3)
                   }
-                  onClick={handleFinishPermanentSketch}
+                  onClick={finishSketch}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-forest-700 hover:bg-forest-800 disabled:opacity-40 text-white font-semibold"
                 >
-                  <Check className="w-3 h-3" /> Finish & Save
+                  <Check className="w-3 h-3" /> Save
                 </button>
               )}
               <button
-                onClick={handleCancelPermanentDraw}
+                onClick={() => {
+                  setDrawMode('none');
+                  setDraftCoords([]);
+                }}
                 className="px-2 py-1 rounded-lg text-stonehill-600 dark:text-forest-300 hover:bg-stonehill-200/70 dark:hover:bg-forest-800 font-semibold"
               >
                 Cancel
@@ -1222,305 +959,45 @@ export default function App() {
         </div>
       )}
 
-      {/* TOP-RIGHT LAYER & BASEMAP CONTROL */}
-      <div className="fixed top-3 right-3 z-30 flex flex-col items-end gap-2">
-        <button
-          onClick={() => setLayerPopover((o) => !o)}
-          className="flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-white/95 dark:bg-forest-900/95 backdrop-blur-md border border-forest-700/15 dark:border-forest-500/30 shadow-lg text-xs font-semibold text-forest-900 dark:text-stonehill-50"
-          title="Map layers & basemaps"
-        >
-          <Layers className="w-4 h-4 text-forest-700 dark:text-forest-300" />
-          <span className="hidden sm:inline">Layers</span>
-        </button>
-
-        {layerPopover && (
-          <div className="w-64 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3 space-y-3 text-xs">
-            <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block mb-1.5">
-                Open-Source Basemap
-              </span>
-              <div className="grid grid-cols-2 gap-1.5">
-                {[
-                  { id: 'liberty', label: 'OSM Liberty' },
-                  { id: 'topo', label: 'OpenTopoMap' },
-                  { id: 'positron', label: 'Clean Light' },
-                  { id: 'satellite', label: 'Sentinel-2 (CC-BY)' },
-                ].map((b) => (
-                  <button
-                    key={b.id}
-                    onClick={() => setBasemap(b.id as BasemapId)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] font-medium border transition ${
-                      basemap === b.id
-                        ? 'bg-forest-700 text-white border-forest-700'
-                        : 'bg-stonehill-50 dark:bg-forest-950 border-stonehill-200 dark:border-forest-800'
-                    }`}
-                  >
-                    {b.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="pt-2 border-t border-stonehill-200 dark:border-forest-800 space-y-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block">
-                Data Overlays
-              </span>
-              {[
-                { key: 'places', label: 'Places & POIs' },
-                { key: 'teaEstates', label: 'Tukvar Tea Garden Plots' },
-                { key: 'roads', label: 'Tukvar Roads & Footpaths' },
-                { key: 'rivers', label: 'Rivers & Streams' },
-                { key: 'boundaries', label: 'Admin Boundaries (OSM)' },
-                { key: 'hillshade', label: 'Terrarium Hillshade' },
-                { key: 'terrain3d', label: '3D Terrain Relief' },
-              ].map((item) => (
-                <label key={item.key} className="flex items-center justify-between cursor-pointer py-0.5">
-                  <span className="text-[11px] text-forest-950 dark:text-stonehill-100">{item.label}</span>
-                  <input
-                    type="checkbox"
-                    checked={overlays[item.key as keyof MapOverlayVisibility]}
-                    onChange={() => toggleOverlay(item.key as keyof MapOverlayVisibility)}
-                    className="accent-forest-700"
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* SELECTED PERMANENT FEATURE INSPECTOR */}
+      {/* SELECTED PERMANENT MARKER CARD */}
       {selectedPermanentFeature && (
-        <div className="fixed z-30 bottom-[76px] md:bottom-10 left-3 right-3 sm:left-auto sm:right-14">
+        <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
           <PermanentFeatureCard
             feature={selectedPermanentFeature}
             isOwner={isOwner}
             onClose={() => setSelectedPermanentFeature(null)}
-            onNavigateTo={(pf) => {
-              setWaypoints((prev) => {
-                const next =
-                  prev.length === 0
-                    ? [
-                        { lat: 27.041, lng: 88.2627, label: 'Darjeeling' },
-                        { lat: pf.centroidLat, lng: pf.centroidLng, label: pf.nameEn },
-                      ]
-                    : [...prev, { lat: pf.centroidLat, lng: pf.centroidLng, label: pf.nameEn }];
-                setTimeout(() => handleComputeRoute(next, profile), 60);
-                return next;
-              });
-              setActiveTab('navigate');
-              setPanelOpen(true);
-              setSelectedPermanentFeature(null);
-            }}
+            onNavigateTo={(pf) => navigateToCoords(pf.centroidLat, pf.centroidLng, pf.nameEn)}
             onEdit={(pf) => {
               setPermError(null);
               setPendingGeom(null);
               setEditingFeature(pf);
             }}
-            onDelete={handleDeletePermanentFeature}
+            onDelete={handleDeletePermanent}
           />
         </div>
       )}
 
-      {/* SELECTED PLACE INSPECTOR (floating on desktop, bottom sheet on mobile) */}
+      {/* SELECTED PLACE CARD */}
       {selectedPlace && !selectedPermanentFeature && (
-        <div
-          className="fixed z-30 bottom-[76px] md:bottom-10 left-3 right-3 sm:left-auto sm:right-14"
-        >
+        <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
           <PlaceDetailCard
             place={selectedPlace}
             onClose={() => setSelectedPlace(null)}
-            onNavigateTo={(p) => {
-              setWaypoints((prev) => {
-                const next = prev.length === 0 ? [{ lat: 27.041, lng: 88.2627, label: 'Darjeeling' }, { lat: p.lat, lng: p.lng, label: p.name_en }] : [...prev, { lat: p.lat, lng: p.lng, label: p.name_en }];
-                setTimeout(() => handleComputeRoute(next, profile), 60);
-                return next;
-              });
-              setActiveTab('navigate');
-              setPanelOpen(true);
-              setSelectedPlace(null);
-            }}
-            onSave={handleSaveLocation}
+            onNavigateTo={(p) => navigateToCoords(p.lat, p.lng, p.name_en)}
           />
         </div>
       )}
 
-      {/* LIVE COORDINATE READOUT BAR (Desktop) */}
-      <div
-        className={`hidden md:flex items-center gap-3 px-3 py-1 rounded-full bg-white/90 dark:bg-forest-950/90 backdrop-blur-md border border-forest-700/15 dark:border-forest-700/40 shadow text-[10px] font-mono text-forest-900 dark:text-forest-200 fixed bottom-10 z-20 transition-all ${
-          panelOpen ? 'left-[416px]' : 'left-[92px]'
-        }`}
-      >
-        <span>{coords.lat.toFixed(5)}°N, {coords.lng.toFixed(5)}°E</span>
-        <span className="text-stonehill-300 dark:text-forest-700">|</span>
-        <span>Zoom {coords.zoom.toFixed(1)}</span>
-        <span className="text-stonehill-300 dark:text-forest-700">|</span>
-        <span className="flex items-center gap-1"><MapIcon className="w-3 h-3 text-forest-700" /> PAHMA</span>
-      </div>
-
-      {/* MOBILE BOTTOM SHEET FOR ACTIVE TOOL */}
-      {!isEmbed && activeTab !== 'explore' && panelOpen && (
-        <div className="md:hidden fixed left-2 right-2 bottom-[66px] max-h-[52vh] overflow-y-auto rounded-2xl bg-white/97 dark:bg-forest-900/97 backdrop-blur-md border border-forest-700/20 shadow-2xl p-4 z-30 topo-pattern">
-          <div className="flex justify-end -mt-1 mb-1">
-            <button onClick={() => setPanelOpen(false)} className="p-1 text-stonehill-500"><X className="w-4 h-4" /></button>
-          </div>
-          {activeTab === 'satellite' && (
-            <SatellitePanel
-              bbox={viewBbox}
-              basemap={basemap}
-              activeSatLayer={activeSatLayer}
-              compareEnabled={compareEnabled}
-              compareLayer={compareLayer}
-              satOpacity={satOpacity}
-              onChangeBasemap={setBasemap}
-              onSelectPrimaryLayer={setActiveSatLayer}
-              onSelectCompareLayer={setCompareLayer}
-              onToggleCompare={setCompareEnabled}
-              onChangeOpacity={setSatOpacity}
-              onExportPng={handleExportPng}
-            />
-          )}
-          {activeTab === 'navigate' && (
-            <NavigatePanel
-              waypoints={waypoints}
-              profile={profile}
-              pickMode={pickMode}
-              routeData={routeData}
-              activeRouteIndex={activeRouteIndex}
-              loading={routeLoading}
-              error={routeError}
-              onChangeProfile={setProfile}
-              onTogglePickWaypoint={() => {
-                setPickMode('waypoint');
-                setPanelOpen(false);
-              }}
-              onRemoveWaypoint={(idx) => setWaypoints((p) => p.filter((_, i) => i !== idx))}
-              onSwapWaypoints={() => setWaypoints((p) => [...p].reverse())}
-              onClearWaypoints={() => {
-                setWaypoints([]);
-                setRouteData(null);
-              }}
-              onComputeRoute={() => handleComputeRoute()}
-              onSelectRouteIndex={setActiveRouteIndex}
-              onSaveRoute={handleSaveRoute}
-              onQuickPreset={(_, wps) => {
-                setWaypoints(wps);
-                handleComputeRoute(wps, profile);
-              }}
-            />
-          )}
-          {activeTab === 'gis' && (
-            <GisPanel
-              drawMode={drawMode}
-              draftCoords={draftCoords}
-              drawnFeatures={drawnFeatures}
-              showBoundaries={overlays.boundaries}
-              onSetDrawMode={(m) => {
-                setDrawMode(m);
-                setDraftCoords([]);
-                setPanelOpen(false);
-              }}
-              onUndoDraft={() => setDraftCoords((p) => p.slice(0, -1))}
-              onFinishDraft={handleFinishDraft}
-              onCancelDraft={() => {
-                setDraftCoords([]);
-                setDrawMode('none');
-              }}
-              onDeleteFeature={(id) => setDrawnFeatures((p) => p.filter((f) => f.id !== id))}
-              onImportFeatures={(feats) => setDrawnFeatures((p) => [...feats, ...p])}
-              onToggleBoundaries={() => toggleOverlay('boundaries')}
-            />
-          )}
-          {activeTab === 'terrain' && (
-            <TerrainPanel
-              overlays={overlays}
-              terrainExaggeration={terrainExaggeration}
-              pickMode={pickMode}
-              terrainPoint={terrainPoint}
-              contourStats={contourStats}
-              watershedStats={watershedStats}
-              loadingContours={loadingContours}
-              loadingWatershed={loadingWatershed}
-              terrainError={terrainError}
-              onToggleOverlay={toggleOverlay}
-              onChangeExaggeration={setTerrainExaggeration}
-              onTogglePickTerrain={() => {
-                setPickMode('terrain');
-                setPanelOpen(false);
-              }}
-              onGenerateContours={handleGenerateContours}
-              onAnalyzeWatershed={handleAnalyzeWatershed}
-              onFocusTukvar3D={() => {
-                setOverlays((p) => ({ ...p, terrain3d: true, hillshade: true }));
-                flyTo(27.068, 88.258, 13.6, 56);
-                setPanelOpen(false);
-              }}
-            />
-          )}
-          {activeTab === 'studio' && (
-            <StudioPanel
-              user={user}
-              layers={studioLayers}
-              activeStudioLayerIds={activeStudioLayerIds}
-              onToggleStudioLayer={handleToggleStudioLayer}
-              onRefreshLayers={loadStudioLayers}
-              onGoToProfile={() => setActiveTab('profile')}
-            />
-          )}
-          {activeTab === 'profile' && (
-            <ProfileOfflinePanel
-              user={user}
-              fbUser={fbUser}
-              permanentFeatures={permanentFeatures}
-              isOnline={isOnline}
-              installPrompt={installPrompt}
-              onAuthChange={setUser}
-              onJumpToCoord={(lat, lng, z) => {
-                flyTo(lat, lng, z);
-                setPanelOpen(false);
-              }}
-              onSelectPermanentFeature={(pf) => {
-                setSelectedPlace(null);
-                setSelectedPermanentFeature(pf);
-                setPanelOpen(false);
-              }}
-              onStartPermanentDraw={(mode) => {
-                handleStartPermanentDraw(mode);
-                setPanelOpen(false);
-              }}
-            />
-          )}
+      {/* MINIMAL DESKTOP COORDINATES */}
+      {!selectedPlace && !selectedPermanentFeature && (
+        <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/90 dark:bg-forest-950/90 backdrop-blur-md border border-forest-700/15 shadow text-[10px] font-mono text-forest-900 dark:text-forest-200 fixed bottom-10 left-3 z-20">
+          <span>{coords.lat.toFixed(4)}°N, {coords.lng.toFixed(4)}°E</span>
+          <span className="text-stonehill-300 dark:text-forest-700">·</span>
+          <span>z{coords.zoom.toFixed(1)}</span>
         </div>
       )}
 
-      {/* MOBILE BOTTOM NAVIGATION */}
-      {!isEmbed && (
-        <nav className="md:hidden fixed bottom-0 left-0 right-0 h-[60px] bg-white/97 dark:bg-forest-950/97 backdrop-blur-md border-t border-forest-700/15 dark:border-forest-800 flex items-center justify-around px-1 z-40">
-          {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                onClick={() => {
-                  if (active && id !== 'explore') setPanelOpen((o) => !o);
-                  else {
-                    setActiveTab(id);
-                    setPanelOpen(id !== 'explore');
-                  }
-                }}
-                className={`flex flex-col items-center gap-0.5 py-1 px-1.5 rounded-xl text-[9px] font-medium transition ${
-                  active ? 'text-forest-700 dark:text-forest-300' : 'text-stonehill-500 dark:text-stonehill-400'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-      )}
-
-      {/* PERMANENT MAP MAKER EDITOR MODAL (Owner only) */}
+      {/* PERMANENT MARKER EDITOR MODAL */}
       {(pendingGeom || editingFeature) && (
         <MapMakerModal
           featureType={editingFeature ? editingFeature.featureType : pendingGeom!.type}
@@ -1528,7 +1005,7 @@ export default function App() {
           editingFeature={editingFeature}
           saving={savingPerm}
           error={permError}
-          onSave={handleSavePermanentFeature}
+          onSave={handleSavePermanent}
           onCancel={() => {
             setPendingGeom(null);
             setEditingFeature(null);
@@ -1537,11 +1014,11 @@ export default function App() {
         />
       )}
 
-      {/* BRIEF TOAST NOTIFICATION */}
-      {permToast && (
-        <div className="fixed bottom-[72px] md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-forest-900 text-stonehill-50 border border-emerald-500/40 shadow-2xl text-xs font-semibold flex items-center gap-1.5">
+      {/* TOAST */}
+      {toast && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-forest-900 text-stonehill-50 border border-emerald-500/40 shadow-2xl text-xs font-semibold flex items-center gap-1.5">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          {permToast}
+          {toast}
         </div>
       )}
     </div>
