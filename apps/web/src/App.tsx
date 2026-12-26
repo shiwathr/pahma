@@ -6,6 +6,7 @@ import {
   Car,
   Check,
   Footprints,
+  Home,
   Layers,
   Loader2,
   LogOut,
@@ -49,6 +50,7 @@ import { formatArea, formatDistance, formatDuration, lineDistanceM, polygonAreaM
 import { PahmaLogo } from './components/PahmaLogo';
 import { MapCanvas, type SimpleBasemap, type SimpleLayerVisibility } from './components/MapCanvas';
 import { PlaceDetailCard } from './components/PlaceDetailCard';
+import { HomestayDetailCard, type HomestayItem } from './components/HomestayDetailCard';
 import { PermanentFeatureCard } from './components/PermanentFeatureCard';
 import { MapMakerModal } from './components/MapMakerModal';
 
@@ -70,6 +72,7 @@ export default function App() {
   const [layersOpen, setLayersOpen] = useState(false);
   const [layers, setLayers] = useState<SimpleLayerVisibility>({
     places: true,
+    homestays: true,
     teaEstates: true,
     roads: true,
     rivers: true,
@@ -78,6 +81,9 @@ export default function App() {
 
   // Core map data
   const [placesGeojson, setPlacesGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [homestaysGeojson, setHomestaysGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [homestays, setHomestays] = useState<HomestayItem[]>([]);
+  const [selectedHomestay, setSelectedHomestay] = useState<HomestayItem | null>(null);
   const [pilotData, setPilotData] = useState<TukvarPilotData | null>(null);
 
   // Search state
@@ -149,13 +155,44 @@ export default function App() {
     );
   }, []);
 
-  // Load places & Tukvar pilot data once
+  // Load places, regional homestays & Tukvar pilot data once
   useEffect(() => {
     pahmaApi
       .getPlaces({ limit: '500' })
       .then((res) => setPlacesGeojson(res.geojson))
       .catch(() => {});
     pahmaApi.getTukvarPilot().then(setPilotData).catch(() => {});
+    fetch('/geodata/homestays.geojson')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((fc: GeoJSON.FeatureCollection | null) => {
+        if (!fc?.features) return;
+        setHomestaysGeojson(fc);
+        const parsed: HomestayItem[] = fc.features
+          .filter((f) => f.geometry?.type === 'Point')
+          .map((f) => {
+            const p = f.properties || {};
+            const c = (f.geometry as GeoJSON.Point).coordinates;
+            return {
+              id: String(p.id || ''),
+              name_en: String(p.name_en || 'Homestay'),
+              name_ne: p.name_ne ? String(p.name_ne) : null,
+              kind: (p.kind === 'homestay' || p.kind === 'chalet' ? p.kind : 'guest_house') as HomestayItem['kind'],
+              region: String(p.region || 'Darjeeling'),
+              address: p.address ? String(p.address) : null,
+              phone: p.phone ? String(p.phone) : null,
+              website: p.website ? String(p.website) : null,
+              rooms: p.rooms ? String(p.rooms) : null,
+              description: p.description ? String(p.description) : null,
+              operator: p.operator ? String(p.operator) : null,
+              verification_status: String(p.verification_status || 'osm_community'),
+              osm_url: p.osm_url ? String(p.osm_url) : null,
+              lng: Number(c[0]),
+              lat: Number(c[1]),
+            };
+          });
+        setHomestays(parsed);
+      })
+      .catch(() => {});
   }, []);
 
   // Keep selected permanent marker in sync after live edit/delete
@@ -197,6 +234,20 @@ export default function App() {
       .slice(0, 5);
   }, [permanentFeatures, searchQuery]);
 
+  const matchingHomestays = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return homestays
+      .filter(
+        (h) =>
+          h.name_en.toLowerCase().includes(q) ||
+          (h.name_ne || '').toLowerCase().includes(q) ||
+          h.region.toLowerCase().includes(q) ||
+          (h.address || '').toLowerCase().includes(q)
+      )
+      .slice(0, 6);
+  }, [homestays, searchQuery]);
+
   const flyTo = useCallback((lat: number, lng: number, zoom = 14) => {
     setFlyToTarget({ lat, lng, zoom, ts: Date.now() });
   }, []);
@@ -237,6 +288,7 @@ export default function App() {
       setWaypoints(next);
       setDirOpen(true);
       setSelectedPlace(null);
+      setSelectedHomestay(null);
       setSelectedPermanentFeature(null);
       setTimeout(() => computeRoute(next, profile), 40);
     },
@@ -357,7 +409,7 @@ export default function App() {
   );
 
   const activeRoute = routeData?.routes?.[0];
-  const hasDropdown = searchOpen && (matchingPermanent.length > 0 || searchResults.length > 0);
+  const hasDropdown = searchOpen && (matchingPermanent.length > 0 || matchingHomestays.length > 0 || searchResults.length > 0);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-stonehill-100 dark:bg-forest-950 text-stonehill-900 dark:text-stonehill-100">
@@ -367,6 +419,7 @@ export default function App() {
           basemap={basemap}
           layers={layers}
           placesGeojson={placesGeojson}
+          homestaysGeojson={homestaysGeojson}
           permanentFeaturesGeojson={permanentFeaturesGeojson}
           pilotData={pilotData}
           routeData={routeData}
@@ -378,13 +431,24 @@ export default function App() {
           onMapClick={handleMapClick}
           onSelectPlace={(p) => {
             setSelectedPermanentFeature(null);
+            setSelectedHomestay(null);
             setSelectedPlace(p);
             flyTo(p.lat, p.lng, Math.max(coords.zoom, 14));
+          }}
+          onSelectHomestay={(id) => {
+            const hs = homestays.find((h) => h.id === id);
+            if (hs) {
+              setSelectedPlace(null);
+              setSelectedPermanentFeature(null);
+              setSelectedHomestay(hs);
+              flyTo(hs.lat, hs.lng, Math.max(coords.zoom, 14.5));
+            }
           }}
           onSelectPermanentFeature={(id) => {
             const found = permanentFeatures.find((f) => f.id === id);
             if (found) {
               setSelectedPlace(null);
+              setSelectedHomestay(null);
               setSelectedPermanentFeature(found);
               flyTo(found.centroidLat, found.centroidLng, Math.max(coords.zoom, 14.5));
             }
@@ -453,6 +517,7 @@ export default function App() {
                 key={`perm-${pf.id}`}
                 onClick={() => {
                   setSelectedPlace(null);
+                  setSelectedHomestay(null);
                   setSelectedPermanentFeature(pf);
                   setSearchOpen(false);
                   flyTo(pf.centroidLat, pf.centroidLng, 15);
@@ -470,11 +535,41 @@ export default function App() {
                 </div>
               </button>
             ))}
+            {matchingHomestays.map((h) => (
+              <button
+                key={`hs-${h.id}`}
+                onClick={() => {
+                  setSelectedPlace(null);
+                  setSelectedPermanentFeature(null);
+                  setSelectedHomestay(h);
+                  setSearchOpen(false);
+                  flyTo(h.lat, h.lng, 15);
+                }}
+                className="w-full text-left px-3.5 py-2.5 hover:bg-amber-50/70 dark:hover:bg-forest-800 border-b border-stonehill-100 dark:border-forest-800/70 flex items-center gap-2.5"
+              >
+                <span
+                  className="w-6 h-6 rounded-full flex items-center justify-center text-white shrink-0"
+                  style={{ backgroundColor: h.kind === 'homestay' ? '#B85D3B' : '#1E5B45' }}
+                >
+                  <Home className="w-3 h-3" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">
+                    {h.name_en} {h.name_ne && <span className="text-terracotta-600 font-normal">({h.name_ne})</span>}
+                  </p>
+                  <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
+                    {h.kind === 'homestay' ? 'Homestay' : 'Guest House'} · {h.region}
+                    {h.address ? ` · ${h.address}` : ''}
+                  </p>
+                </div>
+              </button>
+            ))}
             {searchResults.map((res, idx) => (
               <button
                 key={`${res.lat}-${res.lng}-${idx}`}
                 onClick={() => {
                   setSelectedPermanentFeature(null);
+                  setSelectedHomestay(null);
                   setSelectedPlace(res);
                   setSearchOpen(false);
                   flyTo(res.lat, res.lng, 14);
@@ -655,6 +750,18 @@ export default function App() {
         {/* Subtle Quick-Jump Region Pills */}
         {!hasDropdown && !dirOpen && (
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button
+              onClick={() => setLayers((prev) => ({ ...prev, homestays: !prev.homestays }))}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md border shadow-sm text-[11px] font-semibold transition whitespace-nowrap shrink-0 ${
+                layers.homestays
+                  ? 'bg-[#B85D3B] border-[#9C4A2C] text-white'
+                  : 'bg-white/92 dark:bg-forest-900/92 border-forest-700/15 text-forest-900 dark:text-stonehill-100'
+              }`}
+              title="Toggle homestay pins on map"
+            >
+              <Home className="w-3 h-3" />
+              Stays{homestays.length > 0 ? ` (${homestays.length})` : ''}
+            </button>
             {QUICK_PLACES.map((p) => (
               <button
                 key={p.label}
@@ -684,7 +791,7 @@ export default function App() {
           </button>
 
           {layersOpen && (
-            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3 space-y-3 text-xs">
+            <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-white/98 dark:bg-forest-900/98 backdrop-blur-md border border-forest-700/15 dark:border-forest-600/30 shadow-2xl p-3 space-y-3 text-xs">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-stonehill-500 block mb-1.5">
                   Map View
@@ -718,6 +825,7 @@ export default function App() {
                 </span>
                 {(
                   [
+                    { key: 'homestays', label: `Homestays (${homestays.length})` },
                     { key: 'places', label: 'Places' },
                     { key: 'permanent', label: 'Permanent Markers' },
                     { key: 'roads', label: 'Roads & Paths' },
@@ -735,6 +843,14 @@ export default function App() {
                     />
                   </label>
                 ))}
+                <div className="pt-1.5 border-t border-stonehill-100 dark:border-forest-800/70 flex items-center gap-3 text-[10px] text-stonehill-500 dark:text-forest-300">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#B85D3B]" /> Homestay
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#1E5B45]" /> Guest House
+                  </span>
+                </div>
               </div>
             </div>
           )}
@@ -977,8 +1093,22 @@ export default function App() {
         </div>
       )}
 
+      {/* SELECTED HOMESTAY CARD */}
+      {selectedHomestay && !selectedPermanentFeature && (
+        <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
+          <HomestayDetailCard
+            homestay={selectedHomestay}
+            onClose={() => setSelectedHomestay(null)}
+            onNavigateTo={(h) => {
+              setSelectedHomestay(null);
+              navigateToCoords(h.lat, h.lng, h.name_en);
+            }}
+          />
+        </div>
+      )}
+
       {/* SELECTED PLACE CARD */}
-      {selectedPlace && !selectedPermanentFeature && (
+      {selectedPlace && !selectedPermanentFeature && !selectedHomestay && (
         <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
           <PlaceDetailCard
             place={selectedPlace}
@@ -989,7 +1119,7 @@ export default function App() {
       )}
 
       {/* MINIMAL DESKTOP COORDINATES */}
-      {!selectedPlace && !selectedPermanentFeature && (
+      {!selectedPlace && !selectedPermanentFeature && !selectedHomestay && (
         <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/90 dark:bg-forest-950/90 backdrop-blur-md border border-forest-700/15 shadow text-[10px] font-mono text-forest-900 dark:text-forest-200 fixed bottom-10 left-3 z-20">
           <span>{coords.lat.toFixed(4)}°N, {coords.lng.toFixed(4)}°E</span>
           <span className="text-stonehill-300 dark:text-forest-700">·</span>

@@ -7,10 +7,26 @@ export type SimpleBasemap = 'street' | 'topo' | 'satellite';
 
 export interface SimpleLayerVisibility {
   places: boolean;
+  homestays: boolean;
   teaEstates: boolean;
   roads: boolean;
   rivers: boolean;
   permanent: boolean;
+}
+
+function makeHomePinSvg(bgColor: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="64" viewBox="0 0 56 64">
+    <defs>
+      <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0F2A20" flood-opacity="0.38"/>
+      </filter>
+    </defs>
+    <g filter="url(#s)">
+      <path d="M28 4C15.85 4 6 13.85 6 26c0 14.5 18.2 31.3 20.6 33.4a2.1 2.1 0 0 0 2.8 0C31.8 57.3 50 40.5 50 26 50 13.85 40.15 4 28 4z" fill="${bgColor}" stroke="#FFFFFF" stroke-width="3.2"/>
+      <path d="M28 15.2L15.8 25.4h3.4V36h6.4v-6.8h4.8V36h6.4V25.4h3.4L28 15.2z" fill="#FFFFFF"/>
+    </g>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 const OPENFREEMAP_BASE = import.meta.env.VITE_OPENFREEMAP_BASE_URL || 'https://tiles.openfreemap.org';
@@ -57,6 +73,7 @@ interface Props {
   basemap: SimpleBasemap;
   layers: SimpleLayerVisibility;
   placesGeojson: GeoJSON.FeatureCollection | null;
+  homestaysGeojson: GeoJSON.FeatureCollection | null;
   permanentFeaturesGeojson: GeoJSON.FeatureCollection | null;
   pilotData: TukvarPilotData | null;
   routeData: RouteResponse | null;
@@ -67,6 +84,7 @@ interface Props {
   flyToTarget: { lat: number; lng: number; zoom?: number; ts: number } | null;
   onMapClick: (lat: number, lng: number) => void;
   onSelectPlace: (place: PlaceItem) => void;
+  onSelectHomestay: (id: string) => void;
   onSelectPermanentFeature: (id: string) => void;
   onCoordsMove: (lat: number, lng: number, zoom: number) => void;
   mapRefOut: React.MutableRefObject<maplibregl.Map | null>;
@@ -76,6 +94,7 @@ export const MapCanvas: React.FC<Props> = ({
   basemap,
   layers,
   placesGeojson,
+  homestaysGeojson,
   permanentFeaturesGeojson,
   pilotData,
   routeData,
@@ -86,6 +105,7 @@ export const MapCanvas: React.FC<Props> = ({
   flyToTarget,
   onMapClick,
   onSelectPlace,
+  onSelectHomestay,
   onSelectPermanentFeature,
   onCoordsMove,
   mapRefOut,
@@ -95,8 +115,24 @@ export const MapCanvas: React.FC<Props> = ({
   const [styleTick, setStyleTick] = useState(0);
   const waypointMarkersRef = useRef<maplibregl.Marker[]>([]);
 
-  const cbRef = useRef({ onMapClick, onSelectPlace, onSelectPermanentFeature, onCoordsMove, drawMode, pickMode });
-  cbRef.current = { onMapClick, onSelectPlace, onSelectPermanentFeature, onCoordsMove, drawMode, pickMode };
+  const cbRef = useRef({
+    onMapClick,
+    onSelectPlace,
+    onSelectHomestay,
+    onSelectPermanentFeature,
+    onCoordsMove,
+    drawMode,
+    pickMode,
+  });
+  cbRef.current = {
+    onMapClick,
+    onSelectPlace,
+    onSelectHomestay,
+    onSelectPermanentFeature,
+    onCoordsMove,
+    drawMode,
+    pickMode,
+  };
 
   // Initialize flat 2D north-up map
   useEffect(() => {
@@ -150,6 +186,15 @@ export const MapCanvas: React.FC<Props> = ({
           const pid = permHits[0]?.properties?.id;
           if (pid) {
             cbRef.current.onSelectPermanentFeature(String(pid));
+            return;
+          }
+        }
+
+        if (map.getLayer('pahma-homestays-icon')) {
+          const hsHits = map.queryRenderedFeatures(e.point, { layers: ['pahma-homestays-icon'] });
+          const hid = hsHits[0]?.properties?.id;
+          if (hid) {
+            cbRef.current.onSelectHomestay(String(hid));
             return;
           }
         }
@@ -376,6 +421,92 @@ export const MapCanvas: React.FC<Props> = ({
       map.setLayoutProperty('pahma-places-label', 'visibility', layers.places ? 'visible' : 'none');
     }
 
+    // 5b. Regional Homestays & Guest Houses (crisp Home logo pin icons)
+    const hsVis = layers.homestays ? 'visible' : 'none';
+    upsert('pahma-homestays', homestaysGeojson || EMPTY_FC);
+
+    const mountHomestayLayers = () => {
+      if (!map.getSource('pahma-homestays')) return;
+      if (!map.getLayer('pahma-homestays-icon')) {
+        map.addLayer({
+          id: 'pahma-homestays-icon',
+          type: 'symbol',
+          source: 'pahma-homestays',
+          layout: {
+            visibility: layers.homestays ? 'visible' : 'none',
+            'icon-image': [
+              'match',
+              ['get', 'kind'],
+              'homestay',
+              'pahma-home-icon',
+              'pahma-guesthouse-icon',
+            ],
+            'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.56, 12, 0.78, 15, 0.96],
+            'icon-anchor': 'bottom',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': false,
+          },
+        });
+        map.addLayer({
+          id: 'pahma-homestays-label',
+          type: 'symbol',
+          source: 'pahma-homestays',
+          minzoom: 12,
+          layout: {
+            visibility: layers.homestays ? 'visible' : 'none',
+            'text-font': ['Noto Sans Regular'],
+            'text-field': ['coalesce', ['get', 'name_en'], ''],
+            'text-size': 10.5,
+            'text-offset': [0, 0.25],
+            'text-anchor': 'top',
+            'text-optional': true,
+          },
+          paint: {
+            'text-color': '#7C2D12',
+            'text-halo-color': '#FFFFFF',
+            'text-halo-width': 1.8,
+          },
+        });
+      } else {
+        map.setLayoutProperty('pahma-homestays-icon', 'visibility', hsVis);
+        map.setLayoutProperty('pahma-homestays-label', 'visibility', hsVis);
+      }
+    };
+
+    if (map.hasImage('pahma-home-icon') && map.hasImage('pahma-guesthouse-icon')) {
+      mountHomestayLayers();
+    } else {
+      const homeSvg = makeHomePinSvg('#B85D3B');
+      const ghSvg = makeHomePinSvg('#1E5B45');
+      let loaded = 0;
+      const onReady = () => {
+        loaded++;
+        if (loaded === 2 && map.isStyleLoaded()) {
+          mountHomestayLayers();
+        }
+      };
+      if (map.hasImage('pahma-home-icon')) {
+        onReady();
+      } else {
+        const img1 = new Image(56, 64);
+        img1.onload = () => {
+          if (!map.hasImage('pahma-home-icon')) map.addImage('pahma-home-icon', img1, { pixelRatio: 2 });
+          onReady();
+        };
+        img1.src = homeSvg;
+      }
+      if (map.hasImage('pahma-guesthouse-icon')) {
+        onReady();
+      } else {
+        const img2 = new Image(56, 64);
+        img2.onload = () => {
+          if (!map.hasImage('pahma-guesthouse-icon')) map.addImage('pahma-guesthouse-icon', img2, { pixelRatio: 2 });
+          onReady();
+        };
+        img2.src = ghSvg;
+      }
+    }
+
     // 6. Live sketch preview while Owner draws Line / Polygon
     const draftFeats: GeoJSON.Feature[] = [];
     if (draftCoords.length > 0) {
@@ -520,7 +651,7 @@ export const MapCanvas: React.FC<Props> = ({
         'pahma-permanent-label',
       ].forEach((id) => map.setLayoutProperty(id, 'visibility', permVis));
     }
-  }, [styleTick, layers, placesGeojson, permanentFeaturesGeojson, pilotData, routeData, draftCoords, drawMode]);
+  }, [styleTick, layers, placesGeojson, homestaysGeojson, permanentFeaturesGeojson, pilotData, routeData, draftCoords, drawMode]);
 
   // Waypoint markers (A / B)
   useEffect(() => {
