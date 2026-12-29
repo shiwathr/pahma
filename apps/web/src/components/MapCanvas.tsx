@@ -8,6 +8,7 @@ export type SimpleBasemap = 'street' | 'topo' | 'satellite';
 export interface SimpleLayerVisibility {
   places: boolean;
   homestays: boolean;
+  samasty: boolean;
   teaEstates: boolean;
   roads: boolean;
   rivers: boolean;
@@ -74,6 +75,7 @@ interface Props {
   layers: SimpleLayerVisibility;
   placesGeojson: GeoJSON.FeatureCollection | null;
   homestaysGeojson: GeoJSON.FeatureCollection | null;
+  samastyGeojson: GeoJSON.FeatureCollection | null;
   permanentFeaturesGeojson: GeoJSON.FeatureCollection | null;
   pilotData: TukvarPilotData | null;
   routeData: RouteResponse | null;
@@ -85,6 +87,7 @@ interface Props {
   onMapClick: (lat: number, lng: number) => void;
   onSelectPlace: (place: PlaceItem) => void;
   onSelectHomestay: (id: string) => void;
+  onSelectSamasty: (id: string) => void;
   onSelectPermanentFeature: (id: string) => void;
   onCoordsMove: (lat: number, lng: number, zoom: number) => void;
   mapRefOut: React.MutableRefObject<maplibregl.Map | null>;
@@ -95,6 +98,7 @@ export const MapCanvas: React.FC<Props> = ({
   layers,
   placesGeojson,
   homestaysGeojson,
+  samastyGeojson,
   permanentFeaturesGeojson,
   pilotData,
   routeData,
@@ -106,6 +110,7 @@ export const MapCanvas: React.FC<Props> = ({
   onMapClick,
   onSelectPlace,
   onSelectHomestay,
+  onSelectSamasty,
   onSelectPermanentFeature,
   onCoordsMove,
   mapRefOut,
@@ -119,6 +124,7 @@ export const MapCanvas: React.FC<Props> = ({
     onMapClick,
     onSelectPlace,
     onSelectHomestay,
+    onSelectSamasty,
     onSelectPermanentFeature,
     onCoordsMove,
     drawMode,
@@ -128,6 +134,7 @@ export const MapCanvas: React.FC<Props> = ({
     onMapClick,
     onSelectPlace,
     onSelectHomestay,
+    onSelectSamasty,
     onSelectPermanentFeature,
     onCoordsMove,
     drawMode,
@@ -218,6 +225,18 @@ export const MapCanvas: React.FC<Props> = ({
             return;
           }
         }
+
+        const samLayers = ['pahma-samasty-pt', 'pahma-samasty-line', 'pahma-samasty-fill-inner'].filter((id) =>
+          map.getLayer(id)
+        );
+        if (samLayers.length > 0) {
+          const samHits = map.queryRenderedFeatures(e.point, { layers: samLayers });
+          const sid = samHits[0]?.properties?.id;
+          if (sid) {
+            cbRef.current.onSelectSamasty(String(sid));
+            return;
+          }
+        }
       }
       cbRef.current.onMapClick(e.lngLat.lat, e.lngLat.lng);
     });
@@ -274,6 +293,130 @@ export const MapCanvas: React.FC<Props> = ({
       if (existing) existing.setData(data);
       else map.addSource(id, { type: 'geojson', data });
     };
+
+    // 0. Tukvar Samasty Community Mapping (divisions, estates, roads, markers)
+    const samVis = layers.samasty ? 'visible' : 'none';
+    const samFc = samastyGeojson || EMPTY_FC;
+    upsert('pahma-samasty', samFc);
+
+    const samLabelFeats: GeoJSON.Feature[] = (samFc.features || [])
+      .filter((f) => {
+        const p = f.properties || {};
+        // Keep labels clean: label named polygons, roads, and Tukvar Valley Area
+        return p.group !== 'marker' || p.name_en === 'Tukvar Valley Area';
+      })
+      .map((f) => {
+        const p = f.properties || {};
+        const label = p.name_ne ? `${p.name_en}\n${p.name_ne}` : String(p.name_en || '');
+        return {
+          type: 'Feature',
+          properties: {
+            id: p.id,
+            label,
+            color: p.color || '#155E43',
+            group: p.group,
+          },
+          geometry: {
+            type: 'Point',
+            coordinates: [Number(p.centroid_lng), Number(p.centroid_lat)],
+          },
+        };
+      });
+    upsert('pahma-samasty-labels', { type: 'FeatureCollection', features: samLabelFeats });
+
+    if (!map.getLayer('pahma-samasty-fill-outer')) {
+      map.addLayer({
+        id: 'pahma-samasty-fill-outer',
+        type: 'fill',
+        source: 'pahma-samasty',
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'is_outer'], true]],
+        layout: { visibility: samVis },
+        paint: { 'fill-color': '#155E43', 'fill-opacity': 0.05 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-fill-inner',
+        type: 'fill',
+        source: 'pahma-samasty',
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['!=', ['get', 'is_outer'], true]],
+        layout: { visibility: samVis },
+        paint: { 'fill-color': ['coalesce', ['get', 'color'], '#2C6A50'], 'fill-opacity': 0.16 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-outline-outer',
+        type: 'line',
+        source: 'pahma-samasty',
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'is_outer'], true]],
+        layout: { visibility: samVis, 'line-join': 'round' },
+        paint: { 'line-color': '#155E43', 'line-width': 2.6, 'line-dasharray': [4, 2.5], 'line-opacity': 0.85 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-outline-inner',
+        type: 'line',
+        source: 'pahma-samasty',
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['!=', ['get', 'is_outer'], true]],
+        layout: { visibility: samVis, 'line-join': 'round' },
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#2C6A50'], 'line-width': 2.2, 'line-opacity': 0.9 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-line-casing',
+        type: 'line',
+        source: 'pahma-samasty',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { visibility: samVis, 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': '#FFFFFF', 'line-width': 5.2, 'line-opacity': 0.82 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-line',
+        type: 'line',
+        source: 'pahma-samasty',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { visibility: samVis, 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': ['coalesce', ['get', 'color'], '#795548'], 'line-width': 3.0, 'line-opacity': 0.95 },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-pt',
+        type: 'circle',
+        source: 'pahma-samasty',
+        filter: ['==', ['geometry-type'], 'Point'],
+        layout: { visibility: samVis },
+        paint: {
+          'circle-radius': 6,
+          'circle-color': ['coalesce', ['get', 'color'], '#71b300'],
+          'circle-stroke-width': 2,
+          'circle-stroke-color': '#FFFFFF',
+        },
+      });
+      map.addLayer({
+        id: 'pahma-samasty-label',
+        type: 'symbol',
+        source: 'pahma-samasty-labels',
+        minzoom: 11.4,
+        layout: {
+          visibility: samVis,
+          'text-font': ['Noto Sans Regular'],
+          'text-field': ['coalesce', ['get', 'label'], ''],
+          'text-size': 11,
+          'text-anchor': 'center',
+          'text-optional': true,
+        },
+        paint: {
+          'text-color': '#102A20',
+          'text-halo-color': '#FFFFFF',
+          'text-halo-width': 1.9,
+        },
+      });
+    } else {
+      [
+        'pahma-samasty-fill-outer',
+        'pahma-samasty-fill-inner',
+        'pahma-samasty-outline-outer',
+        'pahma-samasty-outline-inner',
+        'pahma-samasty-line-casing',
+        'pahma-samasty-line',
+        'pahma-samasty-pt',
+        'pahma-samasty-label',
+      ].forEach((id) => map.setLayoutProperty(id, 'visibility', samVis));
+    }
 
     // 1. Tukvar Tea Plots
     upsert('pahma-tea', pilotData?.layers.tea_estates || EMPTY_FC);
@@ -651,7 +794,7 @@ export const MapCanvas: React.FC<Props> = ({
         'pahma-permanent-label',
       ].forEach((id) => map.setLayoutProperty(id, 'visibility', permVis));
     }
-  }, [styleTick, layers, placesGeojson, homestaysGeojson, permanentFeaturesGeojson, pilotData, routeData, draftCoords, drawMode]);
+  }, [styleTick, layers, placesGeojson, homestaysGeojson, samastyGeojson, permanentFeaturesGeojson, pilotData, routeData, draftCoords, drawMode]);
 
   // Waypoint markers (A / B)
   useEffect(() => {

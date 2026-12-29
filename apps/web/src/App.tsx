@@ -51,6 +51,7 @@ import { PahmaLogo } from './components/PahmaLogo';
 import { MapCanvas, type SimpleBasemap, type SimpleLayerVisibility } from './components/MapCanvas';
 import { PlaceDetailCard } from './components/PlaceDetailCard';
 import { HomestayDetailCard, type HomestayItem } from './components/HomestayDetailCard';
+import { SamastyDetailCard, type SamastyItem } from './components/SamastyDetailCard';
 import { PermanentFeatureCard } from './components/PermanentFeatureCard';
 import { MapMakerModal } from './components/MapMakerModal';
 
@@ -73,6 +74,7 @@ export default function App() {
   const [layers, setLayers] = useState<SimpleLayerVisibility>({
     places: true,
     homestays: true,
+    samasty: true,
     teaEstates: true,
     roads: true,
     rivers: true,
@@ -84,6 +86,9 @@ export default function App() {
   const [homestaysGeojson, setHomestaysGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
   const [homestays, setHomestays] = useState<HomestayItem[]>([]);
   const [selectedHomestay, setSelectedHomestay] = useState<HomestayItem | null>(null);
+  const [samastyGeojson, setSamastyGeojson] = useState<GeoJSON.FeatureCollection | null>(null);
+  const [samastyItems, setSamastyItems] = useState<SamastyItem[]>([]);
+  const [selectedSamasty, setSelectedSamasty] = useState<SamastyItem | null>(null);
   const [pilotData, setPilotData] = useState<TukvarPilotData | null>(null);
 
   // Search state
@@ -207,6 +212,31 @@ export default function App() {
         setHomestays(parsed);
       })
       .catch(() => {});
+    fetch('/geodata/tukvar_samasty.geojson')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((fc: GeoJSON.FeatureCollection | null) => {
+        if (!fc?.features) return;
+        setSamastyGeojson(fc);
+        const parsed: SamastyItem[] = fc.features.map((f) => {
+          const p = f.properties || {};
+          return {
+            id: String(p.id || ''),
+            name_en: String(p.name_en || 'Unnamed'),
+            name_ne: p.name_ne ? String(p.name_ne) : null,
+            folder: String(p.folder || 'Tukvar Samasty'),
+            group: (p.group || 'marker') as SamastyItem['group'],
+            color: String(p.color || '#155E43'),
+            area_m2: Number(p.area_m2 || 0),
+            distance_m: Number(p.distance_m || 0),
+            centroid_lat: Number(p.centroid_lat || 27.08),
+            centroid_lng: Number(p.centroid_lng || 88.26),
+            mapped_date: p.mapped_date ? String(p.mapped_date) : null,
+            geom_type: f.geometry?.type || 'Point',
+          };
+        });
+        setSamastyItems(parsed);
+      })
+      .catch(() => {});
   }, []);
 
   // Keep selected permanent marker in sync after live edit/delete
@@ -247,6 +277,20 @@ export default function App() {
       )
       .slice(0, 5);
   }, [permanentFeatures, searchQuery]);
+
+  const matchingSamasty = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return samastyItems
+      .filter(
+        (s) =>
+          !s.name_en.toLowerCase().startsWith('marker ') &&
+          (s.name_en.toLowerCase().includes(q) ||
+            (s.name_ne || '').toLowerCase().includes(q) ||
+            s.folder.toLowerCase().includes(q))
+      )
+      .slice(0, 5);
+  }, [samastyItems, searchQuery]);
 
   const matchingHomestays = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -425,7 +469,12 @@ export default function App() {
   );
 
   const activeRoute = routeData?.routes?.[0];
-  const hasDropdown = searchOpen && (matchingPermanent.length > 0 || matchingHomestays.length > 0 || searchResults.length > 0);
+  const hasDropdown =
+    searchOpen &&
+    (matchingPermanent.length > 0 ||
+      matchingSamasty.length > 0 ||
+      matchingHomestays.length > 0 ||
+      searchResults.length > 0);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-stonehill-100 dark:bg-forest-950 text-stonehill-900 dark:text-stonehill-100">
@@ -436,6 +485,7 @@ export default function App() {
           layers={layers}
           placesGeojson={placesGeojson}
           homestaysGeojson={homestaysGeojson}
+          samastyGeojson={samastyGeojson}
           permanentFeaturesGeojson={permanentFeaturesGeojson}
           pilotData={pilotData}
           routeData={routeData}
@@ -448,6 +498,7 @@ export default function App() {
           onSelectPlace={(p) => {
             setSelectedPermanentFeature(null);
             setSelectedHomestay(null);
+            setSelectedSamasty(null);
             setSelectedPlace(p);
             flyTo(p.lat, p.lng, Math.max(coords.zoom, 14));
           }}
@@ -456,8 +507,19 @@ export default function App() {
             if (hs) {
               setSelectedPlace(null);
               setSelectedPermanentFeature(null);
+              setSelectedSamasty(null);
               setSelectedHomestay(hs);
               flyTo(hs.lat, hs.lng, Math.max(coords.zoom, 14.5));
+            }
+          }}
+          onSelectSamasty={(id) => {
+            const sm = samastyItems.find((s) => s.id === id);
+            if (sm) {
+              setSelectedPlace(null);
+              setSelectedHomestay(null);
+              setSelectedPermanentFeature(null);
+              setSelectedSamasty(sm);
+              flyTo(sm.centroid_lat, sm.centroid_lng, Math.max(coords.zoom, 13.2));
             }
           }}
           onSelectPermanentFeature={(id) => {
@@ -465,6 +527,7 @@ export default function App() {
             if (found) {
               setSelectedPlace(null);
               setSelectedHomestay(null);
+              setSelectedSamasty(null);
               setSelectedPermanentFeature(found);
               flyTo(found.centroidLat, found.centroidLng, Math.max(coords.zoom, 14.5));
             }
@@ -547,6 +610,31 @@ export default function App() {
                   </p>
                   <p className="text-[10px] text-emerald-700 dark:text-emerald-300 truncate">
                     Saved {pf.featureType} · {pf.division || pf.category}
+                  </p>
+                </div>
+              </button>
+            ))}
+            {matchingSamasty.map((s) => (
+              <button
+                key={`sam-${s.id}`}
+                onClick={() => {
+                  setSelectedPlace(null);
+                  setSelectedPermanentFeature(null);
+                  setSelectedHomestay(null);
+                  setSelectedSamasty(s);
+                  setSearchOpen(false);
+                  flyTo(s.centroid_lat, s.centroid_lng, 13.5);
+                }}
+                className="w-full text-left px-3.5 py-2.5 bg-forest-50/40 dark:bg-forest-950/40 hover:bg-forest-100/70 dark:hover:bg-forest-800 border-b border-stonehill-100 dark:border-forest-800/70 flex items-center gap-2.5"
+              >
+                <span className="w-3 h-3 rounded-sm shrink-0 border border-white shadow-sm" style={{ backgroundColor: s.color }} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-forest-950 dark:text-stonehill-50 truncate">
+                    {s.name_en} {s.name_ne && <span className="text-terracotta-600 font-normal">({s.name_ne})</span>}
+                  </p>
+                  <p className="text-[10px] text-stonehill-500 dark:text-forest-400 truncate">
+                    Tukvar Samasty · {s.folder}
+                    {s.area_m2 > 0 ? ` · ${formatArea(s.area_m2)}` : s.distance_m > 0 ? ` · ${formatDistance(s.distance_m)}` : ''}
                   </p>
                 </div>
               </button>
@@ -780,6 +868,23 @@ export default function App() {
               <Home className="w-3 h-3" />
               Stays{homestays.length > 0 ? ` (${homestays.length})` : ''}
             </button>
+            <button
+              onClick={() => {
+                setLayers((prev) => {
+                  const next = !prev.samasty;
+                  if (next) flyTo(27.088, 88.268, 12.6);
+                  return { ...prev, samasty: next };
+                });
+              }}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full backdrop-blur-md border shadow-sm text-[11px] font-semibold transition whitespace-nowrap shrink-0 ${
+                layers.samasty
+                  ? 'bg-forest-700 border-forest-800 text-white'
+                  : 'bg-white/92 dark:bg-forest-900/92 border-forest-700/15 text-forest-900 dark:text-stonehill-100'
+              }`}
+              title="Toggle Tukvar Samasty boundaries & roads"
+            >
+              Samasty{samastyItems.length > 0 ? ` (${samastyItems.length})` : ''}
+            </button>
             {QUICK_PLACES.map((p) => (
               <button
                 key={p.label}
@@ -844,6 +949,7 @@ export default function App() {
                 {(
                   [
                     { key: 'homestays', label: `Homestays (${homestays.length})` },
+                    { key: 'samasty', label: `Tukvar Samasty (${samastyItems.length})` },
                     { key: 'places', label: 'Places' },
                     { key: 'permanent', label: 'Permanent Markers' },
                     { key: 'roads', label: 'Roads & Paths' },
@@ -1125,8 +1231,22 @@ export default function App() {
         </div>
       )}
 
+      {/* SELECTED TUKVAR SAMASTY CARD */}
+      {selectedSamasty && !selectedPermanentFeature && !selectedHomestay && (
+        <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
+          <SamastyDetailCard
+            item={selectedSamasty}
+            onClose={() => setSelectedSamasty(null)}
+            onNavigateTo={(s) => {
+              setSelectedSamasty(null);
+              navigateToCoords(s.centroid_lat, s.centroid_lng, s.name_en);
+            }}
+          />
+        </div>
+      )}
+
       {/* SELECTED PLACE CARD */}
-      {selectedPlace && !selectedPermanentFeature && !selectedHomestay && (
+      {selectedPlace && !selectedPermanentFeature && !selectedHomestay && !selectedSamasty && (
         <div className="fixed z-30 bottom-16 sm:bottom-6 left-3 right-3 sm:left-3 sm:right-auto">
           <PlaceDetailCard
             place={selectedPlace}
@@ -1137,7 +1257,7 @@ export default function App() {
       )}
 
       {/* MINIMAL DESKTOP COORDINATES */}
-      {!selectedPlace && !selectedPermanentFeature && !selectedHomestay && (
+      {!selectedPlace && !selectedPermanentFeature && !selectedHomestay && !selectedSamasty && (
         <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/90 dark:bg-forest-950/90 backdrop-blur-md border border-forest-700/15 shadow text-[10px] font-mono text-forest-900 dark:text-forest-200 fixed bottom-10 left-3 z-20">
           <span>{coords.lat.toFixed(4)}°N, {coords.lng.toFixed(4)}°E</span>
           <span className="text-stonehill-300 dark:text-forest-700">·</span>
